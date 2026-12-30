@@ -69,7 +69,7 @@ KaTie は MIT ライセンスの [sniplite](https://github.com/MrTangLuyao/snipl
 - GitHub Releases：<https://github.com/hackerjackL/katie/releases>
 - AtomGit Releases（中国本土向けミラー）：<https://atomgit.com/lhwLHWjackL/katie/releases>
 
-解凍してすぐ使えます。インストールは不要です。設定は実行ファイルと同じフォルダーの `katie.ini` を読み込みます。`config.example.ini` を `katie.ini` にコピーして編集してください。
+解凍してすぐ使えます。インストールは不要です。設定は既定で `%APPDATA%\KaTie\katie.ini` に保存され、デスクトップなどにファイルを残しません。完全なポータブル動作にしたい場合は、`config.example.ini` を `katie.ini` にコピーして実行ファイルと同じフォルダーに置いてください（そちらが優先されます）。設定とツール状態はまとめて保持され、環境設定を閉じるか KaTie の終了時に一度だけ書き込まれます。
 
 ## 自動更新
 

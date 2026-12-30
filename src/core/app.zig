@@ -18,12 +18,26 @@ pub const CoreState = struct {
     prefs: prefs_ui.PrefsUi,
     session: overlay.OverlaySession,
     baseline: config.Config = undefined,
+    dirty: bool = false,
     active_stitcher: ?stitcher.Stitcher = null,
     active_gif: ?(if (@import("features").record) gif_enc.GifEncoder else void) = null,
 
     // A completed capture only touches the INI if a persistent tool changed.
     pub fn store(self: *CoreState) void {
-        if (save_config_file(self)) self.baseline = self.cfg;
+        if (save_config_file(self)) {
+            self.baseline = self.cfg;
+            self.dirty = false;
+        }
+    }
+
+    // Batch preference and tool changes. The INI is written once when
+    // Preferences closes or the application exits, never on every click.
+    pub fn touch(self: *CoreState) void {
+        self.dirty = true;
+    }
+
+    pub fn flush(self: *CoreState) void {
+        if (self.dirty) self.store();
     }
 };
 
@@ -109,6 +123,7 @@ pub fn load_settings(state: *CoreState, reload: bool) void {
     }
     state.cfg = cfg;
     state.baseline = cfg;
+    state.dirty = false;
     refresh_config_path(state);
 }
 

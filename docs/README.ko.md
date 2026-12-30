@@ -69,7 +69,7 @@ KaTie는 MIT 라이선스 [sniplite](https://github.com/MrTangLuyao/sniplite) �
 - GitHub Releases: <https://github.com/hackerjackL/katie/releases>
 - AtomGit Releases(중국 내 미러): <https://atomgit.com/lhwLHWjackL/katie/releases>
 
-압축을 풀면 바로 실행됩니다. 설치가 필요 없습니다. 설정은 실행 파일 옆의 `katie.ini`를 사용합니다. `config.example.ini`를 `katie.ini`로 복사해 수정하세요.
+압축을 풀면 바로 실행됩니다. 설치가 필요 없습니다. 설정은 기본적으로 `%APPDATA%\KaTie\katie.ini`에 저장되며 바탕 화면에 파일을 남기지 않습니다. 완전한 포터블로 쓰려면 `config.example.ini`를 `katie.ini`로 복사해 실행 파일 옆에 두세요(그 파일이 우선 사용됩니다). 설정과 도구 상태는 모아 두었다가 환경 설정을 닫거나 KaTie를 종료할 때 한 번만 기록합니다.
 
 ## 자동 업데이트
 

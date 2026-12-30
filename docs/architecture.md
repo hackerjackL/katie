@@ -48,6 +48,8 @@ The Windows command client uses the same capture sink. Its message format contai
 
 `ini.zig` edits the existing `[katie]` section in `katie.ini`. Legacy `[sniplite]` sections are read for compatibility and written back as `[katie]`. The host resolves the file and handles encoding and replacement. On Windows the directory marker and writer mutex match 1.x. Reading a file does not rewrite it. Before saving, the core reads it again and merges only fields that differ from the last successful save. Unknown keys and other sections survive. A preview file can seed a missing configuration but never overrides an existing one.
 
+On Windows, `katie.ini` lives under `%APPDATA%\KaTie\` unless the user keeps a `katie.ini` beside the executable (portable opt-in) or selects a configuration folder in Preferences. Running the executable from the desktop therefore never leaves a configuration file there. Preference and tool changes are batched in memory and written once when Preferences closes or deactivates and when the application exits, instead of on every click or capture.
+
 The build packs the shared and host-specific eight-language tables together. Update the corresponding `labels.tsv` when adding messages. The generated catalog must keep its language order in sync with `config.Language`.
 
 ## Updates

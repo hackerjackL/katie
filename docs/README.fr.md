@@ -69,7 +69,7 @@ Les raccourcis se modifient dans **Préférences → Raccourcis** depuis le menu
 - GitHub Releases : <https://github.com/hackerjackL/katie/releases>
 - AtomGit Releases (miroir pour la Chine) : <https://atomgit.com/lhwLHWjackL/katie/releases>
 
-Décompressez et lancez — aucune installation. KaTie lit `katie.ini` à côté de l'exécutable ; copiez `config.example.ini` en `katie.ini` pour le personnaliser.
+Décompressez et lancez — aucune installation. Les réglages sont stockés dans `%APPDATA%\KaTie\katie.ini`, sans laisser de fichier sur le bureau ; placez un `katie.ini` à côté de l'exécutable (par exemple copié depuis `config.example.ini`) pour un mode entièrement portable. Les modifications de préférences et d'outils sont regroupées et écrites une seule fois à la fermeture des Préférences ou à la sortie de KaTie.
 
 ## Mise à jour automatique
 

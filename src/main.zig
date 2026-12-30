@@ -183,6 +183,12 @@ pub export fn snip_core_reload_config() callconv(.c) void {
     _ = state.session.recall(.settings);
 }
 
+// Persist batched preference and tool changes. Hosts call this when
+// Preferences closes or deactivates; shutdown flushes any remaining state.
+pub export fn snip_core_flush_config() callconv(.c) void {
+    if (core_state) |*state| state.flush();
+}
+
 pub export fn snip_core_mcp_enabled() callconv(.c) bool {
     const state = &(core_state orelse return false);
     return @import("features").mcp and state.cfg.mcp_enabled;
@@ -200,6 +206,7 @@ pub export fn snip_core_history_mode() callconv(.c) u32 {
 // Release all resources held by the shared core.
 pub export fn snip_core_shutdown() callconv(.c) void {
     if (core_state) |*state| {
+        state.flush();
         if (state.active_stitcher) |*st| {
             st.deinit();
             state.active_stitcher = null;
@@ -235,7 +242,7 @@ pub export fn snip_core_on_pointer(event: ?*const types.PointerEvent) callconv(.
     const state = &(core_state orelse return);
     const ev = event orelse return;
     state.session.on_pointer(ev);
-    if (!state.session.is_active() and state.cfg.tool_settings_changed(&state.baseline.tools())) state.store();
+    if (!state.session.is_active() and state.cfg.tool_settings_changed(&state.baseline.tools())) state.touch();
 }
 
 pub export fn snip_core_pointer_capture_lost() callconv(.c) void {
@@ -248,7 +255,7 @@ pub export fn snip_core_on_key(event: ?*const types.KeyEvent) callconv(.c) void 
     const state = &(core_state orelse return);
     const ev = event orelse return;
     state.session.on_key(ev);
-    if (!state.session.is_active() and state.cfg.tool_settings_changed(&state.baseline.tools())) state.store();
+    if (!state.session.is_active() and state.cfg.tool_settings_changed(&state.baseline.tools())) state.touch();
 }
 
 pub export fn snip_core_text_caret(display: i32, caret: *types.Rect) callconv(.c) bool {
@@ -287,7 +294,7 @@ pub export fn snip_core_on_pref_changed(
     const state = &(core_state orelse return);
     state.session.stream.push(.{ .kind = .preference, .detail = item_id });
     prefs_schema.apply_change(&state.cfg, item_id, bool_value, int_value);
-    state.store();
+    state.touch();
 
     // Refresh unified settings window immediately if language or theme changed.
     if (item_id == prefs_schema.PREF_ID_LANGUAGE or item_id == prefs_schema.PREF_ID_THEME) {
@@ -530,7 +537,7 @@ pub export fn snip_core_pin_label(command: u32, label: *[32]u8) callconv(.c) voi
 pub export fn snip_core_pin_default(top: bool) callconv(.c) void {
     const state = &(core_state orelse return);
     state.cfg.pin_always_on_top = top;
-    state.store();
+    state.touch();
 }
 
 pub export fn snip_core_pin_snap_enabled() callconv(.c) bool {
@@ -718,7 +725,7 @@ pub export fn snip_core_set_last_dir(path: [*:0]const u8) callconv(.c) void {
     const state = &(core_state orelse return);
     const dir = std.mem.span(path);
     if (!std.mem.eql(u8, dir, std.mem.sliceTo(&state.cfg.last_dir, 0)) and config.Config.set_text(&state.cfg.last_dir, dir))
-        state.store();
+        state.touch();
 }
 
 pub export fn snip_core_output_dir(recording: bool) callconv(.c) [*:0]const u8 {
@@ -873,7 +880,7 @@ pub export fn snip_core_prefs_blur() callconv(.c) void {
     if (state.prefs.editing_rate) {
         var changed = false;
         state.prefs.commit_rate(&state.cfg, &changed);
-        if (changed) state.store();
+        if (changed) state.touch();
     }
     state.prefs.blur();
 }
@@ -1138,7 +1145,7 @@ pub export fn snip_core_prefs_mouse(
     const act = state.prefs.on_mouse(&state.cfg, kind, x, y, wheel_y, now_ms, &changed);
     if (changed) state.session.stream.push(.{ .kind = .preference });
     if (changed) {
-        state.store();
+        state.touch();
         if (history_mode != snip_core_history_mode()) _ = state.session.recall(.settings);
     } else if (act == .clear_history) {
         _ = state.session.recall(.clear);
@@ -1160,7 +1167,7 @@ pub export fn snip_core_prefs_key(key: u32, modifiers: u32) callconv(.c) bool {
     const handled = state.prefs.on_key(&state.cfg, key, modifiers, &changed);
     if (changed) {
         state.session.stream.push(.{ .kind = .preference });
-        state.store();
+        state.touch();
     }
     return handled;
 }
@@ -1299,7 +1306,7 @@ pub export fn snip_core_invoke(session: u64, button: u32) callconv(.c) bool {
     const id: toolbar.ToolbarButtonId = @fromBackingInt(@intCast(button));
     if (!state.session.accepts(id)) return false;
     state.session.trigger_toolbar_button(id);
-    if (state.session.is_active()) state.session.flush_layers() else if (state.cfg.tool_settings_changed(&state.baseline.tools())) state.store();
+    if (state.session.is_active()) state.session.flush_layers() else if (state.cfg.tool_settings_changed(&state.baseline.tools())) state.touch();
     return true;
 }
 
@@ -1618,6 +1625,6 @@ const record_exports = struct {
 
     pub export fn snip_core_record_remember(bar: *const record.Bar) callconv(.c) void {
         const state = &(core_state orelse return);
-        if (record.remember(&state.cfg, bar, state.prefs.click_effects_available)) state.store();
+        if (record.remember(&state.cfg, bar, state.prefs.click_effects_available)) state.touch();
     }
 };

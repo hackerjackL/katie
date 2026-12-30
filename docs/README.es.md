@@ -69,7 +69,7 @@ Los atajos se cambian en **Preferencias → Atajos** desde el menú de la bandej
 - GitHub Releases: <https://github.com/hackerjackL/katie/releases>
 - AtomGit Releases (espejo para China): <https://atomgit.com/lhwLHWjackL/katie/releases>
 
-Descomprime y ejecuta — no hace falta instalar nada. KaTie lee `katie.ini` junto al ejecutable; copia `config.example.ini` a `katie.ini` para personalizarlo.
+Descomprime y ejecuta — no hace falta instalar nada. Los ajustes se guardan en `%APPDATA%\KaTie\katie.ini`, sin dejar archivos en el escritorio; coloca un `katie.ini` junto al ejecutable (por ejemplo copiado de `config.example.ini`) para un modo totalmente portátil. Los cambios de preferencias y herramientas se agrupan y se escriben una sola vez al cerrar Preferencias o al salir de KaTie.
 
 ## Actualización automática
 

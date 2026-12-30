@@ -358,6 +358,7 @@ void snip_core_set_system(uint32_t language, bool dark);
 void snip_core_set_pictures(const char *path);
 size_t snip_core_config_snapshot(char *out, size_t capacity);
 void snip_core_reload_config(void);
+void snip_core_flush_config(void);
 const char *snip_core_block_apps(void);
 bool snip_core_set_block_apps(const char *text);
 bool snip_core_disable_exit_ask(snip_exit_source_t source);

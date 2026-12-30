@@ -69,7 +69,7 @@ Shortcuts can be changed in **Preferences → Hotkeys** from the tray menu.
 - GitHub Releases: <https://github.com/hackerjackL/katie/releases>
 - AtomGit Releases (mirror for mainland China): <https://atomgit.com/lhwLHWjackL/katie/releases>
 
-Unzip and run — no installation needed. KaTie reads `katie.ini` next to the executable; copy `config.example.ini` to `katie.ini` to customize it.
+Unzip and run — no installation needed. Settings are stored in `%APPDATA%\KaTie\katie.ini`; place a `katie.ini` next to `katie.exe` (for example copied from `config.example.ini`) to run in fully portable mode. Preference and tool changes are batched and written once when Preferences closes or KaTie exits.
 
 ## Auto update
 

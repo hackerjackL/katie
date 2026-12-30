@@ -8,6 +8,8 @@
 
 - 全新原创 KaTie Logo 与应用图标：浅色网格底上的取景框、胶带、图钉与标签图形，全部从零绘制，不包含任何第三方 Logo 素材。
 - 使用最新 10 次跑分刷新 README 性能图表（2560×1600 下 DXGI 平均 121.3 ms、GDI 平均 215.2 ms），数据保存在 `docs/benchmark-results.json`。
+- 配置默认改存到 `%APPDATA%\KaTie\katie.ini`（在 exe 旁保留 `katie.ini` 仍可启用便携模式），从桌面运行不再生成桌面 `katie.ini`。
+- 偏好与工具状态改为批量暂存，在关闭首选项或退出 KaTie 时一次写入，不再每次改设置或每次截图都写盘。
 - 命令行新增 `katie update --source github|atomgit`，可将更新查询固定到单一平台；`katie status --json` 新增 `update.auto` 与 `update.available`。
 - 托盘菜单新增“检查更新”，点击后打开更新页并立即检查。
 - 浅色主题 UI 优化：导航选中态强调色、强调色复选框与单选框、关于页新增 AtomGit 仓库按钮。

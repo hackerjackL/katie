@@ -398,6 +398,7 @@ static void fit_preferences(HWND hwnd, const RECT *suggested, UINT dpi) {
 static void prefs_activation(bool active) {
     if (active == g_prefs.active) return;
     g_prefs.active = active;
+    if (!active) snip_core_flush_config();
     win_bar_refresh_shortcuts();
     /* A topmost preview can cover the close button. Share its level only
      * while Preferences is active, leaving live recording controls alone. */
@@ -530,6 +531,7 @@ static LRESULT CALLBACK prefs_wnd_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARA
                 g_prefs.timer_running = false;
             }
             snip_core_prefs_blur();
+            snip_core_flush_config();
             win_apply_preferences();
             ShowWindow(hwnd, SW_HIDE);
             field_reset();

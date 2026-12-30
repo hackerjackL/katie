@@ -6,6 +6,7 @@
  * empty document on the next save.
  */
 #include "win_platform.h"
+#include <shlobj.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -26,6 +27,42 @@ static void default_path(WCHAR *out, size_t cap)
         lstrcpyW(slash + 1, L"katie.ini");
     else
         out[0] = 0;
+}
+
+static bool file_exists(const WCHAR *path)
+{
+    DWORD attr = GetFileAttributesW(path);
+    return attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY);
+}
+
+static bool neighbor(const WCHAR *ini, const WCHAR *name)
+{
+    WCHAR path[MAX_PATH];
+    const WCHAR *slash = wcsrchr(ini, L'\\');
+    if (!slash) return false;
+    size_t dir = (size_t)(slash - ini) + 1, len = (size_t)lstrlenW(name);
+    if (dir + len >= MAX_PATH) return false;
+    memcpy(path, ini, dir * sizeof(WCHAR));
+    memcpy(path + dir, name, (len + 1) * sizeof(WCHAR));
+    return file_exists(path);
+}
+
+/* Settings stay under the user profile unless the user opts into portable
+ * mode by keeping katie.ini (or a 2.0 preview file) beside the executable. */
+static bool roaming_path(WCHAR *out, size_t cap)
+{
+    const WCHAR *vars[] = {L"APPDATA", L"LOCALAPPDATA"};
+    for (size_t i = 0; i < ARRAYSIZE(vars); ++i) {
+        DWORD n = GetEnvironmentVariableW(vars[i], out, (DWORD)cap);
+        if (!n || n >= cap || n + ARRAYSIZE(L"\\KaTie\\katie.ini") > cap) continue;
+        lstrcatW(out, L"\\KaTie\\katie.ini");
+        WCHAR dir[MAX_PATH];
+        lstrcpyW(dir, out);
+        *wcsrchr(dir, L'\\') = 0;
+        SHCreateDirectoryExW(NULL, dir, NULL);
+        return true;
+    }
+    return false;
 }
 
 /* The EXE and CLI in the same folder share the opt-in location. Portable copies
@@ -80,8 +117,19 @@ static void ini_resolve(WCHAR *path, size_t cap)
 
 static void ini_path(WCHAR *out, size_t cap)
 {
-    default_path(out, cap);
+    WCHAR portable[MAX_PATH];
+    default_path(portable, cap);
+    if (!portable[0]) {
+        out[0] = 0;
+        return;
+    }
+    lstrcpyW(out, portable);
     ini_resolve(out, cap);
+    if (lstrcmpiW(out, portable)) return;
+    if (file_exists(portable) || neighbor(portable, L"katie-next.ini") || neighbor(portable, L"katie-next.path"))
+        return;
+    WCHAR roaming[MAX_PATH];
+    if (roaming_path(roaming, cap)) lstrcpyW(out, roaming);
 }
 
 static HANDLE lock_file(const WCHAR *path)
@@ -293,10 +341,23 @@ static bool save_as(const WCHAR *file, const char *text, int size, const Revisio
     return ok;
 }
 
+static void ensure_parent(const WCHAR *file)
+{
+    WCHAR dir[MAX_PATH];
+    const WCHAR *slash = wcsrchr(file, L'\\');
+    if (!slash || slash - file >= MAX_PATH) return;
+    int n = (int)(slash - file);
+    if (n == 2) n = 3;
+    memcpy(dir, file, (size_t)n * sizeof(WCHAR));
+    dir[n] = 0;
+    SHCreateDirectoryExW(NULL, dir, NULL);
+}
+
 bool snip_config_replace(const char *path, const char *utf8, size_t size) {
     WCHAR file[MAX_PATH];
     if (size > INI_MAX_BYTES || !MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path, -1, file, MAX_PATH) ||
         lstrcmpiW(file, win_config_name())) return false;
+    ensure_parent(file);
     HANDLE lock = lock_file(file);
     bool ok = lock && save_as(file, utf8, (int)size, &source);
     unlock(lock);

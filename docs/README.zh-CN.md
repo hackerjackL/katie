@@ -69,7 +69,7 @@ KaTie（咔贴）基于 MIT 许可的 [sniplite](https://github.com/MrTangLuyao/
 - GitHub Releases：<https://github.com/hackerjackL/katie/releases>
 - AtomGit Releases（国内镜像）：<https://atomgit.com/lhwLHWjackL/katie/releases>
 
-解压即用，无需安装。配置使用 exe 旁的 `katie.ini`，可将 `config.example.ini` 复制为 `katie.ini` 后修改。
+解压即用，无需安装。默认配置保存在 `%APPDATA%\KaTie\katie.ini`，不会在桌面等目录留下文件；如需完全便携，把 `config.example.ini` 复制为 `katie.ini` 放在 `katie.exe` 旁即可优先使用它。偏好与工具状态会批量暂存，在关闭首选项或退出 KaTie 时一次写入。
 
 ## 自动更新
 

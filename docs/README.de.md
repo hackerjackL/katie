@@ -69,7 +69,7 @@ Tastenkürzel lassen sich im Taskleistenmenü unter **Einstellungen → Tastenk�
 - GitHub Releases: <https://github.com/hackerjackL/katie/releases>
 - AtomGit Releases (Spiegel für China): <https://atomgit.com/lhwLHWjackL/katie/releases>
 
-Entpacken und starten — keine Installation nötig. KaTie liest `katie.ini` neben der ausführbaren Datei; kopieren Sie `config.example.ini` nach `katie.ini`, um sie anzupassen.
+Entpacken und starten — keine Installation nötig. Einstellungen liegen in `%APPDATA%\KaTie\katie.ini` und hinterlassen keine Datei auf dem Desktop; legen Sie eine `katie.ini` neben die ausführbare Datei (z. B. aus `config.example.ini`), um vollständig portabel zu arbeiten. Einstellungs- und Werkzeugänderungen werden gesammelt und erst beim Schließen der Einstellungen oder beim Beenden von KaTie einmalig geschrieben.
 
 ## Automatische Aktualisierung
 
