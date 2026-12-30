@@ -298,7 +298,15 @@ bool snip_core_pin_transform(uint32_t *dst, const uint32_t *src, int32_t width, 
 float snip_core_pin_zoom(float current, int32_t steps, int32_t longest, float initial_fit);
 snip_rect_t snip_core_pin_frame(snip_rect_t view, int32_t width, int32_t height);
 bool snip_core_pin_edit(snip_rect_t frame);
-uint32_t snip_core_pin_key(uint32_t key, uint32_t modifiers);
+typedef struct {
+    int32_t x, y;
+    uint32_t flags;
+} snip_pin_snap_t;
+bool snip_core_pin_snap_enabled(void);
+void snip_core_pin_snap(int32_t x, int32_t y, int32_t width, int32_t height,
+                       int32_t left, int32_t top, int32_t right, int32_t bottom,
+                       int32_t threshold, snip_pin_snap_t *out);
+ uint32_t snip_core_pin_key(uint32_t key, uint32_t modifiers);
 void snip_core_pin_label(uint32_t command, char label[32]);
 void snip_core_pin_default(bool top);
 bool snip_core_pin_ocr(const uint32_t *pixels, int32_t width, int32_t height);

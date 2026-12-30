@@ -18,6 +18,8 @@ KaTie 基于 MIT 许可的 [sniplite](https://github.com/MrTangLuyao/sniplite) �
 ## KaTie 自有增强
 
 - **选区后自动复制原图**：进入标注前自动把未标注截图写入剪贴板；按 Esc 取消标注后原图仍保留。
+- **自动复制开关**：可在首选项 → 截图中关闭或恢复“进入标注前自动复制原图”。
+- **贴图边缘吸附**：拖动贴图时自动吸附当前显示器工作区边缘与中心线，按住 Alt 可临时禁用。
 - **Snipaste 式工作流**：F1 截图，F3 在遮罩中直接贴图，Enter/Ctrl+Enter 复制，Esc 取消。
 - **原生极简 UI**：复用 sniplite 的自绘工具栏、属性栏、选区手柄和放大镜，不依赖 egui、Electron 或 WebView。
 - **便携优先**：`portable_extreme` 单文件 release 约数百 KiB，无安装器、无运行时下载、无控制台窗口。
@@ -105,7 +107,6 @@ src/
 ├── ui/                      # 自绘工具栏、属性栏、首选项、图标
 ├── platform/windows/        # Win32 宿主、DXGI/GDI/WGC、剪贴板、贴图
 └── record/                  # 录屏与 GIF
-legacy/rust/                 # 已归档的初版 Rust/egui 原型（提交 238a6e9）
 ```
 
 ## 设计参考

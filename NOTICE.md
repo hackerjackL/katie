@@ -13,8 +13,8 @@ sniplite is licensed under the MIT License. The full license text is preserved i
 
 - Rebranded the product, executable, window classes, mutex, configuration file, and user-facing strings to KaTie.
 - Added automatic copying of the unannotated crop when a capture enters annotation mode.
+- Added a user-toggle for automatic capture copying and work-area snapping for pinned images.
 - Added Windows CI, portable packaging, real-hotkey smoke testing, and KaTie documentation.
-- Archived the earlier Rust/egui prototype under `legacy/rust`.
 
 ## Third-party references
 

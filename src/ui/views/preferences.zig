@@ -134,11 +134,13 @@ const WidgetId = enum(u16) {
     hdr_output = 212,
     image_format = 213,
     quick_save_selection = 214,
+    auto_copy_capture = 215,
     // Pin
     pin_top = 300,
     pin_text = 301,
     pin_border = 302,
     pin_shadow = 303,
+    pin_snap = 304,
     keep_history,
     clear_history,
     // Record
@@ -424,6 +426,7 @@ pub const PrefsUi = struct {
                 self.add_path(x0, &y, pane_w, row_h, gap, scale, .choose_save_dir, cfg.output_dir(false), locale);
                 self.add_check_help(platform, x0, &y, pane_w, row_h, gap, scale, .quick_save_selection, locale.tr(.quick_save_selection), cfg.quick_save_selection, locale.tr(.quick_save_hint));
                 self.add_choice(.checkbox, x0, &y, pane_w, row_h, gap, .also_save, locale.tr(.also_save_to_file_when), cfg.also_save_on_copy);
+                self.add_choice(.checkbox, x0, &y, pane_w, row_h, gap, .auto_copy_capture, locale.tr(.pref_auto_copy_capture), cfg.auto_copy_capture);
                 self.add_combo(x0, &y, split, field_w, row_h, gap, .image_format, std.mem.span(i18n.text(cfg.active_language(), .pref_image_format)), &image_opts, @intFromBool(cfg.default_format == .jpeg));
                 self.add_combo(x0, &y, split, field_w, row_h, gap, .hdr_output, locale.tr(.hdr_output_mode), &output_opts, @intFromBool(cfg.hdr_output));
                 y += dip(scale, 12);
@@ -459,6 +462,7 @@ pub const PrefsUi = struct {
                 self.add_choice(.checkbox, x0, &y, pane_w, row_h, gap, .pin_text, locale.tr(.allow_pinning_plain_clipboard_text), cfg.pin_text_enabled);
                 self.add_choice(.checkbox, x0, &y, pane_w, row_h, gap, .pin_border, locale.tr(.pin_border), cfg.pin_border);
                 self.add_choice(.checkbox, x0, &y, pane_w, row_h, gap, .pin_shadow, locale.tr(.pin_shadow), cfg.pin_shadow);
+                self.add_choice(.checkbox, x0, &y, pane_w, row_h, gap, .pin_snap, locale.tr(.pref_pin_snap), cfg.pin_snap_enabled);
                 y += dip(scale, 10);
                 self.add_heading_help(platform, x0, &y, pane_w, scale, locale.tr(.capture_history), locale.tr(.history_hint));
                 const hint = locale.tr(if (cfg.cache_history_on_disk) .history_disk_hint else .history_memory_hint);
@@ -1227,6 +1231,7 @@ pub const PrefsUi = struct {
             .open_capture => cfg.open_capture_on_launch = !cfg.open_capture_on_launch,
             .quick_save_selection => cfg.quick_save_selection = !cfg.quick_save_selection,
             .also_save => cfg.also_save_on_copy = !cfg.also_save_on_copy,
+            .auto_copy_capture => cfg.auto_copy_capture = !cfg.auto_copy_capture,
             .app_name => cfg.app_name_prefix = !cfg.app_name_prefix,
             .rotate_sel => cfg.rotate_selection = !cfg.rotate_selection,
             .remember_tools => cfg.remember_tools = !cfg.remember_tools,
@@ -1238,6 +1243,7 @@ pub const PrefsUi = struct {
             .pin_border => cfg.pin_border = !cfg.pin_border,
             .keep_history => cfg.keep_history = !cfg.keep_history,
             .pin_shadow => cfg.pin_shadow = !cfg.pin_shadow,
+            .pin_snap => cfg.pin_snap_enabled = !cfg.pin_snap_enabled,
             .rec_follow => cfg.rec_follow_save_dir = true,
             .rec_custom => cfg.rec_follow_save_dir = false,
             .rec_border => cfg.rec_border = !cfg.rec_border,

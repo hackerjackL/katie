@@ -1028,9 +1028,25 @@ static void keep_pin_visible(RECT *bounds) {
     OffsetRect(bounds, dx, dy);
 }
 
+static void pin_status(win_pin_data_t *p, const wchar_t *text);
+
 static void move_pin(win_pin_data_t *p, int x, int y, bool final) {
     RECT bounds = p->bounds, shifted = p->view;
     OffsetRect(&bounds, x - bounds.left, y - bounds.top);
+    bool snapped = false;
+    if (snip_core_pin_snap_enabled() && GetAsyncKeyState(VK_MENU) >= 0) {
+        MONITORINFO mi = { .cbSize = sizeof(mi) };
+        if (GetMonitorInfoW(MonitorFromRect(&bounds, MONITOR_DEFAULTTONEAREST), &mi)) {
+            snip_pin_snap_t snap;
+            snip_core_pin_snap(bounds.left, bounds.top, bounds.right - bounds.left,
+                               bounds.bottom - bounds.top, mi.rcWork.left, mi.rcWork.top,
+                               mi.rcWork.right, mi.rcWork.bottom, 12, &snap);
+            if (snap.flags) {
+                OffsetRect(&bounds, snap.x - bounds.left, snap.y - bounds.top);
+                snapped = true;
+            }
+        }
+    }
     if (final) keep_pin_visible(&bounds);
     if (EqualRect(&bounds, &p->bounds)) return;
     OffsetRect(&shifted, bounds.left - p->bounds.left, bounds.top - p->bounds.top);
@@ -1050,6 +1066,10 @@ static void move_pin(win_pin_data_t *p, int x, int y, bool final) {
         } else if (!SetWindowPos(p->hwnd, NULL, view.left, view.top, 0, 0, flags)) return;
         if (p->layer && !win_pin_layer_move(p->layer, view)) win_pin_layer_close(&p->layer);
         pin_geometry(p, bounds, view);
+    }
+    if (final && snapped) {
+        win_label_t label;
+        pin_status(p, win_label(label, WL_SNAPPED));
     }
 }
 

@@ -532,6 +532,15 @@ pub export fn snip_core_pin_default(top: bool) callconv(.c) void {
     state.store();
 }
 
+pub export fn snip_core_pin_snap_enabled() callconv(.c) bool {
+    const state = &(core_state orelse return true);
+    return state.cfg.pin_snap_enabled;
+}
+
+pub export fn snip_core_pin_snap(x: i32, y: i32, width: i32, height: i32, left: i32, top: i32, right: i32, bottom: i32, threshold: i32, out: *pin.Snap) callconv(.c) void {
+    out.* = pin.snap(x, y, width, height, left, top, right, bottom, threshold);
+}
+
 // Keep the current zoom and position whenever the whole pin fits. Only
 // constrain the editor, never the floating window restored on exit.
 pub export fn snip_core_pin_frame(view: types.Rect, width: i32, height: i32) callconv(.c) types.Rect {

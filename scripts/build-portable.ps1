@@ -21,7 +21,12 @@ try {
     Copy-Item "zig-out\bin\katie.exe" $stage -Force
     Copy-Item "README.md" $stage -Force
     Copy-Item "config.example.ini" $stage -Force
-    Copy-Item "zig-out\bin\katie.exe" "katie.exe" -Force
+    try {
+        Copy-Item "zig-out\bin\katie.exe" "katie.exe" -Force -ErrorAction Stop
+    }
+    catch {
+        Write-Warning "KaTie is running; portable package was built but root katie.exe was not replaced."
+    }
 
     $zip = Join-Path $root "dist\katie-portable.zip"
     Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip -Force

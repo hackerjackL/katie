@@ -1039,7 +1039,7 @@ pub const OverlaySession = struct {
         self.dirty_badge = true;
         const intent = self.intent;
         self.intent = .edit;
-        if (intent == .edit and !self.original_copied and self.sink == null and !self.pin_edit) {
+        if (intent == .edit and self.cfg.auto_copy_capture and !self.original_copied and self.sink == null and !self.pin_edit) {
             self.original_copied = self.copy_original_to_clipboard();
         }
         if (!explicit_command) self.run_selection(intent);
@@ -4049,6 +4049,10 @@ test "KaTie copies the original crop once before annotation" {
     session.phase = .choosing;
     session.intent = .edit;
     session.selection = .{ .left = 10, .top = 12, .right = 74, .bottom = 60 };
+    cfg.auto_copy_capture = false;
+    session.accept_selection(true);
+    try std.testing.expectEqual(@as(usize, 0), test_clipboard_count);
+    cfg.auto_copy_capture = true;
     session.accept_selection(true);
     try std.testing.expectEqual(@as(usize, 1), test_clipboard_count);
     session.accept_selection(true);

@@ -108,3 +108,35 @@ pub fn zoom(current: f32, steps: i32, longest: i32, initial_fit: f32) f32 {
     const limit = @min(16.0, 16000.0 / @as(f32, @floatFromInt(@max(1, longest))));
     return @min(limit, @max(minimum, z));
 }
+
+pub const Snap = extern struct {
+    x: i32,
+    y: i32,
+    flags: u32,
+};
+
+fn nearest(value: i32, targets: []const i32, threshold: i32) struct { value: i32, hit: bool } {
+    var best = value;
+    var distance = threshold + 1;
+    for (targets) |target| {
+        const candidate: i32 = @intCast(@abs(target - value));
+        if (candidate <= threshold and candidate < distance) {
+            best = target;
+            distance = candidate;
+        }
+    }
+    return .{ .value = best, .hit = distance <= threshold };
+}
+
+// Snap a dragged pin to work-area edges and center lines. Bit 0 marks X and
+// bit 1 marks Y so the host can show feedback without re-running the math.
+pub fn snap(x: i32, y: i32, width: i32, height: i32, left: i32, top: i32, right: i32, bottom: i32, threshold: i32) Snap {
+    const w = @max(1, width);
+    const h = @max(1, height);
+    const limit = @max(0, threshold);
+    const x_targets = [_]i32{ left, right - w, left + @divTrunc(right - left - w, 2) };
+    const y_targets = [_]i32{ top, bottom - h, top + @divTrunc(bottom - top - h, 2) };
+    const sx = nearest(x, &x_targets, limit);
+    const sy = nearest(y, &y_targets, limit);
+    return .{ .x = sx.value, .y = sy.value, .flags = @as(u32, @intFromBool(sx.hit)) | (@as(u32, @intFromBool(sy.hit)) << 1) };
+}

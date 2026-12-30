@@ -196,3 +196,17 @@ test "disk history defaults on independently of legacy persistence and the maste
         try expect(copy.keep_history and !copy.cache_history_on_disk);
     }
 }
+
+test "KaTie capture and pin preferences persist in the portable INI" {
+    var cfg = config.Config{ .auto_copy_capture = false, .pin_snap_enabled = false };
+    var buf: [4096]u8 = undefined;
+    const text = try ini.format(&cfg, &buf);
+    try expect(std.mem.indexOf(u8, text, "auto_copy_capture=0") != null);
+    try expect(std.mem.indexOf(u8, text, "pin_snap_enabled=0") != null);
+    var copy = config.Config{};
+    ini.parse(&copy, text);
+    try expect(!copy.auto_copy_capture and !copy.pin_snap_enabled);
+    copy.restore_page_defaults(1);
+    copy.restore_page_defaults(2);
+    try expect(copy.auto_copy_capture and copy.pin_snap_enabled);
+}

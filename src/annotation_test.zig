@@ -26,6 +26,24 @@ test "a tall pin can always zoom back to its initial fit" {
     try equal(@as(f32, 0.5), zoom(1, 0, 32000, fit));
 }
 
+test "pin dragging snaps to work-area edges and center lines" {
+    const pin = @import("capture/pin.zig");
+    const edge = pin.snap(8, 8, 200, 100, 0, 0, 1920, 1080, 12);
+    try equal(@as(i32, 0), edge.x);
+    try equal(@as(i32, 0), edge.y);
+    try equal(@as(u32, 3), edge.flags);
+
+    const center = pin.snap(858, 488, 200, 100, 0, 0, 1920, 1080, 12);
+    try equal(@as(i32, 860), center.x);
+    try equal(@as(i32, 490), center.y);
+    try equal(@as(u32, 3), center.flags);
+
+    const free = pin.snap(300, 300, 200, 100, 0, 0, 1920, 1080, 12);
+    try equal(@as(i32, 300), free.x);
+    try equal(@as(i32, 300), free.y);
+    try equal(@as(u32, 0), free.flags);
+}
+
 fn measure(_: ?*anyopaque, _: *const types.Font, _: [*]const u8, len: usize) callconv(.c) types.Size {
     return .{ .width = @intCast(len * 12), .height = 32 };
 }
