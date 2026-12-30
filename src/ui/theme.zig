@@ -39,11 +39,14 @@ pub const PrefPalette = struct {
     thumb_drag: u32,
     popup_edge: u32,
     tip_bg: u32,
+    accent: u32,
+    nav_selected: u32,
+    nav_selected_ink: u32,
 
-    const light = init(0xFFFFFF, 0xF4F5F4, 0x202221, 0x242625);
-    const dark = init(0x222323, 0x1B1C1C, 0xEEEFEE, 0x343535);
+    const light = init(0xFFFFFF, 0xF4F5F4, 0x202221, 0x242625, 0x2563EB, 0x1D4ED8);
+    const dark = init(0x222323, 0x1B1C1C, 0xEEEFEE, 0x343535, 0x60A5FA, 0x93C5FD);
 
-    fn init(paper: u32, rail: u32, ink: u32, tip_bg: u32) PrefPalette {
+    fn init(paper: u32, rail: u32, ink: u32, tip_bg: u32, accent: u32, nav_ink: u32) PrefPalette {
         const field = tone_rgb(paper, ink, 16);
         const hover = 14;
         return .{
@@ -61,6 +64,9 @@ pub const PrefPalette = struct {
             .thumb_drag = tone_rgb(paper, ink, 130),
             .popup_edge = tone_rgb(paper, ink, 45),
             .tip_bg = tip_bg,
+            .accent = accent,
+            .nav_selected = tone_rgb(rail, accent, 30),
+            .nav_selected_ink = nav_ink,
         };
     }
 

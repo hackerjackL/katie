@@ -6,6 +6,7 @@
 
 #include "win_platform.h"
 #include "win_labels.h"
+#include "../recall.h"
 #include <assert.h>
 #include <dwmapi.h>
 #include <shellapi.h>
@@ -217,7 +218,7 @@ static void field_layout(HWND parent, UINT dpi) {
 static void win_prefs_handle_action(uint32_t act) {
     switch (act) {
         case 1:
-            ShellExecuteW(NULL, L"open", L"https://github.com/MrTangLuyao/katie", NULL, NULL, SW_SHOWNORMAL);
+            ShellExecuteW(NULL, L"open", L"https://github.com/hackerjackL/katie", NULL, NULL, SW_SHOWNORMAL);
             break;
         case 2: {
             wchar_t dir[MAX_PATH];
@@ -231,6 +232,9 @@ static void win_prefs_handle_action(uint32_t act) {
         }
         case 3:
             if (*win_config_name()) ShellExecuteW(NULL, L"open", win_config_name(), NULL, NULL, SW_SHOWNORMAL);
+            break;
+        case 4:
+            ShellExecuteW(NULL, L"open", L"https://atomgit.com/lhwLHWjackL/katie", NULL, NULL, SW_SHOWNORMAL);
             break;
         case 9:
         case 10:
@@ -270,7 +274,10 @@ static void win_prefs_handle_action(uint32_t act) {
             break;
 #endif
         case 13:
-            ShellExecuteW(NULL, L"open", L"https://github.com/MrTangLuyao/katie/releases/latest", NULL, NULL, SW_SHOWNORMAL);
+            ShellExecuteW(NULL, L"open", L"https://github.com/hackerjackL/katie/releases/latest", NULL, NULL, SW_SHOWNORMAL);
+            break;
+        case 29:
+            win_history(g_prefs.win, REC_CLEAR, NULL, 0, 0);
             break;
         default:
             break;

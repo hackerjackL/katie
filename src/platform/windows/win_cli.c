@@ -32,6 +32,7 @@ typedef struct {
 } request_t;
 
 static request_t client;
+static uint8_t update_source;
 static struct {
     request_t request;
     HWND caller;
@@ -159,7 +160,8 @@ static int parse(int argc, wchar_t **av) {
     if (input.verb == SNIP_CMD_UPDATE) {
         bool install = input.install, done = false;
         char tag[24] = {0};
-        DWORD status = win_update_cli(install, tag, &done);
+        update_source = input.source;
+        DWORD status = win_update_cli(install, update_source, tag, &done);
         const char *state = !status ? "portable" : status == SNIP_UPDATE_AVAILABLE ? "newer" :
                             status == SNIP_UPDATE_LATEST ? "latest" : "error";
         if (client.flags & JSON) {
@@ -322,6 +324,12 @@ static int status(win_context_t *win, const request_t *req, HWND caller) {
     if (json && n > 0) {
 #if SNIP_HAS_RECORD
         n += _snprintf(buf+n, sizeof(buf)-n, "\"recording\":%d,", win_record_state());
+#endif
+#if SNIP_HAS_UPDATE
+        const char *tag = snip_update_available_tag();
+        if (n < 0 || n + 80 >= (int)sizeof(buf)) return FAILED_REQUEST;
+        n += _snprintf(buf+n, sizeof(buf)-n, "\"update\":{\"auto\":%s,\"available\":%s%s%s},",
+                       json_bool(snip_update_auto()), tag ? "\"" : "", tag ? tag : "null", tag ? "\"" : "");
 #endif
         n += _snprintf(buf+n, sizeof(buf)-n, "\"hotkeys\":{");
     }

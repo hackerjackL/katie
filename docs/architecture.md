@@ -26,7 +26,7 @@ Screenshots and closed pins share up to 24 entries. History stores BGRA or linea
 
 The UI publishes each entry before a single background writer saves its pixels. While a write is pending, paging reads the in-memory source. The writer releases that source only after the complete file is readable. A failed write keeps the source available. Clearing history, disabling it or exiting cancels queued writes and waits for at most one active write.
 
-Set `cache_history_on_disk=0` in the `[sniplite]` section of `sniplite.ini` for memory-only history. The default is `1`. The shared memory budget is equivalent to 64 MiB of SDR or 128 MiB of HDR. Pending writes count toward this budget. Disk mode can stage a single larger image up to the disk limit. Changing storage modes keeps the newest entries that fit.
+Set `cache_history_on_disk=0` in the `[katie]` section of `katie.ini` for memory-only history. The default is `1`. The shared memory budget is equivalent to 64 MiB of SDR or 128 MiB of HDR. Pending writes count toward this budget. Disk mode can stage a single larger image up to the disk limit. Changing storage modes keeps the newest entries that fit.
 
 Screenshots and closed pins have separate session counters. The badge shows the original entry number and the latest number assigned in that group. Adding a fourth screenshot changes the third screenshot's badge from 3/3 to 3/4. Restoring, clearing or evicting entries never reuses their numbers until the application restarts.
 
@@ -46,21 +46,21 @@ The Windows command client uses the same capture sink. Its message format contai
 
 ## Settings
 
-`ini.zig` edits the existing `[sniplite]` section in `sniplite.ini`. The host resolves the file and handles encoding and replacement. On Windows the directory marker and writer mutex match 1.x. Reading a file does not rewrite it. Before saving, the core reads it again and merges only fields that differ from the last successful save. Unknown keys and other sections survive. A preview file can seed a missing configuration but never overrides an existing one.
+`ini.zig` edits the existing `[katie]` section in `katie.ini`. Legacy `[sniplite]` sections are read for compatibility and written back as `[katie]`. The host resolves the file and handles encoding and replacement. On Windows the directory marker and writer mutex match 1.x. Reading a file does not rewrite it. Before saving, the core reads it again and merges only fields that differ from the last successful save. Unknown keys and other sections survive. A preview file can seed a missing configuration but never overrides an existing one.
 
 The build packs the shared and host-specific eight-language tables together. Update the corresponding `labels.tsv` when adding messages. The generated catalog must keep its language order in sync with `config.Language`.
 
 ## Updates
 
-The core compares the numeric components of a release tag with `config.version`. A missing patch component is zero. The hosts check `MrTangLuyao/sniplite/releases/latest` on request or once a day if enabled. Installation always requires a click.
+The core compares the numeric components of a release tag with `config.version`. A missing patch component is zero. The updater checks `hackerjackL/katie` on GitHub Releases first and falls back to the AtomGit Releases API (`lhwLHWjackL/katie`) when GitHub is unreachable. The GUI checks once 15 seconds after startup and then once a day when `auto_update` is enabled; the CLI checks on demand. `katie update --source github|atomgit` pins the lookup to one platform.
 
-Publish a stable tag matching the app version with a leading `v`. Mark it as latest only once all assets are available. Both 2.x hosts require the release asset size and SHA-256 from GitHub. The installer and DMG retain their original names. Portable editions omit the updater.
+Publish a stable tag matching the app version with a leading `v`. Mark it as latest only once all assets are available. The updater requires the release asset size and SHA-256 from the release metadata, for both GitHub and AtomGit. Portable editions include the updater and replace `katie.exe` in place.
 
 | File | Consumer |
 | --- | --- |
-| `sniplite_win_setup_amd64.exe` | Installed Windows copies. The 1.x updater requests this exact name. Versions 1.7.0 and 1.7.1 require a one-time manual upgrade in the original folder. The installer preserves settings and optional OCR files. |
-| `sniplite-macOS-arm64.dmg` | Apple Silicon. The updater checks bundle identity, version and signature before swapping the bundles on the same volume. |
-| `sniplite-macOS-x86_64.dmg` | Intel Macs. The same checks apply to the Intel app. |
+| `katie.exe` | Portable Windows copies. Downloaded to a temporary file beside the running executable, verified, swapped into place and restarted. |
+| `katie-portable.zip` | Portable bundle (`katie.exe`, `README.md`, `config.example.ini`) for manual download. |
+| `katie_win_setup_amd64.exe` | Installed Windows copies built by the installer edition. |
 
 For macOS distribution, set `SIGN_ID` explicitly so the build machine cannot silently select a different local identity. Keep the bundle identifier stable. Test both DMGs from a writable installation of the previous release. A new signed app must satisfy the previous app's designated requirement. Ad hoc builds check the new signature without pinning the old build's identity.
 

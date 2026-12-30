@@ -11,11 +11,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define INSTALLER "sniplite_win_setup_amd64.exe"
+#define INSTALLER "katie_win_setup_amd64.exe"
 #define PORTABLE_ASSET "katie.exe"
 #define KATIE_GITHUB_REPO L"/hackerjackL/katie"
 #define KATIE_ATOMGIT_REPO L"/lhwLHWjackL/katie"
-#define ARP L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SnipLite"
+#define ARP L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\KaTie"
 
 typedef struct {
     HWND owner;
@@ -73,7 +73,7 @@ static int installed(wchar_t dir[MAX_PATH]) {
     if (leaf - app >= MAX_PATH - 32) return -1;
     lstrcpynW(dir, app, (int)(leaf - app) + 1);
     if (lstrcmpiW(leaf + 1, L"katie.exe") && lstrcmpiW(leaf + 1, L"sniplite.exe")) return 0;
-    wsprintfW(path, L"%s\\sniplite-uninstall.exe", dir);
+    wsprintfW(path, L"%s\\katie-uninstall.exe", dir);
     DWORD attr = GetFileAttributesW(path);
     int portable = attr == INVALID_FILE_ATTRIBUTES && GetLastError() == ERROR_FILE_NOT_FOUND ? 0 : -1;
     HKEY key;
@@ -179,7 +179,9 @@ static bool location_ok(const char *location) {
     return status == SNIP_UPDATE_AVAILABLE || status == SNIP_UPDATE_LATEST;
 }
 
-static void transfer(update_job_t *j) {
+/* source: 0 asks GitHub first and falls back to AtomGit, 1 uses GitHub only,
+ * 2 uses AtomGit only. An explicit source wins over the test environment. */
+static void transfer(update_job_t *j, int source) {
     HINTERNET session = WinHttpOpen(L"katie", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, NULL, NULL, 0);
     j->error = SNIP_UPDATE_NETWORK;
     if (!session) return;
@@ -194,12 +196,13 @@ static void transfer(update_job_t *j) {
     j->location[0] = 0;
     char force_atomgit[8];
     DWORD forced = GetEnvironmentVariableA("KATIE_UPDATE_FORCE_ATOMGIT", force_atomgit, sizeof(force_atomgit));
-    bool try_github = !(forced && force_atomgit[0] == '1');
+    if (!source && forced && force_atomgit[0] == '1') source = 2;
+    bool try_github = source != 2;
     bool github = try_github && win_http_get(session, L"github.com", L"/hackerjackL/katie/releases/latest", NULL, 0, NULL, j->location, (win_transfer_t){0});
     if (github && location_ok(j->location)) {
         j->source = 1;
         j->error = 0;
-    } else {
+    } else if (source != 1) {
         BYTE *json = malloc(128 * 1024);
         DWORD n = 0;
         if (json && win_http_get(session, L"api.atomgit.com", L"/api/v5/repos/lhwLHWjackL/katie/releases/latest",
@@ -220,7 +223,7 @@ static void transfer(update_job_t *j) {
 
 static DWORD WINAPI worker(void *arg) {
     update_job_t *j = arg;
-    transfer(j);
+    transfer(j, 0);
     HWND owner = j->owner;
     InterlockedExchange(&j->complete, 1);
     PostMessageW(owner, WM_UPDATE_READY, 0, 0);
@@ -276,16 +279,16 @@ static void cleanup(void) {
 
 /* The console checks or installs without starting a daemon. Installed copies
  * hand off to setup; portable copies replace katie.exe in place. */
-DWORD win_update_cli(bool install, char tag[24], bool *done) {
+DWORD win_update_cli(bool install, int source, char tag[24], bool *done) {
     wchar_t dir[MAX_PATH];
     int setup = installed(dir);
     if (setup < 0) return SNIP_UPDATE_INSTALL_ERROR;
-    transfer(&job);
+    transfer(&job, source);
     if (job.error) return job.error;
     DWORD state = snip_update_check(job.location, tag);
     if (install && state == SNIP_UPDATE_AVAILABLE) {
         memcpy(job.tag, tag, sizeof(job.tag));
-        transfer(&job);
+        transfer(&job, source);
         if (!job.error && (job.portable ? job.setup[0] : job.guard != NULL))
             *done = job.portable ? install_portable() : install_update(true);
         cleanup();

@@ -9,7 +9,7 @@ const mem = std.mem;
 const Archive = @import("archive.zig");
 const Build = @This();
 
-const models = "ocr-2/katie_ocr.zip";
+const models = "ocr-2/sniplite_ocr.zip";
 const max_archive = 16 * 1024 * 1024;
 
 io: Io,
@@ -37,8 +37,8 @@ fn run(b: Build, argv: []const []const u8) !void {
 fn resources(b: Build) ![]const u8 {
     try b.out.createDirPath(b.io, "ocr-2");
     const sources = [_][]const u8{
-        "https://github.com/MrTangLuyao/katie-ocr/releases/download/" ++ models,
-        "https://github.com/MrTangLuyao/katie/releases/download/" ++ models,
+        "https://github.com/MrTangLuyao/sniplite-ocr/releases/download/" ++ models,
+        "https://github.com/MrTangLuyao/sniplite/releases/download/" ++ models,
     };
     const model_hash = "95f755e54b201f0276e6e024300ff9185486774301cdfdeae57dc874caffb29e";
     const limit: Io.Limit = .limited(12_000_000);

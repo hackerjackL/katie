@@ -1,23 +1,23 @@
 # Automation
 
-Run `sniplite help` to see the commands in your edition. Use `sniplite.exe` on Windows or the binary inside the app bundle on macOS. A command starts the local instance as needed. Use the same edition for the client and the running instance.
+Run `katie help` to see the commands in your edition. Use `katie.exe` on Windows. A command starts the local instance as needed. Use the same edition for the client and the running instance.
 
 Commands suppress routine desktop notifications by default. Add `--notify` to show them for one command. This does not change terminal output, exit codes, MCP request notices or recording warnings.
 
 ## Capture and edit
 
 ```sh
-sniplite capture --rect 40,60,900,600 --out shot.png --clip --pin
-sniplite select 40,60,900,600
-sniplite draw rect 10,20,120,90 --color 4488FF --fill
-sniplite draw line 40,310,380,320 --bend 0,35
-sniplite draw arrow 40,200,380,210 --bend 20,-50 --size 4
-sniplite draw number 360,220 --text "Next"
-sniplite draw text 18,280 --text "Example" --color FF5500
-sniplite edit undo
-sniplite edit redo
-sniplite export annotated.png
-sniplite edit pin
+katie capture --rect 40,60,900,600 --out shot.png --clip --pin
+katie select 40,60,900,600
+katie draw rect 10,20,120,90 --color 4488FF --fill
+katie draw line 40,310,380,320 --bend 0,35
+katie draw arrow 40,200,380,210 --bend 20,-50 --size 4
+katie draw number 360,220 --text "Next"
+katie draw text 18,280 --text "Example" --color FF5500
+katie edit undo
+katie edit redo
+katie export annotated.png
+katie edit pin
 ```
 
 - `capture` takes a screenshot. Combine destinations, or use `--wait` for an interactive selection.
@@ -29,11 +29,11 @@ sniplite edit pin
 ## OCR
 
 ```sh
-sniplite ocr image.png --json
-sniplite ocr --rect 40,60,900,600
-sniplite ocr --selection --json
-sniplite ocr --full --copy
-sniplite ocr image.png --copy --notify
+katie ocr image.png --json
+katie ocr --rect 40,60,900,600
+katie ocr --selection --json
+katie ocr --full --copy
+katie ocr image.png --copy --notify
 ```
 
 Choose one source to return text. Omit it for the interactive picker. The MCP tool `sniplite_ocr` accepts `image`, `rect`, `selection: true` or `full: true`. Automatic recognition preserves the clipboard unless you pass `--copy` or `copy: true`. If you selected a network provider in Preferences, confirm sending the image with `--allow-network` or `allow_network: true` for that call. The same rule applies to OCR actions on pins and selections, including `pins ocr --allow-network` and `edit ocr-copy --allow-network`.
@@ -41,11 +41,11 @@ Choose one source to return text. Omit it for the interactive picker. The MCP to
 ## Record
 
 ```sh
-sniplite record start --rect 40,60,900,600 --out demo.mp4
-sniplite record status --json
-sniplite record pause
-sniplite record resume
-sniplite record stop
+katie record start --rect 40,60,900,600 --out demo.mp4
+katie record status --json
+katie record pause
+katie record resume
+katie record stop
 ```
 
 Omit the rectangle for the primary screen. Use `record select` for the interactive picker. Use `--gif --out demo.gif` for GIF. Direct recording skips the countdown and preserves recording preferences. Start and stop are asynchronous. Wait for state 1 before pausing and state 0 before opening the output file.
@@ -60,9 +60,20 @@ Omit the rectangle for the primary screen. Use `record select` for the interacti
 
 Commands support `--json`. Exit codes are 0 success, 1 failed, 2 invalid arguments, 3 not running, 4 clipboard empty, 5 hotkey unavailable and 6 canceled. Check the output file after recording finishes.
 
+## Update
+
+```sh
+katie update --json                        # check: GitHub first, AtomGit fallback
+katie update --source github --json        # check only GitHub
+katie update --source atomgit --json       # check only AtomGit
+katie update --install --json              # download, verify and install the newer release
+```
+
+The update command reads the latest stable tag from GitHub Releases and falls back to the AtomGit Releases API when GitHub is unreachable. `--source` pins the lookup to one platform; `KATIE_UPDATE_FORCE_ATOMGIT=1` forces AtomGit when no source is given. Downloads are verified against the asset size and SHA-256 digest from the release metadata. `katie status --json` reports `update.auto` and the pending `update.available` tag.
+
 ## Local MCP
 
-Full and installer editions include a stdio server. Register the absolute executable path with the single argument `mcp` in a trusted client. Run `sniplite mcp config` to print a configuration with the current executable path, or `sniplite mcp tools` to inspect the schemas. The client starts the server and discovers the tools. No network listener or separate runtime is needed.
+Full and installer editions include a stdio server. Register the absolute executable path with the single argument `mcp` in a trusted client. Run `katie mcp config` to print a configuration with the current executable path, or `katie mcp tools` to inspect the schemas. The client starts the server and discovers the tools. No network listener or separate runtime is needed.
 
 Use Preferences to copy the configuration or disable MCP calls. A connected client can see the screen and control the editor. Review its tool permissions. Calls sent to the running application show a notice with the client-supplied name when available. A name is not proof of identity.
 

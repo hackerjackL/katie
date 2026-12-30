@@ -26,6 +26,8 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "ProductName", "KaTie"
+            VALUE "CompanyName", "lhwLHWjackL"
+            VALUE "LegalCopyright", "Copyright (c) 2026 lhwLHWjackL"
             VALUE "FileDescription", SNIP_DESCRIPTION
             VALUE "FileVersion", SNIP_VERSION
             VALUE "ProductVersion", SNIP_VERSION

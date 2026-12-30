@@ -2,6 +2,41 @@
 
 **English** | [简体中文](chagelog_cn.md)
 
+## [Unreleased]
+
+### Added
+
+- CLI `katie update --source github|atomgit` to pin the update lookup to one platform; `katie status --json` now reports `update.auto` and `update.available`.
+- Tray menu item to check for updates and open the Update page.
+- Light-theme UI polish: accent-colored selected navigation, accent checkboxes and radios, and an AtomGit repository button on the About page.
+- Multi-language documentation: English primary README plus Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German and Spanish versions.
+
+### Fixed
+
+- Fixed About and manual-download links to point at the KaTie repository.
+- Fixed the "Clear history" button in Preferences.
+- Fixed filename rule labels showing the old `sniplite_` prefix.
+- Aligned installed-edition updater names with the KaTie installer (`KaTie` ARP key, `katie-uninstall.exe`, `katie_win_setup_amd64.exe`) and restored upstream OCR archive URLs in packaging.
+
+## [KaTie 0.3.0]
+
+### Added
+
+- Light geek-style KaTie logo, application icon and light-theme brand artwork.
+- Release-based auto-update: checks GitHub Releases first, falls back to AtomGit Releases, verifies asset size and SHA-256, and replaces the portable `katie.exe` in place.
+- Automatic update checks enabled by default for portable editions (`auto_update=1`).
+
+### Fixed
+
+- Fixed configuration-key availability so portable editions no longer expose OCR and recording keys when update is enabled.
+
+## [KaTie 0.2.0]
+
+### Added
+
+- First KaTie release on the sniplite native code base.
+- Auto-copy of the unannotated screenshot before annotation, pin snapping to work areas and other pins, per-pin position lock, default pin opacity, single-key annotation aliases, portable packaging and Windows CI.
+
 ## [2.0]
 
 ### Added

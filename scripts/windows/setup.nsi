@@ -3,7 +3,7 @@ RequestExecutionLevel user
 ManifestDPIAware true
 XPStyle on
 !addplugindir /x86-unicode "${OUT}"
-Name "katie"
+Name "KaTie"
 OutFile "${OUT}\katie_win_setup_amd64.exe"
 InstallDir "$LOCALAPPDATA\Programs\katie"
 Icon "..\..\res\katie.ico"
@@ -16,11 +16,12 @@ AutoCloseWindow true
 Page instfiles
 UninstPage instfiles
 VIProductVersion "${FILEVERSION}"
-VIAddVersionKey "ProductName" "katie"
+VIAddVersionKey "ProductName" "KaTie"
+VIAddVersionKey "CompanyName" "lhwLHWjackL"
 VIAddVersionKey "ProductVersion" "${VERSION}"
-VIAddVersionKey "FileDescription" "katie Setup"
+VIAddVersionKey "FileDescription" "KaTie Setup"
 VIAddVersionKey "FileVersion" "${FILEVERSION}"
-VIAddVersionKey "LegalCopyright" "katie contributors"
+VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 lhwLHWjackL"
 
 !include "LogicLib.nsh"
 !include "x64.nsh"

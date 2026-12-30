@@ -8,7 +8,7 @@ const equal = std.testing.expectEqualStrings;
 test "installer selects the stable release asset for its own platform" {
     if (!features.update) return;
     const update = @import("core/update.zig");
-    const windows = "sniplite_win_setup_amd64.exe";
+    const windows = "katie_win_setup_amd64.exe";
     const mac = "sniplite-macOS-arm64.dmg";
     const digest = "sha256:abababababababababababababababababababababababababababababababab";
     const setup = "{\"name\":\"" ++ windows ++ "\",\"size\":440000,\"digest\":\"" ++ digest ++ "\"}";
@@ -223,4 +223,34 @@ test "pin default opacity rejects out-of-range INI values" {
     try expect(cfg.pin_default_opacity == 100);
     ini.parse(&cfg, "[katie]\npin_default_opacity=55\n");
     try expect(cfg.pin_default_opacity == 55);
+}
+
+test "auto update preference round trips through the portable INI" {
+    var cfg = config.Config{ .auto_update = false };
+    var buf: [4096]u8 = undefined;
+    const text = try ini.format(&cfg, &buf);
+    try expect(std.mem.indexOf(u8, text, "auto_update=0") != null);
+    var copy = config.Config{};
+    ini.parse(&copy, text);
+    try expect(!copy.auto_update);
+    copy.restore_page_defaults(8);
+    try expect(copy.auto_update == features.update);
+    var missing = config.Config{ .auto_update = false };
+    ini.parse(&missing, "[katie]\ntheme=light\n");
+    try expect(missing.auto_update == features.update);
+}
+
+test "CLI update accepts one explicit release source" {
+    const cli = @import("core/cli.zig");
+    var req: cli.Request = undefined;
+    const Args = []const [*:0]const u8;
+    try expect(cli.parse(false, @as(Args, &.{ "katie", "update", "--source", "github" }), &req) == features.update);
+    if (features.update) {
+        try expect(req.source == 1 and !req.install);
+        try expect(cli.parse(false, @as(Args, &.{ "katie", "update", "--install", "--source", "atomgit" }), &req));
+        try expect(req.source == 2 and req.install);
+        try expect(!cli.parse(false, @as(Args, &.{ "katie", "update", "--source", "gitee" }), &req));
+        try expect(!cli.parse(false, @as(Args, &.{ "katie", "update", "--source" }), &req));
+        try expect(!cli.parse(false, @as(Args, &.{ "katie", "update", "--source", "github", "--source", "atomgit" }), &req));
+    }
 }

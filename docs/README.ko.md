@@ -1,122 +1,178 @@
 <div align="center">
 
-<img src="../pics/icon.png" width="96" alt="sniplite 아이콘">
+<img src="assets/katie-logo-light.svg" width="100%" alt="KaTie 라이트 긱 스타일 로고">
 
-# sniplite
+# KaTie (카티)
 
-**가볍고 빠른 화면 캡처 및 고정 도구**
+**찍고, 붙이고, 그린다. Windows용 네이티브 경량 포터블 스크린샷 도구.**
 
-[![English](https://img.shields.io/badge/English-eaeef2?style=flat-square)](../README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](README.zh-CN.md) [![繁體中文](https://img.shields.io/badge/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](README.zh-TW.md) [![日本語](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-eaeef2?style=flat-square)](README.ja.md) [![한국어](https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EC%96%B4-1677e5?style=flat-square)](README.ko.md) [![Français](https://img.shields.io/badge/Fran%C3%A7ais-eaeef2?style=flat-square)](README.fr.md) [![Deutsch](https://img.shields.io/badge/Deutsch-eaeef2?style=flat-square)](README.de.md) [![Español](https://img.shields.io/badge/Espa%C3%B1ol-eaeef2?style=flat-square)](README.es.md)
+[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
-[![버전](https://img.shields.io/github/v/release/MrTangLuyao/sniplite?label=%EB%B2%84%EC%A0%84&style=flat-square&color=1677e5)](https://github.com/MrTangLuyao/sniplite/releases) [![시스템](https://img.shields.io/badge/%EC%8B%9C%EC%8A%A4%ED%85%9C-Windows%20%2F%20macOS-3b82f6?style=flat-square)](#다운로드) [![라이선스](https://img.shields.io/badge/%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4-MIT-3b82f6?style=flat-square)](../LICENSE)
-
-<a href="https://trendshift.io/repositories/360581" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/360581/weekly?language=Assembly" alt="Trendshift Assembly 주간 순위" width="250" height="55"></a>
-<a href="https://trendshift.io/repositories/360581" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/360581/daily?language=Assembly" alt="Trendshift Assembly 일간 순위" width="250" height="55"></a>
-
-[**다운로드**](#다운로드) | [기본 단축키](#기본-단축키) | [변경 기록](../changelog.md)
-
-<a href="../pics/sniplite-2.0.webp"><img src="../pics/sniplite-2.0.webp" width="100%" alt="sniplite 2.0의 새 기능"></a>
-
-<img src="../pics/demo-edit.png" alt="영역을 선택하고 그 위에 바로 원, 화살표, 텍스트, 번호를 그립니다" width="66%">
-<br>
-<img src="../pics/demo-select.png" alt="캡처 전에 마우스 아래의 창과 컨트롤을 자동으로 찾아 주고, 돋보기로 픽셀과 색을 확인할 수 있습니다" width="32.5%"> <img src="../pics/demo-pin.png" alt="스크린샷이나 텍스트를 모든 창 위에 고정하고 휠로 확대/축소합니다" width="32.5%">
-<br>
-<img src="../pics/demo-ocr.png" alt="선택한 영역의 글자를 읽습니다. 표는 열을 유지합니다" width="66%">
-<br>
-<img src="../pics/demo-long.png" alt="페이지를 스크롤하면 하나의 긴 스크린샷으로 이어집니다" width="66%">
+[![최신 릴리스](https://img.shields.io/github/v/release/hackerjackL/katie?style=flat-square&color=2563EB&label=Release)](https://github.com/hackerjackL/katie/releases)
+[![AtomGit 미러](https://img.shields.io/badge/AtomGit-%EB%AF%B8%EB%9F%AC-0891B2?style=flat-square)](https://atomgit.com/lhwLHWjackL/katie)
+[![지원 OS](https://img.shields.io/badge/Windows%2010%20%2F%2011-x64-7C3AED?style=flat-square)](https://github.com/hackerjackL/katie/releases)
+[![라이선스](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](../LICENSE)
 
 </div>
 
-## 특징
+KaTie는 MIT 라이선스 [sniplite](https://github.com/MrTangLuyao/sniplite) 네이티브 코드베이스를 기반으로 만들어졌습니다. 고성능 Windows 캡처 파이프라인, 자체 그리기 UI, 핀 창, 주석 엔진을 그대로 유지하면서 KaTie 브랜딩, 자체 워크플로 기본값, 포터블 릴리스, GitHub / AtomGit 이중 소스 자동 업데이트를 추가했습니다.
 
-- **빠른 캡처** 각 운영체제에 맞춰 내부 처리를 최적화해 화면을 빠르게 캡처합니다.
-- **작은 용량** `portable_extreme`의 다운로드 크기는 500 KiB 미만이며 별도 런타임이 필요 없습니다.
-- **화면 캡처** 영역, 창, 버튼 등을 선택해 캡처할 수 있으며 여러 화면에 걸친 캡처와 스크롤 캡처도 지원합니다.
-- **주석** 화살표와 글자를 추가하거나 모자이크로 가린 뒤에도 각각 수정할 수 있습니다.
-- **화면 고정** 이미지나 텍스트를 화면에 고정하고 휠로 크기를 조절하거나 스페이스바로 편집할 수 있습니다.
-- **색상 추출** 화면 어디든 한 번 클릭해 HEX 또는 RGB 색상 값을 복사합니다.
-- **글자 인식** 이미지 속 글자와 표를 오프라인으로 읽어 냅니다.
-- **화면 녹화** 선택한 영역을 MP4나 GIF로 녹화할 수 있으며 Windows에서는 WMV도 지원합니다.
-- **MCP** MCP 클라이언트에서 직접 화면을 캡처하고 주석을 달 수 있습니다.
-- **명령줄** 스크립트로 화면 캡처, 글자 인식, 녹화를 일괄 처리할 수 있습니다.
-- **다국어 지원** 8개 언어를 지원하며 기본적으로 시스템 언어를 따릅니다.
+## 기능
 
-> [!IMPORTANT]
-> sniplite의 조작 방식은 직관적이고 사용하기 편한 Snipaste에서 많은 영감을 받았습니다. Snipaste 개발자분께 깊은 경의를 표합니다.
+- **영역 캡처** — `F1`로 실행. 창/컨트롤 인식, 8방향 크기 조절, 선택 영역 회전, 픽셀 단위 미세 조정.
+- **돋보기와 색상 추출기** — 4× 돋보기에 좌표와 HEX/RGB 실시간 표시. 클릭하면 색상이 복사됩니다.
+- **주석** — 사각형, 타원, 선, 화살표, 펜, 마커, 모자이크, 텍스트, 번호, 스포트라이트, 렌즈 등.
+- **핀** — `F3`로 클립보드 이미지나 Unicode 텍스트를 화면에 고정. 확대/축소, 회전, 불투명도, 클릭 통과, 재편집 지원.
+- **기록** — 캡처와 닫은 핀이 하나의 기록에 저장되어 빠르게 복원할 수 있습니다.
+- **시각적 단축키** — 환경 설정에서 단축키를 직접 녹화. 충돌 감지와 트랜잭션 업데이트 지원.
+- **Unicode** — 중국어, 이모지, 결합 문자, IME 텍스트를 UTF-8로 일관되게 처리합니다.
+- **명령줄** — 스크립트로 캡처, 핀, 색상 추출, 내보내기, 편집.
 
-## 다운로드
+## KaTie만의 강화 기능
 
-Windows 10 2004+ / 11 (x64)　|　macOS 14+ (Apple Silicon / Intel)
-
-설치형은 앱에서 바로 업데이트할 수 있고 포터블 버전은 [Releases](https://github.com/MrTangLuyao/sniplite/releases/latest)에서 최신 버전을 받아 직접 업데이트합니다.
-
-| 버전 | 녹화 | OCR | MCP | 앱 내 업데이트 |
-| --- | --- | --- | --- | --- |
-| 설치형 | 지원 | 필요할 때 다운로드 | 지원 | 지원 |
-| `portable_full` | 지원 | PP-OCRv6 Tiny 포함 | 지원 | 미지원 |
-| `portable_standard` | 지원 | 미지원 | 미지원 | 미지원 |
-| `portable_extreme` | 미지원 | 미지원 | 미지원 | 미지원 |
-
-Windows용 1.7.0 또는 1.7.1을 사용 중이라면 이번 한 번만 기존 폴더에 직접 설치하세요.
-
-Mac에서 처음 사용할 때는 sniplite를 응용 프로그램 폴더로 드래그한 뒤 앱을 열고 화면 기록을 허용하세요.
-
-온라인 OCR을 사용하면 선택한 서비스로 이미지가 전송됩니다. 자세한 내용은 [OCR 안내](ocr.md)를 참고하세요.
+- **주석 전 원본 자동 복사** — 주석을 시작하기 전에 주석 없는 캡처를 클립보드에 복사하므로 Esc로 취소해도 원본이 남습니다. 환경 설정 → 캡처에서 끌 수 있습니다.
+- **핀 스마트 스냅** — 핀을 끌면 작업 영역의 가장자리/중앙선과 다른 핀의 가장자리/중앙에 달라붙습니다. `Alt`를 누르면 일시적으로 해제됩니다.
+- **위치 잠금** — 핀을 오른쪽 클릭해 위치를 잠그거나 해제합니다. 잠긴 핀은 끌기, 크기 조절, 방향키 이동을 무시합니다.
+- **핀 기본 불투명도** — 환경 설정 → 핀에서 새 핀의 불투명도를 지정할 수 있습니다.
+- **단일 키 도구 별칭** — `R` 사각형, `E` 타원, `L` 선, `P` 펜, `M` 모자이크, `T` 텍스트. `W/A/S/D`는 미세 이동용으로 유지됩니다.
+- **Snipaste 방식 워크플로** — `F1` 캡처, `F3` 오버레이에서 핀, `Enter`/`Ctrl+Enter` 복사, `Esc` 취소.
+- **릴리스 자동 업데이트** — 먼저 GitHub Releases를 확인하고 연결할 수 없으면 AtomGit Releases로 전환합니다. 다운로드는 SHA-256으로 검증하며, 포터블 빌드는 `katie.exe`를 제자리에서 교체하고 다시 시작합니다. `katie.ini`의 `auto_update=0` 또는 환경 설정에서 끌 수 있습니다.
+- **네이티브 미니멀 UI** — sniplite의 자체 그리기 도구 모음, 속성 막대, 선택 핸들, 돋보기를 재사용합니다. Electron, WebView, egui가 필요 없습니다.
+- **포터블 우선** — `portable_extreme` 릴리스는 수백 KiB의 단일 실행 파일입니다. 설치 프로그램, 런타임 다운로드, 콘솔 창이 없습니다.
+- **낮은 유휴 부하** — 네이티브 메시지 루프, 더티 사각형 합성, 레이어 캐시, 이벤트 기반 깨우기로 폴링을 피합니다.
 
 ## 기본 단축키
 
-| 동작 | Windows | macOS |
-| --- | --- | --- |
-| 캡처 시작 | `F1` | `F1` |
-| 포인터가 있는 화면 저장 | `Shift+F1` | `Shift+F1` |
-| 클립보드의 이미지나 글자 고정 | `F3` | `F3` |
-| 고정 이미지 모두 표시 또는 숨기기 | `Shift+F3` | `Shift+F3` |
-| 글자 인식 | `F4` | `F4` |
-| 인식한 글자 바로 복사 | `Shift+F4` | `Shift+F4` |
-| 녹화 영역 선택 또는 녹화 중지(전역) | `Ctrl+Shift+R` | `Control+Shift+R` |
-| 선택 영역 복사 | `Enter` | `Return` |
-| 선택 영역 저장 | `Ctrl+S` | `Command+S` |
-| 선택 영역 고정 | `Ctrl+T` | `Command+T` |
-| 스크롤 캡처 | `Ctrl+L` | `Command+L` |
-| 선택 영역 녹화 | `Ctrl+Shift+R` | `Command+Shift+R` |
-| 고정 이미지 편집 | `Space` | `Space` |
-| 취소 | `Esc` | `Esc` |
-
-Windows 알림 영역이나 Mac 메뉴 막대에서 **설정 > 단축키**를 열어 단축키를 바꿀 수 있습니다. Mac 키보드 설정에 따라 기능 키를 누를 때 `Fn`을 함께 눌러야 할 수 있습니다.
-
-<img src="../pics/ui/en.png" alt="sniplite 설정" width="66%">
-
-## 기록
-
-캡처를 시작한 뒤 `R`을 누르면 이전 선택 영역이 복원되고 `PgUp`을 누르면 기록이 열립니다.
-
-고정 이미지에 포인터를 놓고 Windows에서는 `Alt`, Mac에서는 `Option`을 누른 채 `↑`와 `↓`로 기록을 넘겨 보고 `Esc`로 원래 이미지로 돌아갈 수 있습니다.
-
-## 명령줄과 MCP
-
-| 명령어 | 동작 |
+| 단축키 | 동작 |
 | --- | --- |
-| `sniplite capture` | 화면 캡처 시작 |
-| `sniplite pin` | 클립보드 내용을 화면에 고정 |
-| `sniplite pick` | 색상 추출기 열기 |
-| `sniplite ocr` | 영역을 선택해 글자 인식 |
-| `sniplite record select` | 녹화 영역 선택 |
-| `sniplite mcp config` | MCP 연결 설정 출력 |
-| `sniplite ocr image.png --json` | 이미지 속 글자를 인식해 JSON으로 결과 반환 |
-| `sniplite capture --full --out shot.png` | 전체 화면을 캡처해 저장 |
-| `sniplite capture --rect 0,0,800,600 --pin` | 지정한 영역을 캡처해 화면에 고정 |
+| `F1` | 영역 캡처 |
+| `Shift+F1` | 커서가 있는 화면 저장 |
+| `F3` | 클립보드 이미지/텍스트 핀. 캡처 중에는 선택 영역 핀 |
+| `Shift+F3` | 모든 핀 표시/숨기기 |
+| `Enter` / `Ctrl+Enter` | 현재 선택 영역 복사 후 주석 종료 |
+| `Ctrl+C` | 현재 선택 영역 복사 |
+| `Ctrl+S` | 현재 선택 영역 저장 |
+| `Ctrl+T` | 현재 선택 영역 핀 |
+| `Ctrl+Z` / `Ctrl+Y` | 실행 취소 / 다시 실행 |
+| `Space` | 핀 편집 |
+| `Esc` | 현재 작업 취소 또는 닫기 |
 
-전체 명령어는 `sniplite help`로 확인할 수 있습니다. 더 많은 예시는 [자동화 안내](automation.md)를 참고하세요.
+단축키는 트레이 메뉴의 **환경 설정 → 단축키**에서 변경할 수 있습니다.
 
-## 빌드
+## 다운로드
 
-Zig 0.17.1을 설치하고 프로젝트 루트에서 `zig build`를 실행하면 `zig-out/bin`에 실행 파일이 생성됩니다.
+| 파일 | 설명 |
+| --- | --- |
+| `katie.exe` | 단일 파일 포터블 실행 파일 |
+| `katie-portable.zip` | 포터블 묶음: `katie.exe`, `README.md`, `config.example.ini` |
 
-`zig build test`로 테스트를 실행하고 `zig build package`로 패키지를 만듭니다. 자세한 내용은 [빌드 안내](architecture.md#building)를 참고하세요.
+- GitHub Releases: <https://github.com/hackerjackL/katie/releases>
+- AtomGit Releases(중국 내 미러): <https://atomgit.com/lhwLHWjackL/katie/releases>
+
+압축을 풀면 바로 실행됩니다. 설치가 필요 없습니다. 설정은 실행 파일 옆의 `katie.ini`를 사용합니다. `config.example.ini`를 `katie.ini`로 복사해 수정하세요.
+
+## 자동 업데이트
+
+KaTie는 백그라운드에서 새 릴리스를 확인하고(시작 15초 후 1회, 이후 하루 1회) 새 버전이 있으면 트레이 알림을 표시합니다. 업데이트 과정:
+
+1. GitHub Releases에서 최신 안정 태그를 읽습니다. 실패하면 AtomGit Releases API에 문의합니다.
+2. 같은 소스에서 해당 태그의 릴리스 메타데이터를 가져옵니다.
+3. `katie.exe`를 다운로드하고 메타데이터의 크기와 SHA-256을 검증합니다.
+4. 실행 중인 실행 파일을 원자적으로 교체하고 KaTie를 다시 시작합니다.
+
+```powershell
+.\katie.exe update --json                        # 확인 (GitHub 우선, AtomGit 전환)
+.\katie.exe update --source github --json        # GitHub 강제
+.\katie.exe update --source atomgit --json       # AtomGit 강제
+.\katie.exe update --install --json              # 다운로드, 검증, 설치
+```
+
+테스트용으로 환경 변수 `KATIE_UPDATE_FORCE_ATOMGIT=1`을 설정해 AtomGit을 강제할 수 있습니다. `katie status --json`은 `update.auto`와 대기 중인 `update.available` 태그도 반환합니다.
+
+## 포터블 빌드
+
+Zig 0.17.1이 필요합니다.
+
+```powershell
+zig build -Dedition=portable_extreme -Doptimize=ReleaseFast
+```
+
+산출물:
+
+- `zig-out\bin\katie.exe` — 단일 파일 포터블 실행 파일
+- 저장소 루트의 `katie.exe` — 포터블 스크립트가 동기화한 복사본
+
+패키징 스크립트를 실행하면:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build-portable.ps1
+```
+
+다음도 생성됩니다:
+
+- `dist\katie-portable.zip`
+- `dist\katie-portable\katie.exe`
+- `dist\katie-portable\README.md`
+- `dist\katie-portable\config.example.ini`
+
+## 테스트와 CI
+
+```powershell
+zig fmt --check build.zig build.zig.zon src scripts
+zig build test -Dedition=portable_extreme
+zig build -Dedition=portable_extreme -Doptimize=ReleaseFast
+```
+
+GitHub Actions의 Windows 러너에서 포맷 검사, 업스트림과 KaTie 단위 테스트, 릴리스 빌드, 포터블 패키징을 실행하고 `katie-portable.zip`을 업로드합니다.
+
+실제 단축키 스모크 테스트(임시로 F1을 등록하므로 다른 KaTie 인스턴스를 먼저 종료하세요):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\smoke-hotkey.ps1
+```
+
+캡처 벤치마크(기본 DXGI, `-Backend gdi`로 비교):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\benchmark.ps1 -Runs 10 -Warmup 2
+```
+
+![KaTie 캡처 성능](assets/katie-performance-light-en.svg)
+
+CLI 자체 점검:
+
+```powershell
+.\zig-out\bin\katie.exe capture --full --out .\dist\katie-selftest.png
+.\zig-out\bin\katie.exe version
+.\zig-out\bin\katie.exe status --json
+.\zig-out\bin\katie.exe quit
+```
+
+## 프로젝트 구조
+
+```text
+src/
+├── main.zig                 # 공유 코어 C ABI
+├── core/                    # 설정, 단축키, CLI, INI, 이벤트, 업데이트 상태
+├── capture/                 # 캡처 세션, 선택, 돋보기, 핀, 기록
+├── editor/                  # 주석 도형, 기록, 텍스트, 도구
+├── graphics/                # CPU/SIMD 픽셀, 그리기, 변환, PNG
+├── ui/                      # 자체 그리기 도구 모음, 속성 막대, 환경 설정, 아이콘
+├── platform/windows/        # Win32 호스트, DXGI/GDI/WGC, 클립보드, 핀, 업데이터
+└── record/                  # 화면 녹화와 GIF
+```
+
+## 디자인 참고
+
+- [Snipaste](https://snipaste.com/) — F1/F3 워크플로, 핀 상호작용, 캡처 도구 모음 배치.
+- [sniplite](https://github.com/MrTangLuyao/sniplite) — KaTie의 직접 코드베이스(MIT).
+- [ksnip](https://github.com/ksnip/ksnip) — 주석 도구 모음과 동작 구성.
+- [Snow Shot](https://github.com/mg-chao/snow-shot) — 플로팅 도구 패널, 강조 색상, 선택 도구.
+
+## 작성자
+
+lhwLHWjackL이 유지 관리 — [AtomGit](https://atomgit.com/lhwLHWjackL) · [GitHub](https://github.com/hackerjackL) · <1832259@aliyun.com>
 
 ## 라이선스
 
-sniplite는 [MIT 라이선스](../LICENSE)로 공개합니다. [오프라인 OCR 리소스 출처와 라이선스](https://github.com/MrTangLuyao/sniplite-ocr)도 참고하세요.
-
-- [ONNX Runtime](https://github.com/microsoft/onnxruntime)(MIT) 및 Windows용 [VC++ 런타임](https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files)
-- [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)의 PP-OCR 모델(Apache 2.0), ONNX 변환은 [RapidOCR](https://github.com/RapidAI/RapidOCR) 제공
+KaTie는 sniplite의 [MIT License](../LICENSE)를 계승합니다. 업스트림 저작권과 수정 사항은 [NOTICE.md](../NOTICE.md)를 참고하세요.

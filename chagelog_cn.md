@@ -2,6 +2,41 @@
 
 [English](changelog.md) | **简体中文**
 
+## [未发布]
+
+### 新增
+
+- 命令行新增 `katie update --source github|atomgit`，可将更新查询固定到单一平台；`katie status --json` 新增 `update.auto` 与 `update.available`。
+- 托盘菜单新增“检查更新”，点击后打开更新页并立即检查。
+- 浅色主题 UI 优化：导航选中态强调色、强调色复选框与单选框、关于页新增 AtomGit 仓库按钮。
+- 多语言文档：英文主 README，以及简体中文、繁体中文、日文、韩文、法文、德文、西班牙文版本。
+
+### 修复
+
+- 修复关于页与手动下载链接指向错误仓库的问题。
+- 修复首选项“清空历史”按钮无响应的问题。
+- 修复文件名规则标签仍显示旧 `sniplite_` 前缀的问题。
+- 统一安装版更新器与 KaTie 安装器的命名（`KaTie` ARP 键、`katie-uninstall.exe`、`katie_win_setup_amd64.exe`），并恢复打包脚本中的上游 OCR 资源地址。
+
+## [KaTie 0.3.0]
+
+### 新增
+
+- 浅色极客风格 KaTie Logo、应用图标与浅色品牌视觉素材。
+- 基于 Release 的自动更新：优先检查 GitHub Release，失败后回退 AtomGit Release，校验资产大小与 SHA-256，并就地替换便携版 `katie.exe`。
+- 便携版默认开启自动检查更新（`auto_update=1`）。
+
+### 修复
+
+- 修复便携版开启更新后误暴露 OCR 与录屏配置键的问题。
+
+## [KaTie 0.2.0]
+
+### 新增
+
+- KaTie 首个正式版，基于 sniplite 原生代码基线。
+- 进入标注前自动复制原图、贴图吸附工作区与其他贴图、单个贴图位置锁定、新贴图默认不透明度、单键标注工具别名、便携打包与 Windows CI。
+
 ## [2.0]
 
 ### 新增

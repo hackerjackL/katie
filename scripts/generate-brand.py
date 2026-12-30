@@ -45,7 +45,28 @@ def svg(width: int, height: int, body: str) -> str:
 </svg>'''
 
 
-def banner() -> str:
+COPY = {
+    "zh": {
+        "title": "咔贴 KaTie",
+        "subtitle": "一咔即贴。原生、轻量、免安装的 Windows 截图 / 贴图 / 标注工具。",
+        "keys": "F1 截图  ·  F3 贴图  ·  Enter 复制  ·  Esc 取消",
+        "perf_title": "KaTie 截图性能对比",
+        "perf_sub": "端到端 CLI 全屏截图 + PNG 输出，越低越好 · 本机 10 次采样",
+        "perf_legend": "平均值 · 半透明为 min/max 范围",
+    },
+    "en": {
+        "title": "KaTie",
+        "subtitle": "Snap, pin and annotate — native, lightweight and portable for Windows.",
+        "keys": "F1 Capture  ·  F3 Pin  ·  Enter Copy  ·  Esc Cancel",
+        "perf_title": "KaTie capture performance",
+        "perf_sub": "End-to-end CLI full-screen capture with PNG output, lower is better · 10 local samples",
+        "perf_legend": "Average · translucent band is the min/max range",
+    },
+}
+
+
+def banner(lang: str = "zh") -> str:
+    copy = COPY[lang]
     pills = [
         ("ZIG CORE", BLUE),
         ("WIN32 NATIVE", CYAN),
@@ -87,10 +108,10 @@ def banner() -> str:
 </g>
 <rect x="64" y="44" width="252" height="30" rx="15" fill="{BLUE}" opacity="0.10"/>
 <text x="190" y="64" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="12" font-weight="700" fill="{BLUE}">KATIE // NATIVE WINDOWS TOOLKIT</text>
-<text x="64" y="142" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="64" font-weight="800" fill="{INK}">咔贴 KaTie</text>
-<text x="66" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" fill="{MUTED}">一咔即贴。原生、轻量、免安装的 Windows 截图 / 贴图 / 标注工具。</text>
+<text x="64" y="142" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="64" font-weight="800" fill="{INK}">{escape(copy["title"])}</text>
+<text x="66" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" fill="{MUTED}">{escape(copy["subtitle"])}</text>
 <rect x="64" y="208" width="436" height="8" rx="4" fill="url(#accent)"/>
-<text x="66" y="250" font-family="Cascadia Code, Consolas, monospace" font-size="14" fill="{INK}">F1 截图  ·  F3 贴图  ·  Enter 复制  ·  Esc 取消</text>
+<text x="66" y="250" font-family="Cascadia Code, Consolas, monospace" font-size="14" fill="{INK}">{escape(copy["keys"])}</text>
 <g>{"".join(pill_svg)}</g>
 <g>{"".join(step_svg)}</g>
 <g transform="translate(760 48)" filter="url(#shadow)">
@@ -108,7 +129,8 @@ def banner() -> str:
 ''')
 
 
-def performance_chart() -> str:
+def performance_chart(lang: str = "zh") -> str:
+    copy = COPY[lang]
     rows = [
         ("DXGI", "Fast path", 161.13, 157.63, 166.86, BLUE),
         ("GDI", "Compatibility", 255.48, 244.43, 285.27, VIOLET),
@@ -140,17 +162,20 @@ def performance_chart() -> str:
     return svg(1000, 430, f'''
 <rect x="40" y="34" width="430" height="30" rx="15" fill="{CYAN}" opacity="0.10"/>
 <text x="255" y="54" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="12" font-weight="700" fill="{CYAN}">CAPTURE BENCHMARK // 2560 × 1600</text>
-<text x="44" y="96" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="25" font-weight="800" fill="{INK}">KaTie 截图性能对比</text>
-<text x="44" y="120" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="{MUTED}">端到端 CLI 全屏截图 + PNG 输出，越低越好 · 本机 10 次采样</text>
+<text x="44" y="96" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="25" font-weight="800" fill="{INK}">{escape(copy["perf_title"])}</text>
+<text x="44" y="120" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="{MUTED}">{escape(copy["perf_sub"])}</text>
 <g>{"".join(ticks)}</g>
 <g>{"".join(row_svg)}</g>
 <rect x="64" y="392" width="12" height="12" rx="3" fill="{BLUE}" opacity="0.88"/>
-<text x="84" y="403" font-family="Cascadia Code, Consolas, monospace" font-size="11" fill="{MUTED}">平均值 · 半透明为 min/max 范围</text>
+<text x="84" y="403" font-family="Cascadia Code, Consolas, monospace" font-size="11" fill="{MUTED}">{escape(copy["perf_legend"])}</text>
 ''')
 
 
 if __name__ == "__main__":
-    (OUT / "katie-banner-light.svg").write_text(banner(), encoding="utf-8")
-    (OUT / "katie-performance-light.svg").write_text(performance_chart(), encoding="utf-8")
-    print(f"Generated: {OUT / 'katie-banner-light.svg'}")
-    print(f"Generated: {OUT / 'katie-performance-light.svg'}")
+    for lang, suffix in (("zh", ""), ("en", "-en")):
+        banner_path = OUT / f"katie-banner-light{suffix}.svg"
+        perf_path = OUT / f"katie-performance-light{suffix}.svg"
+        banner_path.write_text(banner(lang), encoding="utf-8")
+        perf_path.write_text(performance_chart(lang), encoding="utf-8")
+        print(f"Generated: {banner_path}")
+        print(f"Generated: {perf_path}")

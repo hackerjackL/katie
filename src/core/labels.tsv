@@ -39,7 +39,7 @@ pref_picker_hex	Copy HEX format by default (uncheck for RGB; press Tab to switch
 # only record
 pref_record_hint	Screen recording	录屏	錄影	画面録画	화면 녹화	Enregistrement d'écran	Bildschirmaufnahme	Grabar pantalla
 # only update
-pref_update_check	Check for updates on GitHub Releases	检查 GitHub 新版本更新	檢查 GitHub 新版本更新	GitHub で更新を確認	GitHub에서 업데이트 확인	Vérifier sur GitHub	Auf GitHub prüfen	Buscar en GitHub
+pref_update_check	Check for updates on GitHub or AtomGit Releases	检查 GitHub / AtomGit 新版本更新	檢查 GitHub / AtomGit 新版本更新	GitHub / AtomGit の更新を確認	GitHub / AtomGit 업데이트 확인	Vérifier les mises à jour sur GitHub ou AtomGit	Auf GitHub- oder AtomGit-Releases prüfen	Buscar actualizaciones en GitHub o AtomGit
 # only shared
 pref_image_format	Output format	输出格式	輸出格式	出力形式	출력 형식	Format de sortie	Ausgabeformat	Formato de salida
 # only update
@@ -244,7 +244,7 @@ enable_ocr_recognition_and_quick	Enable OCR recognition and quick copy	启用 OC
 preserve_table_columns_automatically_tab	Preserve table columns automatically (Tab / Markdown)	识别表格时自动保持列对齐 (Tab / Markdown)	辨識表格時自動對齊欄位 (Tab / Markdown)	表の列を自動整列 (Tab / Markdown)	표 열 자동 정렬 (Tab / Markdown)	Aligner les colonnes (Tab / Markdown)	Spalten ausrichten (Tab / Markdown)	Alinear columnas (Tab / Markdown)
 # only shared
 hotkey_priority	Prioritize shortcuts	抢占快捷键	搶佔快速鍵	ショートカットを優先	단축키 우선 사용	Priorité aux raccourcis	Tastenkürzel bevorzugen	Priorizar atajos
-hotkey_priority_hint	Give katie shortcuts higher priority	让katie拥有更高的快捷键优先级	讓katie擁有更高的快速鍵優先順序	katie のショートカットを優先します	katie 단축키에 더 높은 우선순위를 부여합니다	Donner la priorité aux raccourcis de katie	Tastenkürzeln von katie Vorrang geben	Dar más prioridad a los atajos de katie
+hotkey_priority_hint	Give KaTie shortcuts higher priority	让 KaTie 拥有更高的快捷键优先级	讓 KaTie 擁有更高的快速鍵優先順序	KaTie のショートカットを優先します	KaTie 단축키에 더 높은 우선순위를 부여합니다	Donner la priorité aux raccourcis de KaTie	Tastenkürzeln von KaTie Vorrang geben	Dar más prioridad a los atajos de KaTie
 global_hotkeys	Global shortcuts	全局快捷键	全域快速鍵	グローバルショートカット	전역 단축키	Raccourcis globaux	Globale Tastenkürzel	Atajos globales
 click_to_record_esc_or	Esc or Backspace clears optional shortcuts.	按 Esc 或 Backspace 可清除非必填快捷键。	按 Esc 或 Backspace 可清除非必填快捷鍵。	任意のキー設定は Esc または Backspace で解除できます。	선택 단축키는 Esc 또는 Backspace로 지울 수 있습니다.	Échap ou retour arrière efface les raccourcis facultatifs.	Esc oder Rücktaste löscht optionale Kürzel.	Esc o Retroceso borra los atajos opcionales.
 in_capture_shortcuts	Built-in shortcuts	内置快捷键	內建快速鍵	内蔵ショートカット	내장 단축키	Raccourcis intégrés	Integrierte Tastenkürzel	Atajos integrados
@@ -262,15 +262,16 @@ yield_global_hotkeys_while_a	Leave the hotkeys to full-screen apps (like games)	
 shift_constrains_shapes_scroll_to	Shift constrains shapes, scroll to adjust width or snap level	Shift 锁定正方形或角度，滚轮调节笔触或切换吸附层级	Shift 鎖定正方形或角度，滾輪調整筆觸或切換吸附層級	Shift で形や角度を固定、ホイールで太さや吸着階層を変更	Shift로 모양 및 각도 고정, 휠로 굵기나 감지 단계 조절	Maj contraint la forme, la molette règle le trait ou le niveau	Umschalt fixiert die Form, Mausrad ändert Breite oder Ebene	Mayús fija la forma, la rueda cambia grosor o nivel
 # only update
 current_version	Current version	当前版本	目前版本	現在のバージョン	현재 버전	Version actuelle	Aktuelle Version	Versión actual
-only_checks_the_latest_version	Only asks GitHub for the latest version. Nothing is uploaded.	只向 GitHub 查询最新版本号，不上传任何数据。	只向 GitHub 查詢最新版本號，不上傳任何資料。	GitHub に最新バージョンを問い合わせるだけで、データは送信しません。	GitHub에서 최신 버전만 확인하며 데이터는 보내지 않습니다.	Demande seulement la dernière version à GitHub. Rien n'est envoyé.	Fragt bei GitHub nur die neueste Version ab. Es wird nichts hochgeladen.	Solo consulta en GitHub la última versión. No se envía nada.
+only_checks_the_latest_version	Asks GitHub, then AtomGit, for the latest version. Nothing is uploaded.	依次向 GitHub 和 AtomGit 查询最新版本号，不上传任何数据。	依序向 GitHub 和 AtomGit 查詢最新版本號，不上傳任何資料。	GitHub、次に AtomGit に最新バージョンを問い合わせるだけで、データは送信しません。	GitHub, 다음으로 AtomGit에서 최신 버전만 확인하며 데이터는 보내지 않습니다.	Demande la dernière version à GitHub, puis à AtomGit. Rien n’est envoyé.	Fragt bei GitHub und dann bei AtomGit die neueste Version ab. Es wird nichts hochgeladen.	Consulta la última versión en GitHub y luego en AtomGit. No se envía nada.
 check_now	Check now	检查更新	檢查更新	更新を確認	지금 확인	Rechercher	Jetzt suchen	Buscar
 update_now	Update now	立即更新	立即更新	今すぐ更新	지금 업데이트	Mettre à jour	Aktualisieren	Actualizar
 download_manually	Download manually	手动下载	手動下載	手動ダウンロード	직접 다운로드	Télécharger	Herunterladen	Descargar
 # only shared
-louietang_cohenjikan_and_contributors	katie is developed by LouieTang, cohenjikan and all contributors.	katie 由 LouieTang、cohenjikan 及所有贡献者共同开发。	katie 由 LouieTang、cohenjikan 及所有貢獻者共同開發。	katie は LouieTang、cohenjikan をはじめとするすべての貢献者が開発しています。	LouieTang, cohenjikan 및 모든 기여자가 katie를 개발합니다.	katie est développé par LouieTang, cohenjikan et tous les contributeurs.	LouieTang, cohenjikan und alle Mitwirkenden entwickeln katie.	LouieTang, cohenjikan y todos los colaboradores desarrollan katie.
+louietang_cohenjikan_and_contributors	KaTie is based on sniplite by LouieTang, cohenjikan and contributors.	KaTie 基于 LouieTang、cohenjikan 及贡献者的 sniplite 构建。	KaTie 基於 LouieTang、cohenjikan 及貢獻者的 sniplite 建構。	KaTie は LouieTang、cohenjikan をはじめとする貢献者の sniplite をベースにしています。	KaTie는 LouieTang, cohenjikan 및 기여자의 sniplite를 기반으로 합니다.	KaTie est basé sur sniplite de LouieTang, cohenjikan et des contributeurs.	KaTie basiert auf sniplite von LouieTang, cohenjikan und Mitwirkenden.	KaTie se basa en sniplite de LouieTang, cohenjikan y los colaboradores.
 a_lightweight_fast_screenshot_and	A light, fast screenshot and pin tool	轻量、快速的截图与贴图工具	輕量、快速的截圖與貼圖工具	軽くて速いスクリーンショット＆ピン留めツール	가볍고 빠른 화면 캡처, 고정 도구	Captures et épingles, légères et rapides	Schlank und schnell: Screenshots und Pins	Capturar y fijar, rápido y ligero
 license_mit	License: MIT	开源许可：MIT License	開源授權：MIT License	ライセンス：MIT License	라이선스: MIT	Licence : MIT	Lizenz: MIT	Licencia: MIT
 open_github_repository	View on GitHub	在 GitHub 查看项目	在 GitHub 檢視專案	GitHub で見る	GitHub에서 보기	Voir sur GitHub	Auf GitHub ansehen	Ver en GitHub
+open_atomgit_repository	View on AtomGit	在 AtomGit 查看项目	在 AtomGit 檢視專案	AtomGit で見る	AtomGit에서 보기	Voir sur AtomGit	Auf AtomGit ansehen	Ver en AtomGit
 restore_defaults	Reset	恢复默认	還原預設值	既定に戻す	기본값 복원	Réinitialiser	Zurücksetzen	Restablecer
 save_folder	Save folder	默认保存位置	預設儲存位置	既定の保存先	기본 저장 위치	Dossier cible	Speicherort	Carpeta
 change	Change…	更改…	變更…	変更…	변경…	Changer…	Ändern…	Cambiar…

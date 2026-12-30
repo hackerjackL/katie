@@ -2,6 +2,14 @@
 
 KaTie is based on the open-source [sniplite](https://github.com/MrTangLuyao/sniplite) project.
 
+## KaTie maintainer
+
+KaTie is maintained by lhwLHWjackL.
+
+- GitHub: <https://github.com/hackerjackL> (`hackerjackL`)
+- AtomGit: <https://atomgit.com/lhwLHWjackL> (`lhwLHWjackL`)
+- Email: <1832259@aliyun.com>
+
 ## Upstream copyright
 
 Copyright (c) 2026 LouieTang

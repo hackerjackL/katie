@@ -13,7 +13,7 @@
 | OCR.space | 在首选项输入密钥并点击“保存密钥” | 语言提示、Engine 2 或 Engine 3 |
 | Google Cloud Vision | 在首选项输入密钥并点击“保存密钥” | 语言提示、普通或文档检测 |
 
-Umi-OCR 默认连接本机 `127.0.0.1:1224`，默认不写入配置。要连接另一台设备，退出 sniplite，在 `sniplite.ini` 的 `[sniplite]` 下添加一行，换成该设备的实际地址后重新启动。
+Umi-OCR 默认连接本机 `127.0.0.1:1224`，默认不写入配置。要连接另一台设备，退出 KaTie，在 `katie.ini` 的 `[katie]` 下添加一行，换成该设备的实际地址后重新启动。
 
 ```ini
 umi_ocr_address=192.168.1.10:1224

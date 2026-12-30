@@ -37,7 +37,7 @@ pub const help =
     (if (features.record) "  record start [--rect x,y,w,h] [--gif] [--out file] | select [--gif] | pause | resume | stop | status\n" else "") ++
     "  long | pick | save-window | save-screen" ++ (if (features.ocr) " | ocr [image | --rect x,y,w,h | --selection | --full] [--copy] [--allow-network]" else "") ++ "\n" ++
     "  start [--hotkey KEY] | status | quit | settings [page] | version" ++
-    (if (features.update) " | update [--install]" else "") ++
+    (if (features.update) " | update [--install] [--source github|atomgit]" else "") ++
     (if (features.mcp) " | mcp [config|tools]" else "") ++ "\n";
 
 const verbs = [_][]const u8{ "start", "status", "quit", "settings", "capture", "pin", "pick", "ocr" };
@@ -68,6 +68,7 @@ pub const Request = extern struct {
     rect: types.Rect = .{},
     keys: [actions.HOTKEY_COUNT]i32 = @splat(0),
     install: bool = false,
+    source: u8 = 0, // update source: 0 auto, 1 GitHub only, 2 AtomGit only
     draw: Draw = .{},
 };
 
@@ -212,9 +213,20 @@ pub fn parse(comptime windows: bool, args: anytype, req: *Request) bool {
                     } else return false;
                 } else return false;
             },
-            .update => if (eq(a, "--install")) {
-                req.install = true;
-            } else return false,
+            .update => {
+                if (eq(a, "--install")) {
+                    req.install = true;
+                } else if (eq(a, "--source")) {
+                    if (req.source != 0) return false;
+                    i += 1;
+                    if (i == args.len) return false;
+                    if (eq(args[i], "github")) {
+                        req.source = 1;
+                    } else if (eq(args[i], "atomgit")) {
+                        req.source = 2;
+                    } else return false;
+                } else return false;
+            },
             .select => {
                 if (req.flags & region != 0) return false;
                 req.rect = rect(a) orelse return false;

@@ -32,6 +32,7 @@ pub const HostAction = enum(u32) {
     open_github = 1,
     open_config_dir = 2,
     open_ini_file = 3,
+    open_atomgit = 4,
     check_update = 8,
     choose_save_dir = 9,
     choose_rec_dir = 10,
@@ -222,6 +223,7 @@ const WidgetId = enum(u16) {
     upd_auto,
     upd_manual,
     about_github = 950,
+    about_atomgit,
     restore_defaults = 999,
 };
 
@@ -390,7 +392,7 @@ pub const PrefsUi = struct {
 
         const output_opts = [_][]const u8{ "SDR", "HDR (PNG)" };
         const image_opts = [_][]const u8{ "PNG", "JPG" };
-        const name_opts = [_][]const u8{ "sniplite_yyyy-MM-dd_HH-mm-ss", "sniplite_yyyyMMdd_HHmmss", "Screenshot_yyyy-MM-dd_HH-mm-ss", "Screenshot_yyyyMMdd_HHmmss", "yyyy-MM-dd_HH-mm-ss", "yyyyMMdd_HHmmss", "yyyyMMddHHmmss" };
+        const name_opts = [_][]const u8{ "katie_yyyy-MM-dd_HH-mm-ss", "katie_yyyyMMdd_HHmmss", "Screenshot_yyyy-MM-dd_HH-mm-ss", "Screenshot_yyyyMMdd_HHmmss", "yyyy-MM-dd_HH-mm-ss", "yyyyMMdd_HHmmss", "yyyyMMddHHmmss" };
         const fps_opts: [config.RECORD_FPS.len][]const u8 = comptime blk: {
             var opts: [config.RECORD_FPS.len][]const u8 = undefined;
             for (config.RECORD_FPS, 0..) |rate, i| opts[i] = std.fmt.comptimePrint("{d} FPS", .{rate});
@@ -703,7 +705,7 @@ pub const PrefsUi = struct {
                 self.add_text(x0, &y, pane_w, scale, locale.tr(.a_lightweight_fast_screenshot_and));
                 self.add_text(x0, &y, pane_w, scale, locale.tr(.license_mit));
                 y += dip(scale, 10);
-                self.add_button(x0, &y, btn_w, row_h, gap, .about_github, locale.tr(.open_github_repository));
+                self.add_button_pair(x0, &y, pane_w, row_h, gap, scale, .about_github, locale.tr(.open_github_repository), .about_atomgit, locale.tr(.open_atomgit_repository));
             },
             else => {},
         }
@@ -1308,6 +1310,7 @@ pub const PrefsUi = struct {
             .ocr_remove => return .remove_ocr,
             .upd_manual => return .manual_update,
             .about_github => return .open_github,
+            .about_atomgit => return .open_atomgit,
             .mcp_copy_config => return .mcp_copy_config,
             .clear_history => return .clear_history,
             .clear_ocr_key => return .clear_ocr_key,
@@ -1416,8 +1419,9 @@ pub const PrefsUi = struct {
 
             switch (w.kind) {
                 .nav => {
-                    const bg = if (w.selected) pal.selected else if (is_hover) pal.rail_hover else null;
+                    const bg = if (w.selected) pal.nav_selected else if (is_hover) pal.rail_hover else null;
                     const face = button.paint(target, w.rect, bg);
+                    const nav_ink = if (w.selected) pal.nav_selected_ink else pal.ink;
                     if (has_ripple) {
                         self.paint_ripple(target, face, pal.ink, ripple_progress, scale);
                     }
@@ -1425,16 +1429,16 @@ pub const PrefsUi = struct {
                     const icon_side = dip(scale, 19);
                     const ix = face.left + dip(scale, 10);
                     const iy = @divTrunc(face.top + face.bottom - icon_side, 2);
-                    glyphs.draw_nav_glyph(target, w.glyph, .{ .left = ix, .top = iy, .right = ix + icon_side, .bottom = iy + icon_side }, pal.ink);
+                    glyphs.draw_nav_glyph(target, w.glyph, .{ .left = ix, .top = iy, .right = ix + icon_side, .bottom = iy + icon_side }, nav_ink);
                     if (w.id == .nav_update and self.update.ready() and !w.selected) {
-                        draw.draw_disc(target, @floatFromInt(face.right - dip(scale, 13)), @floatFromInt(@divTrunc(face.top + face.bottom, 2)), 3 * scale, pal.ink, 255);
+                        draw.draw_disc(target, @floatFromInt(face.right - dip(scale, 13)), @floatFromInt(@divTrunc(face.top + face.bottom, 2)), 3 * scale, pal.accent, 255);
                     }
                     draw_text_aligned(target, platform, if (w.selected) &font_head else &font_body, w.label, .{
                         .left = ix + dip(scale, 27),
                         .top = face.top,
                         .right = face.right - dip(scale, 6),
                         .bottom = face.bottom,
-                    }, pal.ink, false);
+                    }, nav_ink, false);
                 },
                 .title => {
                     draw_text_aligned(target, platform, &font_title, w.label, w.rect, pal.ink, false);
@@ -1478,7 +1482,8 @@ pub const PrefsUi = struct {
                     const side = dip(scale, 16);
                     const mx = face.left + dip(scale, 8);
                     const my = @divTrunc(face.top + face.bottom - side, 2);
-                    @import("../controls/check.zig").draw_selection_mark(target, .{ .left = mx, .top = my, .right = mx + side, .bottom = my + side }, w.kind == .radio, w.checked, ink, if (w.enabled) pal.muted else pal.disabled_ink, bg);
+                    const mark_ink = if (w.enabled) pal.accent else pal.disabled_ink;
+                    @import("../controls/check.zig").draw_selection_mark(target, .{ .left = mx, .top = my, .right = mx + side, .bottom = my + side }, w.kind == .radio, w.checked, mark_ink, if (w.enabled) pal.muted else pal.disabled_ink, bg);
                     draw_text_aligned(target, platform, &font_body, w.label, .{
                         .left = mx + side + dip(scale, 9),
                         .top = face.top,
@@ -1538,7 +1543,7 @@ pub const PrefsUi = struct {
                 .help => {
                     const hot = (self.hovered_help_idx == @as(i32, @intCast(idx)));
                     if (hot) {
-                        draw.fill_rounded_rect(target, w.rect, @as(f32, @floatFromInt(w.rect.height())) * 0.5, pal.selected, 255);
+                        draw.fill_rounded_rect(target, w.rect, @as(f32, @floatFromInt(w.rect.height())) * 0.5, pal.nav_selected, 255);
                     }
                     const side = dip(scale, 19);
                     const gx = @divTrunc(w.rect.left + w.rect.right - side, 2);
@@ -1565,7 +1570,7 @@ pub const PrefsUi = struct {
                 for (w.choices, 0..) |choice, ci| {
                     const row_r = rows.item(@intCast(ci));
                     if (if (self.hovered_combo_row >= 0) self.hovered_combo_row == ci else ci == w.choice_idx) {
-                        draw.fill_rounded_rect(&surf, row_r, 4.0 * scale, pal.selected, 255);
+                        draw.fill_rounded_rect(&surf, row_r, 4.0 * scale, pal.nav_selected, 255);
                     }
                     draw_text_aligned(&surf, platform, &font_body, choice, .{
                         .left = row_r.left + dip(scale, 8),

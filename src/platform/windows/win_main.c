@@ -591,7 +591,8 @@ static void close_pins(void *ctx) {
 
 enum {
     TM_CAPTURE = 1, TM_PREFS, TM_QUIT, TM_PICKER, TM_PIN, TM_TOGGLE, TM_RECORD,
-    TM_PAUSE, TM_STOP, TM_CLOSE_PINS, TM_GIF, TM_KEYS, TM_DISABLE, TM_RESTORE_PIN, TM_HISTORY
+    TM_PAUSE, TM_STOP, TM_CLOSE_PINS, TM_GIF, TM_KEYS, TM_DISABLE, TM_RESTORE_PIN, TM_HISTORY,
+    TM_UPDATE
 };
 
 #define TIMER_MENU_CAPTURE 1
@@ -670,6 +671,9 @@ static void tray_menu(HWND hwnd, WPARAM position) {
     win_append_menu(menu, MF_STRING, TM_PREFS, WL_PREFERENCES);
     win_append_menu(menu, MF_STRING, TM_KEYS, WL_KEYBOARD_SHORTCUTS);
     win_append_menu(menu, MF_STRING | (g_hotkeys_disabled ? MF_CHECKED : 0), TM_DISABLE, WL_DISABLE_HOTKEYS);
+#if SNIP_HAS_UPDATE
+    win_append_menu(menu, MF_STRING, TM_UPDATE, WL_CHECK_FOR_UPDATES);
+#endif
     AppendMenuW(menu, MF_SEPARATOR, 0, NULL);
     win_append_menu(menu, MF_STRING, TM_QUIT, WL_QUIT);
     SetMenuDefaultItem(menu, TM_CAPTURE, FALSE);
@@ -702,6 +706,13 @@ static void tray_menu(HWND hwnd, WPARAM position) {
             if (cmd == TM_KEYS) snip_core_prefs_set_page(6);
             snip_core_on_action(SNIP_ACTION_OPEN_SETTINGS);
             break;
+#if SNIP_HAS_UPDATE
+        case TM_UPDATE:
+            snip_core_prefs_set_page(8);
+            snip_core_on_action(SNIP_ACTION_OPEN_SETTINGS);
+            win_update_start(&g_win_ctx, WIN_UPDATE_CHECK);
+            break;
+#endif
         case TM_DISABLE:
             g_hotkeys_disabled = !g_hotkeys_disabled;
             sync_foreground_hook();

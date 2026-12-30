@@ -1,124 +1,178 @@
 <div align="center">
 
-<img src="../pics/icon.png" width="96" alt="sniplite 图标">
+<img src="assets/katie-logo-light.svg" width="100%" alt="KaTie 浅色极客风格 Logo">
 
-# sniplite
+# 咔贴 KaTie
 
-**轻量快速的截图贴图工具**
+**一咔即贴。原生、轻量、免安装的 Windows 截图、贴图与标注工具。**
 
-[![English](https://img.shields.io/badge/English-eaeef2?style=flat-square)](../README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-1677e5?style=flat-square)](README.zh-CN.md) [![繁體中文](https://img.shields.io/badge/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](README.zh-TW.md) [![日本語](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-eaeef2?style=flat-square)](README.ja.md) [![한국어](https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EC%96%B4-eaeef2?style=flat-square)](README.ko.md) [![Français](https://img.shields.io/badge/Fran%C3%A7ais-eaeef2?style=flat-square)](README.fr.md) [![Deutsch](https://img.shields.io/badge/Deutsch-eaeef2?style=flat-square)](README.de.md) [![Español](https://img.shields.io/badge/Espa%C3%B1ol-eaeef2?style=flat-square)](README.es.md)
+[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
-[![版本](https://img.shields.io/github/v/release/MrTangLuyao/sniplite?label=%E7%89%88%E6%9C%AC&style=flat-square&color=1677e5)](https://github.com/MrTangLuyao/sniplite/releases) [![系统](https://img.shields.io/badge/%E7%B3%BB%E7%BB%9F-Windows%2010%20%2F%2011%20%2B%20macOS%2014%2B-3b82f6?style=flat-square)](#下载) [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-3b82f6?style=flat-square)](../LICENSE)
-
-<a href="https://trendshift.io/repositories/360581" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/360581/weekly?language=Assembly" alt="Trendshift Assembly 周榜" width="250" height="55"></a>
-<a href="https://trendshift.io/repositories/360581" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/360581/daily?language=Assembly" alt="Trendshift Assembly 日榜" width="250" height="55"></a>
-
-[**下载**](#下载) | [默认快捷键](#默认快捷键) | [贴图历史](#贴图历史) | [更新日志](../chagelog_cn.md)
-
-<a href="../pics/sniplite-2.0-cn.webp"><img src="../pics/sniplite-2.0-cn.webp" width="100%" alt="sniplite 2.0 新功能"></a>
-
-<img src="../pics/zh/demo-edit.png" alt="框选一块区域，直接在上面画圈、箭头、文字和序号" width="66%">
-<br>
-<img src="../pics/zh/demo-select.png" alt="截图前自动识别鼠标下的窗口和控件，放大镜能看清像素和颜色" width="32.5%"> <img src="../pics/zh/demo-pin.png" alt="把截图或文字钉在屏幕最上层，滚轮缩放" width="32.5%">
-<br>
-<img src="../pics/zh/demo-ocr.png" alt="识别选区里的文字，表格保持分列" width="66%">
-<br>
-<img src="../pics/zh/demo-long.png" alt="滚动页面，自动拼成一张长截图" width="66%">
+[![最新版本](https://img.shields.io/github/v/release/hackerjackL/katie?style=flat-square&color=2563EB&label=%E7%89%88%E6%9C%AC)](https://github.com/hackerjackL/katie/releases)
+[![AtomGit 镜像](https://img.shields.io/badge/AtomGit-%E9%95%9C%E5%83%8F-0891B2?style=flat-square)](https://atomgit.com/lhwLHWjackL/katie)
+[![系统](https://img.shields.io/badge/Windows%2010%20%2F%2011-x64-7C3AED?style=flat-square)](https://github.com/hackerjackL/katie/releases)
+[![许可](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-059669?style=flat-square)](../LICENSE)
 
 </div>
 
-## 特色
+KaTie（咔贴）基于 MIT 许可的 [sniplite](https://github.com/MrTangLuyao/sniplite) 原生代码基线构建，保留其高性能 Windows 捕获、自绘 UI、贴图和标注引擎，并加入 KaTie 的品牌、默认工作流与便携发布改造，以及 GitHub / AtomGit 双源自动更新。
 
-- **快**　针对各平台做底层优化，追求极致的截图性能。
-- **轻**　无需额外运行库，极简版 `portable_extreme` 下载体积不到 500 KiB。
-- **截图**　框选区域或自动识别窗口和控件，支持跨屏和滚动截图。
-- **标注**　画箭头、加文字、打马赛克，画完还能改。
-- **贴图**　把图片或文字钉在屏幕上，滚轮缩放，空格编辑。
-- **取色**　单击屏幕任意一点，复制 HEX 或 RGB 色值。
-- **文字识别**　离线识别图片里的文字和表格。
-- **录屏**　框选区域录成 MP4 或 GIF，Windows 还支持 WMV。
-- **MCP**　内置 15 个工具，支持截图、标注和贴图。
-- **命令行**　用脚本截图、识别文字或录屏。
-- **多语言**　内置 8 种语言，默认跟随系统。
+## 功能
 
-> [!IMPORTANT]
-> sniplite 的许多交互都借鉴了 Snipaste，向 Snipaste 的开发者致敬。
+- **区域截图**：`F1` 呼出，支持窗口/控件智能识别、八向缩放、选区旋转、像素级微调。
+- **放大镜与取色**：4× 放大镜实时显示像素坐标、HEX/RGB，点击即可复制颜色。
+- **完整标注**：矩形、椭圆、直线、箭头、画笔、马克笔、马赛克、文字、序号、聚光灯、放大镜等。
+- **贴图**：`F3` 将剪贴板图片或 Unicode 文本贴到桌面；支持缩放、旋转、透明度、穿透和再次编辑。
+- **历史记录**：截图与关闭的贴图共享有界历史，可快速恢复。
+- **可视化热键**：托盘菜单打开首选项，点击快捷键字段直接录制，支持冲突检测与事务式更新。
+- **Unicode**：中文、Emoji、组合字符和输入法文本均按 UTF-8 处理。
+- **命令行**：支持脚本化截图、贴图、取色、导出和编辑。
 
-## 下载
+## KaTie 自有增强
 
-Windows 10 2004+ / 11 (x64)　|　macOS 14+ (Apple 芯片或 Intel)
-
-前往 [Releases](https://github.com/MrTangLuyao/sniplite/releases/latest) 下载，安装版可在应用内更新，便携版需手动更新。
-
-| 版本 | 录屏 | 文字识别 | MCP | 应用内更新 |
-| --- | --- | --- | --- | --- |
-| 安装版 | 有 | 按需下载 | 有 | 有 |
-| 便携完整版 `portable_full` | 有 | 内置 PP-OCRv6 Tiny | 有 | 无 |
-| 便携标准版 `portable_standard` | 有 | 无 | 无 | 无 |
-| 便携极简版 `portable_extreme` | 无 | 无 | 无 | 无 |
-
-Windows 版 1.7.0 和 1.7.1 需要手动覆盖安装一次。
-
-首次在 Mac 上使用，请把 sniplite 拖到“应用程序”，打开后允许屏幕录制。
-
-在线识别会将图片发给所选服务，详见[文字识别指南](ocr.md)。
+- **选区后自动复制原图**：进入标注前自动把未标注截图写入剪贴板；按 Esc 取消标注后原图仍保留。可在首选项 → 截图中关闭。
+- **贴图智能吸附**：拖动贴图时自动吸附显示器工作区边缘、中心线以及其他贴图的边缘/中心，按住 Alt 可临时禁用。
+- **贴图位置锁定**：右键贴图可锁定/解锁位置；锁定后禁止拖动、缩放和方向键移动。
+- **新贴图默认不透明度**：可在首选项 → 贴图中设置，新建贴图直接使用该透明度。
+- **单键标注工具**：R 矩形、E 椭圆、L 直线、P 画笔、M 马赛克、T 文字；W/A/S/D 仍保留方向微调。
+- **Snipaste 式工作流**：F1 截图，F3 在遮罩中直接贴图，Enter/Ctrl+Enter 复制，Esc 取消。
+- **Release 自动更新**：优先读取 GitHub Release，GitHub 不可达时自动回退到 AtomGit Release。下载后校验 SHA-256，便携版就地替换 `katie.exe` 并重启；可在 `katie.ini` 的 `auto_update` 或首选项中关闭。
+- **原生极简 UI**：复用 sniplite 的自绘工具栏、属性栏、选区手柄和放大镜，不依赖 Electron、WebView 或 egui。
+- **便携优先**：`portable_extreme` 单文件 release 约数百 KiB，无安装器、无运行时下载、无控制台窗口。
+- **按需与低空闲**：原生消息循环、脏矩形合成、缓存图层和事件唤醒，避免持续轮询。
 
 ## 默认快捷键
 
-| 操作 | Windows | macOS |
-| --- | --- | --- |
-| 截图 | `F1` | `F1` |
-| 保存鼠标所在屏幕 | `Shift+F1` | `Shift+F1` |
-| 贴出剪贴板图片或文字 | `F3` | `F3` |
-| 隐藏或显示所有贴图 | `Shift+F3` | `Shift+F3` |
-| 框选识字 | `F4` | `F4` |
-| 识字后直接复制 | `Shift+F4` | `Shift+F4` |
-| 选择录屏区域，录制中再按停止 | `Ctrl+Shift+R` | `Control+Shift+R` |
-| 复制选区 | `Enter` | `Return` |
-| 保存选区 | `Ctrl+S` | `Command+S` |
-| 将选区贴到屏幕上 | `Ctrl+T` | `Command+T` |
-| 开始滚动截图 | `Ctrl+L` | `Command+L` |
-| 录制当前选区 | `Ctrl+Shift+R` | `Command+Shift+R` |
-| 编辑贴图 | `空格` | `空格` |
-| 取消 | `Esc` | `Esc` |
-
-从 Windows 托盘或 Mac 菜单栏打开“首选项 > 快捷键”即可修改。部分 Mac 键盘需要按住 `Fn` 才能使用功能键。
-
-<img src="../pics/ui/zh-CN.png" alt="sniplite 首选项" width="66%">
-
-## 贴图历史
-
-截图时按 `R` 恢复上次选区，按 `PgUp` 打开历史。
-
-鼠标移到贴图上，用 `PgUp` 和 `PgDn` 翻页，按 `Esc` 回到原图。
-
-没有翻页键时，按住 `Alt`（Mac 用 `Option`），再按 `↑` 或 `↓`。
-
-## 命令行与 MCP
-
-| 命令 | 作用 |
+| 快捷键 | 功能 |
 | --- | --- |
-| `sniplite capture` | 开始截图 |
-| `sniplite pin` | 贴出剪贴板里的图片或文字 |
-| `sniplite pick` | 打开取色器 |
-| `sniplite ocr` | 框选识别文字 |
-| `sniplite record select` | 选择录屏区域 |
-| `sniplite mcp config` | 输出 MCP 配置 |
-| `sniplite ocr image.png --json` | 识别图片并返回 JSON |
-| `sniplite capture --full --out shot.png` | 全屏截图并保存 |
-| `sniplite capture --rect 0,0,800,600 --pin` | 截取指定区域并贴图 |
+| `F1` | 区域截图 |
+| `Shift+F1` | 保存光标所在屏幕 |
+| `F3` | 剪贴板图片/文本贴图；截图遮罩中直接贴出选区 |
+| `Shift+F3` | 显示/隐藏全部贴图 |
+| `Enter` / `Ctrl+Enter` | 复制当前选区并结束标注 |
+| `Ctrl+C` | 复制当前选区 |
+| `Ctrl+S` | 保存当前选区 |
+| `Ctrl+T` | 贴出当前选区 |
+| `Ctrl+Z` / `Ctrl+Y` | 撤销 / 重做 |
+| `Space` | 编辑贴图 |
+| `Esc` | 取消或关闭当前操作 |
 
-用 `sniplite help` 查看全部命令，更多示例见[自动化指南](automation.md)。
+快捷键可在托盘菜单的 **首选项 → 快捷键** 中修改。
 
-## 编译
+## 下载
 
-装好 Zig 0.17.1，在项目根目录运行 `zig build`，编译好的程序就在 `zig-out/bin` 里。
+| 文件 | 说明 |
+| --- | --- |
+| `katie.exe` | 单文件免安装主程序 |
+| `katie-portable.zip` | 便携包：`katie.exe`、`README.md`、`config.example.ini` |
 
-跑测试用 `zig build test`，打包用 `zig build package`，具体要求见[编译说明](architecture.md#building)。
+- GitHub Releases：<https://github.com/hackerjackL/katie/releases>
+- AtomGit Releases（国内镜像）：<https://atomgit.com/lhwLHWjackL/katie/releases>
 
-## 许可证
+解压即用，无需安装。配置使用 exe 旁的 `katie.ini`，可将 `config.example.ini` 复制为 `katie.ini` 后修改。
 
-sniplite 以 [MIT](../LICENSE) 协议开源。[离线 OCR 资源](https://github.com/MrTangLuyao/sniplite-ocr) 使用以下组件。
+## 自动更新
 
-- [ONNX Runtime](https://github.com/microsoft/onnxruntime)（MIT），Windows 版还包含 [VC++ 运行库](https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files)。
-- [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) 模型（Apache 2.0），由 [RapidOCR](https://github.com/RapidAI/RapidOCR) 转换为 ONNX 格式。
+KaTie 会在后台检查新版本（启动 15 秒后检查一次，之后每天一次），发现新版本时弹出托盘通知。更新流程：
+
+1. 先读取 GitHub Release 的最新稳定标签；失败则改问 AtomGit Release API。
+2. 从同一来源获取该标签对应的 Release 元数据。
+3. 下载 `katie.exe`，并按元数据校验文件大小与 SHA-256。
+4. 原子替换当前可执行文件并重启 KaTie。
+
+```powershell
+.\katie.exe update --json                        # 检查更新（GitHub 优先，AtomGit 回退）
+.\katie.exe update --source github --json        # 强制走 GitHub
+.\katie.exe update --source atomgit --json       # 强制走 AtomGit
+.\katie.exe update --install --json              # 下载、校验并安装
+```
+
+调试时可设置环境变量 `KATIE_UPDATE_FORCE_ATOMGIT=1` 强制走 AtomGit。`katie status --json` 也会返回 `update.auto` 与待安装的 `update.available` 标签。
+
+## 构建免安装版本
+
+需要 Zig 0.17.1。
+
+```powershell
+zig build -Dedition=portable_extreme -Doptimize=ReleaseFast
+```
+
+产物：
+
+- `zig-out\bin\katie.exe` — 单文件免安装主程序
+- 根目录 `katie.exe` — 便携脚本同步的根目录副本
+
+推荐直接运行便携打包脚本：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build-portable.ps1
+```
+
+同时生成：
+
+- `dist\katie-portable.zip`
+- `dist\katie-portable\katie.exe`
+- `dist\katie-portable\README.md`
+- `dist\katie-portable\config.example.ini`
+
+## 测试与 CI
+
+```powershell
+zig fmt --check build.zig build.zig.zon src scripts
+zig build test -Dedition=portable_extreme
+zig build -Dedition=portable_extreme -Doptimize=ReleaseFast
+```
+
+GitHub Actions 的 Windows Runner 会执行格式检查、上游与 KaTie 单元测试、release 构建、便携打包，并上传 `katie-portable.zip`。
+
+真实热键冒烟测试（会临时注册 F1，请先关闭其他 KaTie 实例）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\smoke-hotkey.ps1
+```
+
+性能基准（默认 DXGI，可加 `-Backend gdi` 对比）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\benchmark.ps1 -Runs 10 -Warmup 2
+```
+
+![KaTie 截图性能](assets/katie-performance-light.svg)
+
+命令行自检：
+
+```powershell
+.\zig-out\bin\katie.exe capture --full --out .\dist\katie-selftest.png
+.\zig-out\bin\katie.exe version
+.\zig-out\bin\katie.exe status --json
+.\zig-out\bin\katie.exe quit
+```
+
+## 项目结构
+
+```text
+src/
+├── main.zig                 # 共享核心 C ABI
+├── core/                    # 配置、快捷键、CLI、INI、事件、更新状态机
+├── capture/                 # 截图状态机、选区、放大镜、贴图、历史
+├── editor/                  # 标注图元、历史、文字、工具
+├── graphics/                # CPU/SIMD 像素、绘制、变换、PNG
+├── ui/                      # 自绘工具栏、属性栏、首选项、图标
+├── platform/windows/        # Win32 宿主、DXGI/GDI/WGC、剪贴板、贴图、更新器
+└── record/                  # 录屏与 GIF
+```
+
+## 设计参考
+
+- [Snipaste](https://snipaste.com/)：F1/F3 工作流、贴图交互与截图工具布局。
+- [sniplite](https://github.com/MrTangLuyao/sniplite)：KaTie 的直接代码基线，MIT 许可。
+- [ksnip](https://github.com/ksnip/ksnip)：截图标注工具栏与动作组织。
+- [Snow Shot](https://github.com/mg-chao/snow-shot)：浮动工具面板、主题色与选区工具呈现。
+
+## 作者
+
+由 lhwLHWjackL 维护 — [AtomGit](https://atomgit.com/lhwLHWjackL) · [GitHub](https://github.com/hackerjackL) · <1832259@aliyun.com>
+
+## 许可
+
+KaTie 继承 sniplite 的 [MIT License](../LICENSE)。上游版权与修改说明见 [NOTICE.md](../NOTICE.md)。

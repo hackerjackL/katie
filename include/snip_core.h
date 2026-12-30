@@ -46,6 +46,7 @@ typedef struct {
     snip_rect_t rect;
     int32_t keys[SNIP_HOTKEY_COUNT];
     bool install;
+    uint8_t source;
     snip_draw_t draw;
 } snip_command_t;
 #ifdef _WIN32

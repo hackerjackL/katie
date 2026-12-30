@@ -1,122 +1,178 @@
 <div align="center">
 
-<img src="../pics/icon.png" width="96" alt="sniplite-Symbol">
+<img src="assets/katie-logo-light.svg" width="100%" alt="KaTie Logo – heller Geek-Stil">
 
-# sniplite
+# KaTie
 
-**Ein schlankes, schnelles Werkzeug zum Aufnehmen und Anheften von Screenshots**
+**Aufnehmen, anheften, annotieren — ein natives, leichtgewichtiges und portables Screenshot-Werkzeug für Windows.**
 
-[![English](https://img.shields.io/badge/English-eaeef2?style=flat-square)](../README.md) [![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](README.zh-CN.md) [![繁體中文](https://img.shields.io/badge/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-eaeef2?style=flat-square)](README.zh-TW.md) [![日本語](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-eaeef2?style=flat-square)](README.ja.md) [![한국어](https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EC%96%B4-eaeef2?style=flat-square)](README.ko.md) [![Français](https://img.shields.io/badge/Fran%C3%A7ais-eaeef2?style=flat-square)](README.fr.md) [![Deutsch](https://img.shields.io/badge/Deutsch-1677e5?style=flat-square)](README.de.md) [![Español](https://img.shields.io/badge/Espa%C3%B1ol-eaeef2?style=flat-square)](README.es.md)
+[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
-[![Version](https://img.shields.io/github/v/release/MrTangLuyao/sniplite?label=Version&style=flat-square&color=1677e5)](https://github.com/MrTangLuyao/sniplite/releases) [![System](https://img.shields.io/badge/System-Windows%20%2F%20macOS-3b82f6?style=flat-square)](#download) [![Lizenz](https://img.shields.io/badge/Lizenz-MIT-3b82f6?style=flat-square)](../LICENSE)
-
-<a href="https://trendshift.io/repositories/360581" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/360581/weekly?language=Assembly" alt="Trendshift, Assembly-Wochenrangliste" width="250" height="55"></a>
-<a href="https://trendshift.io/repositories/360581" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/360581/daily?language=Assembly" alt="Trendshift, Assembly-Tagesrangliste" width="250" height="55"></a>
-
-[**Download**](#download) | [Standardtastenkürzel](#standardtastenkürzel) | [Änderungsprotokoll](../changelog.md)
-
-<a href="../pics/sniplite-2.0.webp"><img src="../pics/sniplite-2.0.webp" width="100%" alt="Neues in sniplite 2.0"></a>
-
-<img src="../pics/demo-edit.png" alt="Einen Bereich wählen und direkt darauf Kreise, Pfeile, Text und Nummern zeichnen" width="66%">
-<br>
-<img src="../pics/demo-select.png" alt="Vor der Aufnahme wird das Fenster oder Element unter der Maus erkannt. Die Lupe zeigt Pixel und Farben" width="32.5%"> <img src="../pics/demo-pin.png" alt="Einen Screenshot oder Text über allen Fenstern anheften. Das Mausrad zoomt" width="32.5%">
-<br>
-<img src="../pics/demo-ocr.png" alt="Den Text der Auswahl lesen. Eine Tabelle behält ihre Spalten" width="66%">
-<br>
-<img src="../pics/demo-long.png" alt="Eine ganze Seite beim Scrollen als langen Screenshot aufnehmen" width="66%">
+[![Neueste Version](https://img.shields.io/github/v/release/hackerjackL/katie?style=flat-square&color=2563EB&label=Version)](https://github.com/hackerjackL/katie/releases)
+[![AtomGit-Spiegel](https://img.shields.io/badge/AtomGit-Spiegel-0891B2?style=flat-square)](https://atomgit.com/lhwLHWjackL/katie)
+[![System](https://img.shields.io/badge/Windows%2010%20%2F%2011-x64-7C3AED?style=flat-square)](https://github.com/hackerjackL/katie/releases)
+[![Lizenz](https://img.shields.io/badge/Lizenz-MIT-059669?style=flat-square)](../LICENSE)
 
 </div>
 
+KaTie basiert auf der MIT-lizenzierten nativen Codebasis [sniplite](https://github.com/MrTangLuyao/sniplite). Es übernimmt die leistungsstarke Windows-Aufnahmepipeline, die selbst gezeichnete Oberfläche, die angehefteten Fenster und die Annotations-Engine und ergänzt KaTie-Branding, eigene Workflow-Standards, portable Releases und eine automatische Aktualisierung mit zwei Quellen (GitHub / AtomGit).
+
 ## Funktionen
 
-- **Schnell** Die Bildschirmaufnahme ist für jedes Betriebssystem bis ins Detail optimiert.
-- **Schlank** Der Download von `portable_extreme` ist kleiner als 500 KiB und benötigt keine zusätzliche Laufzeitumgebung.
-- **Screenshots** Nehmen Sie Bereiche, Fenster oder Bedienelemente auf, auch über mehrere Bildschirme hinweg oder beim Scrollen.
-- **Anmerkungen** Fügen Sie Pfeile, Text oder Mosaike hinzu und bearbeiten Sie sie jederzeit.
-- **Anheften** Heften Sie Bilder oder Text an, zoomen Sie mit dem Mausrad und drücken Sie zum Bearbeiten die Leertaste.
-- **Farbpipette** Kopieren Sie mit einem Klick den HEX- oder RGB-Wert eines beliebigen Bildschirmpixels.
-- **Texterkennung** Erkennen Sie Text und Tabellen in Bildern auch offline.
-- **Bildschirmvideo** Nehmen Sie einen Bereich als MP4 oder GIF auf, unter Windows auch als WMV.
-- **MCP** Ihr MCP-Client kann direkt Screenshots erstellen und mit Anmerkungen versehen.
-- **Befehlszeile** Mit Skripten können Sie Screenshots, Texterkennung und Videoaufnahmen in Serie ausführen.
-- **Sprachen** Die Oberfläche unterstützt acht Sprachen und verwendet standardmäßig die Systemsprache.
+- **Bereichsaufnahme** — `F1`; Erkennung von Fenstern und Steuerelementen, Größenänderung in acht Richtungen, Drehung der Auswahl und pixelgenaues Verschieben.
+- **Lupe und Farbpipette** — 4×-Lupe mit Live-Koordinaten und HEX/RGB-Werten; ein Klick kopiert die Farbe.
+- **Annotationen** — Rechteck, Ellipse, Linie, Pfeil, Stift, Marker, Mosaik, Text, Nummerierung, Spotlight, Linse und mehr.
+- **Angeheftete Bilder** — `F3` heftet Bilder oder Unicode-Text aus der Zwischenablage an; Zoomen, Drehen, Deckkraft, Klick-Durchlass und erneutes Bearbeiten.
+- **Verlauf** — Aufnahmen und geschlossene angeheftete Bilder teilen sich einen begrenzten Verlauf zur schnellen Wiederherstellung.
+- **Visuelle Tastenkürzel** — Kürzel direkt in den Einstellungen aufnehmen, mit Konflikterkennung und transaktionalen Änderungen.
+- **Unicode überall** — Chinesisch, Emoji, kombinierende Zeichen und IME-Text werden durchgängig als UTF-8 verarbeitet.
+- **Befehlszeile** — skriptgesteuerte Aufnahme, Anheften, Farbwahl, Export und Bearbeitung.
 
-> [!IMPORTANT]
-> Viele Bedienideen stammen aus Snipaste. Vielen Dank an den Entwickler für die durchdachte Bedienung.
+## Was KaTie zusätzlich bietet
+
+- **Original automatisch kopieren** — die unbearbeitete Aufnahme landet vor dem Annotieren in der Zwischenablage; ein Abbruch mit `Esc` hinterlässt also ein nutzbares Bild. Abschaltbar unter Einstellungen → Aufnahme.
+- **Intelligentes Einrasten angehefteter Bilder** — beim Ziehen rastet ein Bild an Arbeitsbereichskanten und Mittellinien sowie an Kanten und Mitten anderer angehefteter Bilder ein; `Alt` umgeht das Einrasten.
+- **Positionssperre** — Rechtsklick auf ein angeheftetes Bild sperrt oder entsperrt seine Position; gesperrte Bilder ignorieren Ziehen, Größenänderung und Pfeiltasten.
+- **Standard-Deckkraft** — legt unter Einstellungen → Anheften fest, mit welcher Deckkraft neue angeheftete Bilder starten.
+- **Ein-Tasten-Werkzeugaliase** — `R` Rechteck, `E` Ellipse, `L` Linie, `P` Stift, `M` Mosaik, `T` Text; `W/A/S/D` bleiben zum Feinverschieben erhalten.
+- **Workflow im Snipaste-Stil** — `F1` Aufnahme, `F3` Anheften aus dem Overlay, `Enter`/`Strg+Enter` Kopieren, `Esc` Abbrechen.
+- **Automatische Release-Aktualisierung** — prüft zuerst GitHub Releases und fällt auf AtomGit Releases zurück, wenn GitHub nicht erreichbar ist. Downloads werden per SHA-256 geprüft; die portable Version ersetzt `katie.exe` direkt und startet neu. Abschaltbar mit `auto_update=0` in `katie.ini` oder in den Einstellungen.
+- **Minimalistische native Oberfläche** — nutzt die selbst gezeichnete Werkzeugleiste, Eigenschaftsleiste, Auswahlgriffe und Lupe von sniplite; kein Electron, WebView oder egui.
+- **Portable zuerst** — das `portable_extreme`-Release ist eine einzelne ausführbare Datei von wenigen hundert KiB, ohne Installer, ohne Laufzeit-Downloads und ohne Konsolenfenster.
+- **Geringe Leerlaufkosten** — native Nachrichtenschleife, Dirty-Rectangle-Komposition, zwischengespeicherte Ebenen und ereignisgesteuertes Aufwachen statt Polling.
+
+## Standard-Tastenkürzel
+
+| Tastenkürzel | Aktion |
+| --- | --- |
+| `F1` | Bereichsaufnahme |
+| `Shift+F1` | Bildschirm unter dem Cursor speichern |
+| `F3` | Bild/Text aus der Zwischenablage anheften; in der Aufnahme die Auswahl anheften |
+| `Shift+F3` | Alle angehefteten Bilder ein-/ausblenden |
+| `Enter` / `Strg+Enter` | Aktuelle Auswahl kopieren und Annotation beenden |
+| `Strg+C` | Aktuelle Auswahl kopieren |
+| `Strg+S` | Aktuelle Auswahl speichern |
+| `Strg+T` | Aktuelle Auswahl anheften |
+| `Strg+Z` / `Strg+Y` | Rückgängig / Wiederholen |
+| `Leertaste` | Angeheftetes Bild bearbeiten |
+| `Esc` | Aktuelle Aktion abbrechen oder schließen |
+
+Tastenkürzel lassen sich im Taskleistenmenü unter **Einstellungen → Tastenkürzel** ändern.
 
 ## Download
 
-Windows 10 2004+ / 11 (x64)　|　macOS 14+ (Apple silicon / Intel)
-
-Die installierte Ausgabe aktualisieren Sie direkt in der App, portable Ausgaben manuell über [Releases](https://github.com/MrTangLuyao/sniplite/releases/latest).
-
-| Ausgabe | Bildschirmvideo | OCR | MCP | Integrierte Updates |
-| --- | --- | --- | --- | --- |
-| Installiert | Ja | PP-OCR bei Bedarf | Ja | Ja |
-| Portabel `portable_full` | Ja | PP-OCRv6 Tiny enthalten | Ja | Nein |
-| Portabel `portable_standard` | Ja | Nein | Nein | Nein |
-| Portabel `portable_extreme` | Nein | Nein | Nein | Nein |
-
-Wenn Sie unter Windows Version 1.7.0 oder 1.7.1 verwenden, installieren Sie das Update einmal manuell im bisherigen Ordner.
-
-Ziehen Sie sniplite auf dem Mac in den Ordner „Programme“ und erlauben Sie beim ersten Start die Bildschirmaufnahme.
-
-Die Online-Texterkennung sendet das Bild an den gewählten Dienst, wie in der [OCR-Anleitung](ocr.md) beschrieben.
-
-## Standardtastenkürzel
-
-| Aktion | Windows | macOS |
-| --- | --- | --- |
-| Screenshot starten | `F1` | `F1` |
-| Bildschirm unter dem Mauszeiger speichern | `Umschalt+F1` | `Umschalt+F1` |
-| Inhalt der Zwischenablage anheften | `F3` | `F3` |
-| Angeheftete Bilder ein- oder ausblenden | `Umschalt+F3` | `Umschalt+F3` |
-| Text erkennen | `F4` | `F4` |
-| Text erkennen und kopieren | `Umschalt+F4` | `Umschalt+F4` |
-| Aufnahmebereich wählen oder Videoaufnahme stoppen (global) | `Strg+Umschalt+R` | `Control+Umschalt+R` |
-| Auswahl kopieren | `Eingabe` | `Return` |
-| Auswahl speichern | `Strg+S` | `Cmd+S` |
-| Auswahl anheften | `Strg+T` | `Cmd+T` |
-| Scrollaufnahme starten | `Strg+L` | `Cmd+L` |
-| Auswahl als Video aufnehmen | `Strg+Umschalt+R` | `Cmd+Umschalt+R` |
-| Angeheftetes Bild bearbeiten | `Leertaste` | `Leertaste` |
-| Abbrechen | `Esc` | `Esc` |
-
-Öffnen Sie **Einstellungen > Tastenkürzel** über das Symbol im Infobereich von Windows oder in der Menüleiste von macOS. Je nach Mac-Tastatur brauchen Sie für die Funktionstasten zusätzlich `Fn`.
-
-<img src="../pics/ui/en.png" alt="Einstellungen von sniplite" width="66%">
-
-## Verlauf
-
-Zu Beginn einer Aufnahme stellt `R` die letzte Auswahl wieder her und `PgUp` öffnet den Verlauf.
-
-Über einem angehefteten Bild blättern Sie bei gedrückter `Alt`-Taste (Mac `Option`) mit `↑` oder `↓` und kehren mit `Esc` zum Original zurück.
-
-## Befehlszeile und MCP
-
-| Befehl | Ergebnis |
+| Datei | Beschreibung |
 | --- | --- |
-| `sniplite capture` | Startet einen Screenshot |
-| `sniplite pin` | Heftet den Inhalt der Zwischenablage an |
-| `sniplite pick` | Öffnet die Farbpipette |
-| `sniplite ocr` | Lässt Sie einen Bereich für die Texterkennung auswählen |
-| `sniplite record select` | Lässt Sie den Aufnahmebereich auswählen |
-| `sniplite mcp config` | Gibt die MCP-Konfiguration aus |
-| `sniplite ocr image.png --json` | Erkennt Text im Bild und gibt ihn als JSON aus |
-| `sniplite capture --full --out shot.png` | Speichert einen Screenshot des gesamten Bildschirms |
-| `sniplite capture --rect 0,0,800,600 --pin` | Nimmt den angegebenen Bereich auf und heftet ihn an |
+| `katie.exe` | Einzelne portable ausführbare Datei |
+| `katie-portable.zip` | Portables Paket: `katie.exe`, `README.md`, `config.example.ini` |
 
-Alle Befehle finden Sie unter `sniplite help`, weitere Beispiele in der [Anleitung zur Automatisierung](automation.md).
+- GitHub Releases: <https://github.com/hackerjackL/katie/releases>
+- AtomGit Releases (Spiegel für China): <https://atomgit.com/lhwLHWjackL/katie/releases>
 
-## Selbst kompilieren
+Entpacken und starten — keine Installation nötig. KaTie liest `katie.ini` neben der ausführbaren Datei; kopieren Sie `config.example.ini` nach `katie.ini`, um sie anzupassen.
 
-Installieren Sie Zig 0.17.1 und führen Sie im Projektstamm `zig build` aus, um die Programmdatei in `zig-out/bin` zu erstellen.
+## Automatische Aktualisierung
 
-Führen Sie mit `zig build test` die Tests aus und erstellen Sie mit `zig build package` die Pakete wie in der [Anleitung zum Kompilieren](architecture.md#building) beschrieben.
+KaTie sucht im Hintergrund nach einer neueren Version (15 Sekunden nach dem Start, danach einmal täglich) und zeigt bei Bedarf eine Taskleistenbenachrichtigung. Der Aktualisierer:
+
+1. Liest das neueste stabile Tag von GitHub Releases; schlägt das fehl, fragt er die AtomGit-Releases-API ab.
+2. Lädt die Release-Metadaten für genau dieses Tag aus derselben Quelle.
+3. Lädt `katie.exe` herunter und prüft Größe und SHA-256-Prüfsumme aus den Metadaten.
+4. Ersetzt die laufende ausführbare Datei atomar und startet KaTie neu.
+
+```powershell
+.\katie.exe update --json                        # prüfen (GitHub zuerst, AtomGit als Rückfall)
+.\katie.exe update --source github --json        # GitHub erzwingen
+.\katie.exe update --source atomgit --json       # AtomGit erzwingen
+.\katie.exe update --install --json              # herunterladen, prüfen, installieren
+```
+
+Mit `KATIE_UPDATE_FORCE_ATOMGIT=1` lässt sich der AtomGit-Pfad zum Testen erzwingen. `katie status --json` meldet außerdem `update.auto` und das ausstehende Tag `update.available`.
+
+## Portable Version bauen
+
+Erfordert Zig 0.17.1.
+
+```powershell
+zig build -Dedition=portable_extreme -Doptimize=ReleaseFast
+```
+
+Ergebnisse:
+
+- `zig-out\bin\katie.exe` — einzelne portable ausführbare Datei
+- `katie.exe` im Repository-Stamm — vom Portabel-Skript synchronisierte Kopie
+
+Oder das Paketierungsskript ausführen:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build-portable.ps1
+```
+
+Es erzeugt zusätzlich:
+
+- `dist\katie-portable.zip`
+- `dist\katie-portable\katie.exe`
+- `dist\katie-portable\README.md`
+- `dist\katie-portable\config.example.ini`
+
+## Tests und CI
+
+```powershell
+zig fmt --check build.zig build.zig.zon src scripts
+zig build test -Dedition=portable_extreme
+zig build -Dedition=portable_extreme -Doptimize=ReleaseFast
+```
+
+GitHub Actions führt auf einem Windows-Runner Formatprüfung, die Unit-Tests von Upstream und KaTie, den Release-Build und die portable Paketierung aus und lädt `katie-portable.zip` hoch.
+
+Rauchtest echter Tastenkürzel (registriert vorübergehend `F1` — schließen Sie zuerst andere KaTie-Instanzen):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\smoke-hotkey.ps1
+```
+
+Aufnahme-Benchmark (standardmäßig DXGI; `-Backend gdi` zum Vergleichen):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\benchmark.ps1 -Runs 10 -Warmup 2
+```
+
+![KaTie Aufnahmeleistung](assets/katie-performance-light-en.svg)
+
+Selbsttest über die Befehlszeile:
+
+```powershell
+.\zig-out\bin\katie.exe capture --full --out .\dist\katie-selftest.png
+.\zig-out\bin\katie.exe version
+.\zig-out\bin\katie.exe status --json
+.\zig-out\bin\katie.exe quit
+```
+
+## Projektstruktur
+
+```text
+src/
+├── main.zig                 # gemeinsame C-ABI des Kerns
+├── core/                    # Konfiguration, Tastenkürzel, CLI, INI, Ereignisse, Updates
+├── capture/                 # Aufnahmesitzung, Auswahl, Lupe, angeheftete Bilder, Verlauf
+├── editor/                  # Annotationsformen, Verlauf, Text, Werkzeuge
+├── graphics/                # CPU/SIMD-Pixel, Zeichnen, Transformationen, PNG
+├── ui/                      # Werkzeugleiste, Eigenschaftsleiste, Einstellungen, Symbole
+├── platform/windows/        # Win32-Host, DXGI/GDI/WGC, Zwischenablage, Anheften, Updater
+└── record/                  # Bildschirmaufnahme und GIF
+```
+
+## Design-Referenzen
+
+- [Snipaste](https://snipaste.com/) — F1/F3-Workflow, Interaktion mit angehefteten Bildern und Aufnahmeleiste.
+- [sniplite](https://github.com/MrTangLuyao/sniplite) — direkte Codebasis von KaTie, MIT-Lizenz.
+- [ksnip](https://github.com/ksnip/ksnip) — Annotationsleiste und Aktionsorganisation.
+- [Snow Shot](https://github.com/mg-chao/snow-shot) — schwebendes Werkzeugpanel, Akzentfarben und Auswahlwerkzeuge.
+
+## Autor
+
+Gepflegt von lhwLHWjackL — [AtomGit](https://atomgit.com/lhwLHWjackL) · [GitHub](https://github.com/hackerjackL) · <1832259@aliyun.com>
 
 ## Lizenz
 
-sniplite steht unter der [MIT-Lizenz](../LICENSE). Die Quellen und Lizenzen der optionalen lokalen Texterkennung finden Sie unter [sniplite-ocr](https://github.com/MrTangLuyao/sniplite-ocr).
-
-- [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT) und unter Windows die [VC++-Laufzeitbibliotheken](https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files).
-- Modelle von [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) (Apache 2.0), von [RapidOCR](https://github.com/RapidAI/RapidOCR) ins ONNX-Format konvertiert.
+KaTie übernimmt die [MIT-Lizenz](../LICENSE) von sniplite. Urheberrechts- und Änderungshinweise stehen in [NOTICE.md](../NOTICE.md).
