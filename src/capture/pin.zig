@@ -130,13 +130,17 @@ fn nearest(value: i32, targets: []const i32, threshold: i32) struct { value: i32
 
 // Snap a dragged pin to work-area edges and center lines. Bit 0 marks X and
 // bit 1 marks Y so the host can show feedback without re-running the math.
+pub fn snap_targets(x: i32, y: i32, threshold: i32, x_targets: []const i32, y_targets: []const i32) Snap {
+    const limit = @max(0, threshold);
+    const sx = nearest(x, x_targets, limit);
+    const sy = nearest(y, y_targets, limit);
+    return .{ .x = sx.value, .y = sy.value, .flags = @as(u32, @intFromBool(sx.hit)) | (@as(u32, @intFromBool(sy.hit)) << 1) };
+}
+
 pub fn snap(x: i32, y: i32, width: i32, height: i32, left: i32, top: i32, right: i32, bottom: i32, threshold: i32) Snap {
     const w = @max(1, width);
     const h = @max(1, height);
-    const limit = @max(0, threshold);
     const x_targets = [_]i32{ left, right - w, left + @divTrunc(right - left - w, 2) };
     const y_targets = [_]i32{ top, bottom - h, top + @divTrunc(bottom - top - h, 2) };
-    const sx = nearest(x, &x_targets, limit);
-    const sy = nearest(y, &y_targets, limit);
-    return .{ .x = sx.value, .y = sy.value, .flags = @as(u32, @intFromBool(sx.hit)) | (@as(u32, @intFromBool(sy.hit)) << 1) };
+    return snap_targets(x, y, threshold, &x_targets, &y_targets);
 }

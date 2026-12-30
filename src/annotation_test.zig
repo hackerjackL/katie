@@ -44,6 +44,18 @@ test "pin dragging snaps to work-area edges and center lines" {
     try equal(@as(u32, 0), free.flags);
 }
 
+test "pin dragging aligns to another pin's edges and center" {
+    const pin = @import("capture/pin.zig");
+    const x_targets = [_]i32{ 400, 700, 550 };
+    const y_targets = [_]i32{ 300, 500, 400 };
+    const aligned = pin.snap_targets(406, 497, 12, &x_targets, &y_targets);
+    try equal(@as(i32, 400), aligned.x);
+    try equal(@as(i32, 500), aligned.y);
+    try equal(@as(u32, 3), aligned.flags);
+    const free = pin.snap_targets(200, 200, 12, &x_targets, &y_targets);
+    try equal(@as(u32, 0), free.flags);
+}
+
 test "single-key annotation aliases keep the pointer movement keys reserved" {
     const actions = @import("core/action.zig");
     const cases = [_]struct { u32, actions.EditorAction }{

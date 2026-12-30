@@ -542,6 +542,10 @@ pub export fn snip_core_pin_snap(x: i32, y: i32, width: i32, height: i32, left: 
     out.* = pin.snap(x, y, width, height, left, top, right, bottom, threshold);
 }
 
+pub export fn snip_core_pin_snap_targets(x: i32, y: i32, threshold: i32, x_targets: [*]const i32, nx: usize, y_targets: [*]const i32, ny: usize, out: *pin.Snap) callconv(.c) void {
+    out.* = pin.snap_targets(x, y, threshold, x_targets[0..nx], y_targets[0..ny]);
+}
+
 // Keep the current zoom and position whenever the whole pin fits. Only
 // constrain the editor, never the floating window restored on exit.
 pub export fn snip_core_pin_frame(view: types.Rect, width: i32, height: i32) callconv(.c) types.Rect {

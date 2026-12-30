@@ -306,7 +306,11 @@ bool snip_core_pin_snap_enabled(void);
 void snip_core_pin_snap(int32_t x, int32_t y, int32_t width, int32_t height,
                        int32_t left, int32_t top, int32_t right, int32_t bottom,
                        int32_t threshold, snip_pin_snap_t *out);
- uint32_t snip_core_pin_key(uint32_t key, uint32_t modifiers);
+void snip_core_pin_snap_targets(int32_t x, int32_t y, int32_t threshold,
+                               const int32_t *x_targets, size_t nx,
+                               const int32_t *y_targets, size_t ny,
+                               snip_pin_snap_t *out);
+uint32_t snip_core_pin_key(uint32_t key, uint32_t modifiers);
 void snip_core_pin_label(uint32_t command, char label[32]);
 void snip_core_pin_default(bool top);
 bool snip_core_pin_ocr(const uint32_t *pixels, int32_t width, int32_t height);

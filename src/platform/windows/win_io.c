@@ -1030,17 +1030,49 @@ static void keep_pin_visible(RECT *bounds) {
 
 static void pin_status(win_pin_data_t *p, const wchar_t *text);
 
+enum { PIN_SNAP_TARGET_LIMIT = 96 };
+
+static void add_snap_target(int *targets, int *count, int value) {
+    if (*count < PIN_SNAP_TARGET_LIMIT) targets[(*count)++] = value;
+}
+
 static void move_pin(win_pin_data_t *p, int x, int y, bool final) {
     RECT bounds = p->bounds, shifted = p->view;
     OffsetRect(&bounds, x - bounds.left, y - bounds.top);
     bool snapped = false;
     if (snip_core_pin_snap_enabled() && GetAsyncKeyState(VK_MENU) >= 0) {
+        int width = bounds.right - bounds.left, height = bounds.bottom - bounds.top;
+        int x_targets[PIN_SNAP_TARGET_LIMIT], y_targets[PIN_SNAP_TARGET_LIMIT];
+        int nx = 0, ny = 0;
         MONITORINFO mi = { .cbSize = sizeof(mi) };
         if (GetMonitorInfoW(MonitorFromRect(&bounds, MONITOR_DEFAULTTONEAREST), &mi)) {
+            add_snap_target(x_targets, &nx, mi.rcWork.left);
+            add_snap_target(x_targets, &nx, mi.rcWork.right - width);
+            add_snap_target(x_targets, &nx, mi.rcWork.left + (mi.rcWork.right - mi.rcWork.left - width) / 2);
+            add_snap_target(y_targets, &ny, mi.rcWork.top);
+            add_snap_target(y_targets, &ny, mi.rcWork.bottom - height);
+            add_snap_target(y_targets, &ny, mi.rcWork.top + (mi.rcWork.bottom - mi.rcWork.top - height) / 2);
+        }
+        if (p->win && !p->win->pins_hidden) {
+            for (int i = 0; i < p->win->pin_count; ++i) {
+                win_pin_data_t *other = pin_data(p->win->pin_windows[i]);
+                if (!other || other == p || other->saving || !IsWindowVisible(other->hwnd)) continue;
+                RECT ob = other->bounds;
+                add_snap_target(x_targets, &nx, ob.left);
+                add_snap_target(x_targets, &nx, ob.right - width);
+                add_snap_target(x_targets, &nx, ob.left - width);
+                add_snap_target(x_targets, &nx, ob.right);
+                add_snap_target(x_targets, &nx, (ob.left + ob.right - width) / 2);
+                add_snap_target(y_targets, &ny, ob.top);
+                add_snap_target(y_targets, &ny, ob.bottom - height);
+                add_snap_target(y_targets, &ny, ob.top - height);
+                add_snap_target(y_targets, &ny, ob.bottom);
+                add_snap_target(y_targets, &ny, (ob.top + ob.bottom - height) / 2);
+            }
+        }
+        if (nx && ny) {
             snip_pin_snap_t snap;
-            snip_core_pin_snap(bounds.left, bounds.top, bounds.right - bounds.left,
-                               bounds.bottom - bounds.top, mi.rcWork.left, mi.rcWork.top,
-                               mi.rcWork.right, mi.rcWork.bottom, 12, &snap);
+            snip_core_pin_snap_targets(bounds.left, bounds.top, 12, x_targets, (size_t)nx, y_targets, (size_t)ny, &snap);
             if (snap.flags) {
                 OffsetRect(&bounds, snap.x - bounds.left, snap.y - bounds.top);
                 snapped = true;
