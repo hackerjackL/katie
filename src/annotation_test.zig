@@ -44,6 +44,22 @@ test "pin dragging snaps to work-area edges and center lines" {
     try equal(@as(u32, 0), free.flags);
 }
 
+test "single-key annotation aliases keep the pointer movement keys reserved" {
+    const actions = @import("core/action.zig");
+    const cases = [_]struct { u32, actions.EditorAction }{
+        .{ 'R', .rect }, .{ 'E', .ellipse }, .{ 'L', .line },
+        .{ 'P', .pen },  .{ 'M', .mosaic },  .{ 'T', .text },
+    };
+    for (cases) |case| {
+        const action = actions.editor_binding(&actions.DEFAULT_EDITOR_KEYS, &.{ .virtual_key = case[0], .modifiers = 0, .is_down = true });
+        try equal(case[1], action);
+    }
+    for ([_]u32{ 'W', 'A', 'S', 'D' }) |key| {
+        const action = actions.editor_binding(&actions.DEFAULT_EDITOR_KEYS, &.{ .virtual_key = key, .modifiers = 0, .is_down = true });
+        try equal(actions.EditorAction.none, action);
+    }
+}
+
 fn measure(_: ?*anyopaque, _: *const types.Font, _: [*]const u8, len: usize) callconv(.c) types.Size {
     return .{ .width = @intCast(len * 12), .height = 32 };
 }

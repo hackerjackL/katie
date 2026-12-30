@@ -60,6 +60,7 @@ const NativeSettings = extern struct {
     pin_border: bool,
     pin_shadow: bool,
     hotkey_priority: bool,
+    pin_opacity: i32,
 };
 
 const app = @import("core/app.zig");
@@ -581,6 +582,7 @@ fn native_settings(cfg: *const config.Config, has_ocr: bool) NativeSettings {
         .pin_text = cfg.pin_text_enabled,
         .pin_border = cfg.pin_border,
         .pin_shadow = cfg.pin_shadow,
+        .pin_opacity = cfg.pin_default_opacity,
         .hotkey_priority = cfg.hotkey_priority,
         .rec_border = cfg.rec_border,
         .rec_cursor = cfg.rec_cursor,

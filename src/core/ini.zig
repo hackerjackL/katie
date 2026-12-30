@@ -64,6 +64,7 @@ const Key = enum(u8) {
     pin_border,
     pin_shadow,
     pin_snap_enabled,
+    pin_default_opacity,
     keep_history,
     cache_history_on_disk,
     rec_dir,
@@ -318,6 +319,10 @@ fn apply(cfg: *Config, id: u8, value: Text, preview: bool) void {
             const n = decimal(value) orelse return;
             if (n >= 100 and n <= 200000) cfg.rec_kbps = @intCast(n);
         },
+        .pin_default_opacity => {
+            const n = decimal(value) orelse return;
+            if (n >= 10 and n <= 100) cfg.pin_default_opacity = @intCast(n);
+        },
         .tool_shape => {
             if (preview) {
                 const n = decimal(value) orelse return;
@@ -406,6 +411,7 @@ fn render(cfg: *const Config, id: usize, buf: *[32]u8) ?Text {
             .rec_countdown => cfg.rec_countdown,
             else => cfg.rec_kbps,
         }}) catch unreachable,
+        .pin_default_opacity => std.fmt.bufPrint(buf, "{d}", .{cfg.pin_default_opacity}) catch unreachable,
         .tool_shape => shapes[std.mem.indexOfScalar(u8, &shape_ids, cfg.shape_tool) orelse 0],
         .tool_brush => if (cfg.brush_tool == 6) "marker" else "pen",
         .tool_stroke => if (cfg.stroke_choice >= 3) "arrow" else "line",

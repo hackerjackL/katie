@@ -315,6 +315,17 @@ pub fn editor_binding(bindings: *const [EDITOR_COUNT]Hotkey, event: *const types
     for (keys, 0..) |binding, i| {
         if (std.meta.eql(binding, hk) and editor_available(i)) return @fromBackingInt(@intCast(i + 1));
     }
+    if (mods == 0) {
+        switch (key) {
+            'R' => return .rect,
+            'E' => return .ellipse,
+            'L' => return .line,
+            'P' => return .pen,
+            'M' => return .mosaic,
+            'T' => return .text,
+            else => {},
+        }
+    }
     if (std.meta.eql(hk, ctrl_shift('Z')) and std.meta.eql(keys[@backingInt(EditorAction.redo) - 1], ctrl('Y'))) return .redo;
     return .none;
 }

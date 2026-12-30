@@ -1429,8 +1429,7 @@ pub const OverlaySession = struct {
                 }
             }
         }
-        var binding = self.cfg.editor_binding(event);
-        if (binding == .none and self.phase == .choosing and self.intent == .edit and self.sink == null) {
+        if (self.phase == .choosing and self.intent == .edit and self.sink == null) {
             if (event.modifiers == 0 and event.virtual_key == 'R' and !self.last_region.is_empty()) return self.restore_region();
             if (commands.history_direction(event.virtual_key, event.modifiers) < 0 and self.recall(.available)) {
                 self.cancel();
@@ -1438,6 +1437,7 @@ pub const OverlaySession = struct {
                 return;
             }
         }
+        var binding = self.cfg.editor_binding(event);
         const typing = self.is_editing_text() and !(self.empty_caption() and
             ((ctrl_or_cmd and binding != .none) or event.key == .enter or event.key == .delete or self.matches(event, .pin)));
         if (ctrl_or_cmd and (binding == .undo or binding == .redo) and self.is_editing_text()) {

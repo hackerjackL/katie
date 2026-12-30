@@ -140,6 +140,7 @@ pub const Config = struct {
     pin_border: bool = true,
     pin_shadow: bool = true,
     pin_snap_enabled: bool = true,
+    pin_default_opacity: u8 = 100,
     keep_history: bool = true,
     cache_history_on_disk: bool = true,
 
@@ -294,6 +295,7 @@ pub const Config = struct {
                 self.pin_border = def.pin_border;
                 self.pin_shadow = def.pin_shadow;
                 self.pin_snap_enabled = def.pin_snap_enabled;
+                self.pin_default_opacity = def.pin_default_opacity;
                 self.keep_history = def.keep_history;
             },
             3 => {

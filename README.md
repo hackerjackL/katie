@@ -20,6 +20,8 @@ KaTie 基于 MIT 许可的 [sniplite](https://github.com/MrTangLuyao/sniplite) �
 - **选区后自动复制原图**：进入标注前自动把未标注截图写入剪贴板；按 Esc 取消标注后原图仍保留。
 - **自动复制开关**：可在首选项 → 截图中关闭或恢复“进入标注前自动复制原图”。
 - **贴图边缘吸附**：拖动贴图时自动吸附当前显示器工作区边缘与中心线，按住 Alt 可临时禁用。
+- **新贴图默认不透明度**：可在首选项 → 贴图中设置，新建贴图直接使用该透明度。
+- **单键标注工具**：R 矩形、E 椭圆、L 直线、P 画笔、M 马赛克、T 文字；W/A/S/D 仍保留方向微调。
 - **Snipaste 式工作流**：F1 截图，F3 在遮罩中直接贴图，Enter/Ctrl+Enter 复制，Esc 取消。
 - **原生极简 UI**：复用 sniplite 的自绘工具栏、属性栏、选区手柄和放大镜，不依赖 egui、Electron 或 WebView。
 - **便携优先**：`portable_extreme` 单文件 release 约数百 KiB，无安装器、无运行时下载、无控制台窗口。
@@ -85,6 +87,12 @@ GitHub Actions 的 Windows Runner 会执行格式检查、上游与 KaTie 单元
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\smoke-hotkey.ps1
+```
+
+性能基准（默认 DXGI，可加 `-Backend gdi` 对比）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\benchmark.ps1 -Runs 10 -Warmup 2
 ```
 
 命令行自检：

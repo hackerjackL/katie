@@ -1790,8 +1790,8 @@ static bool present_new_pin(win_context_t *win, int x, int y, pin_bitmap_t image
     p->original_text = original_text;
     p->image = image;
     p->zoom = 1;
-    p->opacity = 100;
     snip_settings_t prefs = snip_core_settings();
+    p->opacity = max(10, min(100, prefs.pin_opacity));
     p->topmost = prefs.pin_top;
     p->border = prefs.pin_border;
     p->shadow = prefs.pin_shadow;

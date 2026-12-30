@@ -27,6 +27,7 @@ pub const PREF_ID_PIN_SHADOW: u32 = 116;
 pub const PREF_ID_HOTKEY_PRIORITY: u32 = 117;
 pub const PREF_ID_AUTO_COPY_CAPTURE: u32 = 118;
 pub const PREF_ID_PIN_SNAP: u32 = 119;
+pub const PREF_ID_PIN_OPACITY: u32 = 120;
 
 pub const PAGE_GENERAL: u32 = 0;
 pub const PAGE_CAPTURE: u32 = 1;
@@ -42,7 +43,7 @@ pub const PAGE_ABOUT: u32 = 9;
 // Mutable snapshot buffer backing the C ABI PrefSchema pointer.
 pub const SchemaBuilder = struct {
     page_titles: [10][*:0]const u8 = undefined,
-    items: [24]types.PrefItem = undefined,
+    items: [25]types.PrefItem = undefined,
 
     // Populate the unified declarative schema from live runtime config.
     pub fn build(self: *SchemaBuilder, cfg: *const config.Config) types.PrefSchema {
@@ -171,6 +172,15 @@ pub const SchemaBuilder = struct {
                 .label_utf8 = i18n.text(lang, .pref_pin_snap),
                 .bool_value = cfg.pin_snap_enabled,
             },
+            .{
+                .item_id = PREF_ID_PIN_OPACITY,
+                .page_index = PAGE_PIN,
+                .kind = .choice,
+                .platform_mask = types.PLAT_ALL,
+                .label_utf8 = i18n.text(lang, .pref_pin_opacity),
+                .int_value = @intCast((100 - cfg.pin_default_opacity) / 10),
+                .text_value = "100|90|80|70|60|50|40|30|20|10",
+            },
             // Page 3: Record
             .{
                 .item_id = 301,
@@ -295,6 +305,7 @@ pub fn apply_change(cfg: *config.Config, item_id: u32, bool_value: bool, int_val
         PREF_ID_PIN_BORDER => cfg.pin_border = bool_value,
         PREF_ID_PIN_SHADOW => cfg.pin_shadow = bool_value,
         PREF_ID_PIN_SNAP => cfg.pin_snap_enabled = bool_value,
+        PREF_ID_PIN_OPACITY => cfg.pin_default_opacity = @intCast(100 - @as(i32, @intCast(@max(0, @min(9, int_value)))) * 10),
         PREF_ID_HOTKEY_PRIORITY => cfg.hotkey_priority = bool_value,
         PREF_ID_YIELD_FULLSCREEN => cfg.yield_hotkey_fullscreen = bool_value,
         PREF_ID_LOW_MEMORY => cfg.capture_gdi = bool_value,

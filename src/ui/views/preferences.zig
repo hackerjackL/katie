@@ -141,6 +141,7 @@ const WidgetId = enum(u16) {
     pin_border = 302,
     pin_shadow = 303,
     pin_snap = 304,
+    pin_opacity = 305,
     keep_history,
     clear_history,
     // Record
@@ -463,6 +464,7 @@ pub const PrefsUi = struct {
                 self.add_choice(.checkbox, x0, &y, pane_w, row_h, gap, .pin_border, locale.tr(.pin_border), cfg.pin_border);
                 self.add_choice(.checkbox, x0, &y, pane_w, row_h, gap, .pin_shadow, locale.tr(.pin_shadow), cfg.pin_shadow);
                 self.add_choice(.checkbox, x0, &y, pane_w, row_h, gap, .pin_snap, locale.tr(.pref_pin_snap), cfg.pin_snap_enabled);
+                self.add_combo(x0, &y, split, field_w, row_h, gap, .pin_opacity, locale.tr(.pref_pin_opacity), &.{ "100%", "90%", "80%", "70%", "60%", "50%", "40%", "30%", "20%", "10%" }, @intCast((100 - cfg.pin_default_opacity) / 10));
                 y += dip(scale, 10);
                 self.add_heading_help(platform, x0, &y, pane_w, scale, locale.tr(.capture_history), locale.tr(.history_hint));
                 const hint = locale.tr(if (cfg.cache_history_on_disk) .history_disk_hint else .history_memory_hint);
@@ -1283,6 +1285,7 @@ pub const PrefsUi = struct {
             .rec_audio => cfg.rec_audio = @intCast(@min(idx, 3)),
             .rec_fps => cfg.rec_fps_index = cfg.rec_format.rate_index(idx),
             .rec_quality => cfg.rec_quality = @fromBackingInt(@intCast(@as(i32, @intCast(@min(idx, 3))))),
+            .pin_opacity => cfg.pin_default_opacity = @intCast(100 - @as(i32, @intCast(@min(idx, 9))) * 10),
             else => {},
         }
     }
