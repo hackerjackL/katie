@@ -137,6 +137,8 @@ Capture benchmark (DXGI by default; add `-Backend gdi` to compare):
 powershell -ExecutionPolicy Bypass -File scripts\benchmark.ps1 -Runs 10 -Warmup 2
 ```
 
+The latest measured results live in [`docs/benchmark-results.json`](docs/benchmark-results.json); run `python scripts/generate-brand.py` to refresh the chart after a new benchmark.
+
 ![KaTie capture performance](docs/assets/katie-performance-light-en.svg)
 
 CLI self-check:

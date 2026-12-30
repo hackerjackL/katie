@@ -137,6 +137,8 @@ powershell -ExecutionPolicy Bypass -File scripts\smoke-hotkey.ps1
 powershell -ExecutionPolicy Bypass -File scripts\benchmark.ps1 -Runs 10 -Warmup 2
 ```
 
+最新实测数据保存在 [`benchmark-results.json`](benchmark-results.json)，重新跑分后运行 `python scripts/generate-brand.py` 即可刷新图表。
+
 ![KaTie 截图性能](assets/katie-performance-light.svg)
 
 命令行自检：

@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Generate KaTie's light geek-style README artwork as deterministic SVG."""
+import json
+import math
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "assets"
 OUT.mkdir(parents=True, exist_ok=True)
+BENCH = json.loads((ROOT / "docs" / "benchmark-results.json").read_text(encoding="utf-8"))
 
 INK = "#0F172A"
 MUTED = "#64748B"
@@ -51,7 +54,7 @@ COPY = {
         "subtitle": "一咔即贴。原生、轻量、免安装的 Windows 截图 / 贴图 / 标注工具。",
         "keys": "F1 截图  ·  F3 贴图  ·  Enter 复制  ·  Esc 取消",
         "perf_title": "KaTie 截图性能对比",
-        "perf_sub": "端到端 CLI 全屏截图 + PNG 输出，越低越好 · 本机 10 次采样",
+        "perf_sub": "端到端 CLI 全屏截图（{display}）+ PNG 输出，越低越好 · 本机 {runs} 次采样",
         "perf_legend": "平均值 · 半透明为 min/max 范围",
     },
     "en": {
@@ -59,7 +62,7 @@ COPY = {
         "subtitle": "Snap, pin and annotate — native, lightweight and portable for Windows.",
         "keys": "F1 Capture  ·  F3 Pin  ·  Enter Copy  ·  Esc Cancel",
         "perf_title": "KaTie capture performance",
-        "perf_sub": "End-to-end CLI full-screen capture with PNG output, lower is better · 10 local samples",
+        "perf_sub": "End-to-end CLI full-screen capture ({display}) with PNG output, lower is better · {runs} local samples",
         "perf_legend": "Average · translucent band is the min/max range",
     },
 }
@@ -131,11 +134,14 @@ def banner(lang: str = "zh") -> str:
 
 def performance_chart(lang: str = "zh") -> str:
     copy = COPY[lang]
+    display = BENCH["display"].replace("x", " × ")
+    runs = BENCH["runs"]
+    dxgi, gdi = BENCH["dxgi"], BENCH["gdi"]
     rows = [
-        ("DXGI", "Fast path", 161.13, 157.63, 166.86, BLUE),
-        ("GDI", "Compatibility", 255.48, 244.43, 285.27, VIOLET),
+        ("DXGI", "Fast path", dxgi["avg_ms"], dxgi["min_ms"], dxgi["max_ms"], BLUE),
+        ("GDI", "Compatibility", gdi["avg_ms"], gdi["min_ms"], gdi["max_ms"], VIOLET),
     ]
-    max_value = 300.0
+    max_value = float(max(100, math.ceil(max(row[4] for row in rows) / 100) * 100))
     chart_x, chart_w = 240, 620
     row_svg = []
     for i, (name, sub, avg, lo, hi, color) in enumerate(rows):
@@ -153,7 +159,7 @@ def performance_chart(lang: str = "zh") -> str:
             f'<text x="{chart_x + chart_w + 18}" y="{y + 2}" font-family="Cascadia Code, Consolas, monospace" font-size="18" font-weight="700" fill="{color}">{avg:.1f} ms</text>'
         )
     ticks = []
-    for t in (0, 100, 200, 300):
+    for t in range(0, int(max_value) + 1, 100):
         x = chart_x + chart_w * t / max_value
         ticks.append(
             f'<path d="M{x:.1f} 104V338" stroke="{GRID}" stroke-dasharray="3 6"/>'
@@ -161,9 +167,9 @@ def performance_chart(lang: str = "zh") -> str:
         )
     return svg(1000, 430, f'''
 <rect x="40" y="34" width="430" height="30" rx="15" fill="{CYAN}" opacity="0.10"/>
-<text x="255" y="54" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="12" font-weight="700" fill="{CYAN}">CAPTURE BENCHMARK // 2560 × 1600</text>
+<text x="255" y="54" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="12" font-weight="700" fill="{CYAN}">CAPTURE BENCHMARK // {display}</text>
 <text x="44" y="96" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="25" font-weight="800" fill="{INK}">{escape(copy["perf_title"])}</text>
-<text x="44" y="120" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="{MUTED}">{escape(copy["perf_sub"])}</text>
+<text x="44" y="120" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="{MUTED}">{escape(copy["perf_sub"].format(display=display, runs=runs))}</text>
 <g>{"".join(ticks)}</g>
 <g>{"".join(row_svg)}</g>
 <rect x="64" y="392" width="12" height="12" rx="3" fill="{BLUE}" opacity="0.88"/>
