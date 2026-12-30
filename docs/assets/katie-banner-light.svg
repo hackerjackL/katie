@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.55" stop-color="#F4F8FF"/>
+    <stop offset="1" stop-color="#EEF6FF"/>
+  </linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#DDE7F3" stroke-width="1"/>
+  </pattern>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1E3A8A" flood-opacity="0.10"/>
+  </filter>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2563EB"/>
+    <stop offset="0.55" stop-color="#0891B2"/>
+    <stop offset="1" stop-color="#7C3AED"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="460" rx="28" fill="url(#bg)"/>
+<rect width="1200" height="460" rx="28" fill="url(#grid)" opacity="0.65"/>
+
+<g opacity="0.55">
+  <path d="M40 112H150V156H220" fill="none" stroke="#0891B2" stroke-width="2"/>
+  <path d="M1160 76H1080V120H1018" fill="none" stroke="#7C3AED" stroke-width="2"/>
+  <circle cx="40" cy="112" r="4" fill="#0891B2"/><circle cx="1160" cy="76" r="4" fill="#7C3AED"/>
+  <path d="M1140 228H1040V262H980" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="1140" cy="228" r="4" fill="#2563EB"/>
+</g>
+<rect x="64" y="44" width="252" height="30" rx="15" fill="#2563EB" opacity="0.10"/>
+<text x="190" y="64" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="12" font-weight="700" fill="#2563EB">KATIE // NATIVE WINDOWS TOOLKIT</text>
+<text x="64" y="142" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="64" font-weight="800" fill="#0F172A">咔贴 KaTie</text>
+<text x="66" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="21" fill="#64748B">一咔即贴。原生、轻量、免安装的 Windows 截图 / 贴图 / 标注工具。</text>
+<rect x="64" y="208" width="436" height="8" rx="4" fill="url(#accent)"/>
+<text x="66" y="250" font-family="Cascadia Code, Consolas, monospace" font-size="14" fill="#0F172A">F1 截图  ·  F3 贴图  ·  Enter 复制  ·  Esc 取消</text>
+<g><rect x="64" y="292" width="118" height="34" rx="17" fill="#2563EB" opacity="0.10"/><text x="123.0" y="314" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="700" fill="#2563EB">ZIG CORE</text><rect x="194" y="292" width="158" height="34" rx="17" fill="#0891B2" opacity="0.10"/><text x="273.0" y="314" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="700" fill="#0891B2">WIN32 NATIVE</text><rect x="364" y="292" width="138" height="34" rx="17" fill="#7C3AED" opacity="0.10"/><text x="433.0" y="314" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="700" fill="#7C3AED">DXGI / GDI</text><rect x="514" y="292" width="108" height="34" rx="17" fill="#059669" opacity="0.10"/><text x="568.0" y="314" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="700" fill="#059669">800 KiB</text><rect x="634" y="292" width="68" height="34" rx="17" fill="#D97706" opacity="0.10"/><text x="668.0" y="314" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="700" fill="#D97706">MIT</text></g>
+<g><rect x="64" y="350" width="230" height="66" rx="16" fill="#FFFFFF" stroke="#DDE7F3" filter="url(#shadow)"/><circle cx="92" cy="383" r="8" fill="#2563EB"/><text x="110" y="379" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">F1</text><text x="110" y="399" font-family="Cascadia Code, Consolas, monospace" font-size="11" fill="#64748B">CAPTURE</text><path d="M302 383H328" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 5"/><path d="M324 378l6 5-6 5" fill="none" stroke="#2563EB" stroke-width="2"/><rect x="340" y="350" width="230" height="66" rx="16" fill="#FFFFFF" stroke="#DDE7F3" filter="url(#shadow)"/><circle cx="368" cy="383" r="8" fill="#0891B2"/><text x="386" y="379" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">SELECT</text><text x="386" y="399" font-family="Cascadia Code, Consolas, monospace" font-size="11" fill="#64748B">SMART SNAP</text><path d="M578 383H604" stroke="#0891B2" stroke-width="2" stroke-dasharray="4 5"/><path d="M600 378l6 5-6 5" fill="none" stroke="#0891B2" stroke-width="2"/><rect x="616" y="350" width="230" height="66" rx="16" fill="#FFFFFF" stroke="#DDE7F3" filter="url(#shadow)"/><circle cx="644" cy="383" r="8" fill="#7C3AED"/><text x="662" y="379" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">ANNOTATE</text><text x="662" y="399" font-family="Cascadia Code, Consolas, monospace" font-size="11" fill="#64748B">12 TOOLS</text><path d="M854 383H880" stroke="#7C3AED" stroke-width="2" stroke-dasharray="4 5"/><path d="M876 378l6 5-6 5" fill="none" stroke="#7C3AED" stroke-width="2"/><rect x="892" y="350" width="230" height="66" rx="16" fill="#FFFFFF" stroke="#DDE7F3" filter="url(#shadow)"/><circle cx="920" cy="383" r="8" fill="#059669"/><text x="938" y="379" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">F3 / ENTER</text><text x="938" y="399" font-family="Cascadia Code, Consolas, monospace" font-size="11" fill="#64748B">PIN / COPY</text></g>
+<g transform="translate(760 48)" filter="url(#shadow)">
+  <rect width="376" height="222" rx="20" fill="#FFFFFF" stroke="#DDE7F3"/>
+  <rect width="376" height="38" rx="20" fill="#EFF6FF"/>
+  <circle cx="24" cy="19" r="5" fill="#F87171"/><circle cx="42" cy="19" r="5" fill="#FBBF24"/><circle cx="60" cy="19" r="5" fill="#34D399"/>
+  <text x="188" y="24" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="12" fill="#64748B">katie --status</text>
+  <text x="28" y="78" font-family="Cascadia Code, Consolas, monospace" font-size="14" fill="#059669">$ katie capture</text>
+  <text x="28" y="108" font-family="Cascadia Code, Consolas, monospace" font-size="13" fill="#0F172A">[ok] 2560 × 1600  ·  DXGI  ·  0.8 MiB</text>
+  <text x="28" y="138" font-family="Cascadia Code, Consolas, monospace" font-size="13" fill="#0F172A">[ok] auto-copy original  ·  snap pins</text>
+  <text x="28" y="168" font-family="Cascadia Code, Consolas, monospace" font-size="13" fill="#0F172A">[ok] F1 / F3 / Enter / Esc hotkeys</text>
+  <rect x="28" y="188" width="150" height="6" rx="3" fill="#DDE7F3"/>
+  <rect x="28" y="188" width="118" height="6" rx="3" fill="url(#accent)"/>
+</g>
+
+</svg>

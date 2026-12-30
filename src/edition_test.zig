@@ -211,3 +211,13 @@ test "KaTie capture and pin preferences persist in the portable INI" {
     copy.restore_page_defaults(2);
     try expect(copy.auto_copy_capture and copy.pin_snap_enabled and copy.pin_default_opacity == 100);
 }
+
+test "pin default opacity rejects out-of-range INI values" {
+    var cfg = config.Config{};
+    ini.parse(&cfg, "[katie]\npin_default_opacity=5\n");
+    try expect(cfg.pin_default_opacity == 100);
+    ini.parse(&cfg, "[katie]\npin_default_opacity=101\n");
+    try expect(cfg.pin_default_opacity == 100);
+    ini.parse(&cfg, "[katie]\npin_default_opacity=55\n");
+    try expect(cfg.pin_default_opacity == 55);
+}

@@ -790,7 +790,7 @@ typedef struct {
     bool published;
     float zoom, start_zoom, initial_fit;
     int opacity, wheel[2], corner;
-    bool topmost, dragging, coarse, saving, border, shadow;
+    bool topmost, dragging, coarse, saving, border, shadow, locked;
     int radius, halo_radius, halo_alpha;
     HWND halo[4];
     HFONT badge_font;
@@ -811,7 +811,7 @@ static const uint32_t *stitch_pixels;
 static snip_size_t stitch_size;
 enum { PIN_BADGE = 1, PIN_REFINE };
 enum { PIN_COPY = 1, PIN_SAVE, PIN_EDIT, PIN_OCR, PIN_RESET, PIN_TOP_ALL, PIN_TOP,
-       PIN_BORDER, PIN_SHADOW, PIN_CLOSE, PIN_CLOSE_ALL, PIN_PREFS, PIN_TEXT, PIN_TRANSFORM = 20 };
+       PIN_BORDER, PIN_SHADOW, PIN_CLOSE, PIN_CLOSE_ALL, PIN_PREFS, PIN_TEXT, PIN_LOCK, PIN_TRANSFORM = 20 };
 
 static win_pin_data_t *pin_data(HWND hwnd) {
     return (win_pin_data_t *)(intptr_t)GetWindowLongPtrW(hwnd, GWLP_USERDATA);
@@ -1407,6 +1407,14 @@ static bool pin_command(win_pin_data_t *p, int cmd) {
             if (win->prefs_hwnd) InvalidateRect(win->prefs_hwnd, NULL, FALSE);
             break;
         case PIN_TOP: pin_top(p, !p->topmost); break;
+        case PIN_LOCK:
+            p->locked = !p->locked;
+            if (p->locked && p->dragging) {
+                p->dragging = false;
+                if (GetCapture() == p->hwnd) ReleaseCapture();
+            }
+            pin_status(p, win_label(text, p->locked ? WL_POSITION_LOCKED : WL_POSITION_UNLOCKED));
+            break;
         case PIN_BORDER:
         case PIN_SHADOW: {
             bool *flag = cmd == PIN_BORDER ? &p->border : &p->shadow;
@@ -1478,6 +1486,8 @@ static void pin_menu(win_pin_data_t *p, POINT point) {
     win_append_menu(menu, MF_STRING | (p->topmost ? MF_CHECKED : 0), PIN_TOP, WL_KEEP_THIS_PIN_ON_TOP);
     win_append_menu(menu, MF_STRING | (p->border ? MF_CHECKED : 0), PIN_BORDER, WL_SHOW_BORDER);
     win_append_menu(menu, MF_STRING | (p->shadow ? MF_CHECKED : 0), PIN_SHADOW, WL_SHOW_SHADOW);
+    win_append_menu(menu, MF_STRING | (p->locked ? MF_CHECKED : 0), PIN_LOCK,
+                    p->locked ? WL_UNLOCK_POSITION : WL_LOCK_POSITION);
     AppendMenuW(menu, MF_SEPARATOR, 0, NULL);
     win_append_menu(menu, MF_STRING, PIN_CLOSE, WL_CLOSE_ESC);
     win_append_menu(menu, MF_STRING, PIN_CLOSE_ALL, WL_CLOSE_ALL_PINS);
@@ -1648,12 +1658,17 @@ static LRESULT CALLBACK pin_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) 
         case WM_SETCURSOR: {
             POINT pt;
             if (LOWORD(lp) != HTCLIENT || (!p->dragging && !GetCursorPos(&pt))) break;
+            if (p->locked) {
+                SetCursor(LoadCursorW(NULL, IDC_ARROW));
+                return TRUE;
+            }
             int corner = p->dragging ? p->corner : pin_corner(p, pt);
             bool nw = corner == (PIN_LEFT | PIN_UP) || corner == (PIN_RIGHT | PIN_DOWN);
             SetCursor(LoadCursorW(NULL, !corner ? IDC_SIZEALL : nw ? IDC_SIZENWSE : IDC_SIZENESW));
             return TRUE;
         }
         case WM_LBUTTONDOWN: {
+            if (p->locked) return 0;
             SetCapture(hwnd);
             p->dragging = true;
             p->start = (POINT){(short)LOWORD(lp), (short)HIWORD(lp)};
@@ -1734,7 +1749,7 @@ static LRESULT CALLBACK pin_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) 
                 HWND target = hovered_pin(p->win);
                 browse_history(target ? pin_data(target) : p, dir);
             }
-            else if (!mods && wp >= VK_LEFT && wp <= VK_DOWN && !p->dragging) {
+            else if (!mods && wp >= VK_LEFT && wp <= VK_DOWN && !p->dragging && !p->locked) {
                 move_pin(p, p->bounds.left + (wp == VK_RIGHT) - (wp == VK_LEFT),
                          p->bounds.top + (wp == VK_DOWN) - (wp == VK_UP), true);
             } else if (cmd) pin_command(p, cmd);
@@ -1827,6 +1842,7 @@ static bool present_new_pin(win_context_t *win, int x, int y, pin_bitmap_t image
     p->topmost = prefs.pin_top;
     p->border = prefs.pin_border;
     p->shadow = prefs.pin_shadow;
+    p->locked = false;
     int w = image.w, h = image.h;
     if (at_cursor) {
         POINT pt = {0};

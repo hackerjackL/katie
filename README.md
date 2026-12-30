@@ -1,5 +1,7 @@
 # 咔贴 KaTie
 
+![KaTie light geek banner](docs/assets/katie-banner-light.svg)
+
 > 一咔即贴。原生、轻量、免安装的 Windows 截图、贴图与标注工具。
 
 KaTie 基于 MIT 许可的 [sniplite](https://github.com/MrTangLuyao/sniplite) 原生代码基线构建，保留其高性能 Windows 捕获、自绘 UI、贴图和标注引擎，并加入 KaTie 的品牌、默认工作流与便携发布改造。
@@ -20,6 +22,7 @@ KaTie 基于 MIT 许可的 [sniplite](https://github.com/MrTangLuyao/sniplite) �
 - **选区后自动复制原图**：进入标注前自动把未标注截图写入剪贴板；按 Esc 取消标注后原图仍保留。
 - **自动复制开关**：可在首选项 → 截图中关闭或恢复“进入标注前自动复制原图”。
 - **贴图智能吸附**：拖动贴图时自动吸附显示器工作区边缘、中心线以及其他贴图的边缘/中心，按住 Alt 可临时禁用。
+- **贴图位置锁定**：右键贴图可锁定/解锁位置；锁定后禁止拖动、缩放和方向键移动。
 - **新贴图默认不透明度**：可在首选项 → 贴图中设置，新建贴图直接使用该透明度。
 - **单键标注工具**：R 矩形、E 椭圆、L 直线、P 画笔、M 马赛克、T 文字；W/A/S/D 仍保留方向微调。
 - **Snipaste 式工作流**：F1 截图，F3 在遮罩中直接贴图，Enter/Ctrl+Enter 复制，Esc 取消。
@@ -94,6 +97,8 @@ powershell -ExecutionPolicy Bypass -File scripts\smoke-hotkey.ps1
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\benchmark.ps1 -Runs 10 -Warmup 2
 ```
+
+![KaTie capture performance](docs/assets/katie-performance-light.svg)
 
 命令行自检：
 
