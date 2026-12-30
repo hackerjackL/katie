@@ -176,3 +176,5 @@ lhwLHWjackL がメンテナンス — [AtomGit](https://atomgit.com/lhwLHWjackL)
 ## ライセンス
 
 KaTie は sniplite の [MIT License](../LICENSE) を継承しています。上流の著作権と変更点は [NOTICE.md](../NOTICE.md) を参照してください。
+
+KaTie のロゴ、アイコン、ブランドアートはすべて KaTie のオリジナルデザインです（[NOTICE.md](../NOTICE.md)）。

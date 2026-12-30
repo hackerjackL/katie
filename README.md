@@ -176,3 +176,5 @@ Maintained by lhwLHWjackL — [AtomGit](https://atomgit.com/lhwLHWjackL) · [Git
 ## License
 
 KaTie inherits sniplite's [MIT License](LICENSE). Upstream copyright and modification notes are in [NOTICE.md](NOTICE.md).
+
+The KaTie logo, icon and brand artwork are original KaTie designs drawn from scratch (see [NOTICE.md](NOTICE.md)).

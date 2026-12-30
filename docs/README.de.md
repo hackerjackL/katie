@@ -176,3 +176,5 @@ Gepflegt von lhwLHWjackL — [AtomGit](https://atomgit.com/lhwLHWjackL) · [GitH
 ## Lizenz
 
 KaTie übernimmt die [MIT-Lizenz](../LICENSE) von sniplite. Urheberrechts- und Änderungshinweise stehen in [NOTICE.md](../NOTICE.md).
+
+Logo, Symbol und Markenbilder von KaTie sind originale KaTie-Entwürfe (siehe [NOTICE.md](../NOTICE.md)).

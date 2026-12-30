@@ -6,6 +6,7 @@
 
 ### Added
 
+- Original KaTie logo and application icon: a capture frame, tape strip, pushpin and tag mark on the light grid tile, drawn from scratch with no third-party logo assets.
 - CLI `katie update --source github|atomgit` to pin the update lookup to one platform; `katie status --json` now reports `update.auto` and `update.available`.
 - Tray menu item to check for updates and open the Update page.
 - Light-theme UI polish: accent-colored selected navigation, accent checkboxes and radios, and an AtomGit repository button on the About page.

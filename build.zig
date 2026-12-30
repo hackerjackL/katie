@@ -348,9 +348,13 @@ fn windows_app(
         .flags = flags,
     });
     const resources = b.addWriteFiles();
+    // The resource compiler does not report the ICON file as an input, so
+    // stamp its content hash into the generated header that sniplite.rc includes.
+    b.dependOnFileContents(b.path("res/katie.ico"));
+    const icon: []const u8 = std.Io.Dir.cwd().readFileAlloc(b.graph.io, "res/katie.ico", b.allocator, .limited(1 << 20)) catch "";
     const header = resources.add("snip_version.h", b.fmt(
-        "#define SNIP_VERSION \"{s}\"\n#define SNIP_FILE_VERSION {d},{d},{d},0\n#define SNIP_ORIGINAL \"{s}\"\n#define SNIP_DESCRIPTION \"{s}\"\n",
-        .{ version.number, version.major, version.minor, version.patch, file, if (edition == .installer) "KaTie" else b.fmt("KaTie {s}", .{@tagName(edition)}) },
+        "#define SNIP_VERSION \"{s}\"\n#define SNIP_FILE_VERSION {d},{d},{d},0\n#define SNIP_ORIGINAL \"{s}\"\n#define SNIP_DESCRIPTION \"{s}\"\n#define SNIP_ICON_STAMP 0x{x}\n",
+        .{ version.number, version.major, version.minor, version.patch, file, if (edition == .installer) "KaTie" else b.fmt("KaTie {s}", .{@tagName(edition)}), std.hash.Wyhash.hash(0, icon) },
     ));
     app_mod.addWin32ResourceFile(.{
         .file = b.path("src/platform/windows/sniplite.rc"),

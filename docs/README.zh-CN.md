@@ -176,3 +176,5 @@ src/
 ## 许可
 
 KaTie 继承 sniplite 的 [MIT License](../LICENSE)。上游版权与修改说明见 [NOTICE.md](../NOTICE.md)。
+
+KaTie 的 Logo、图标与品牌视觉均为原创设计，详见 [NOTICE.md](../NOTICE.md)。
