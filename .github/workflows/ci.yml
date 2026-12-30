@@ -10,16 +10,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
       - name: Format
-        run: cargo fmt --all -- --check
-      - name: Clippy
-        run: cargo clippy --all-targets -- -D warnings
+        run: zig fmt --check build.zig build.zig.zon src scripts
       - name: Tests
-        run: cargo test --all-targets
+        run: zig build test -Dedition=portable_extreme
       - name: Release build
-        run: cargo build --release --locked
+        run: zig build -Dedition=portable_extreme -Doptimize=ReleaseFast
       - name: Portable package
         run: powershell -ExecutionPolicy Bypass -File scripts/build-portable.ps1
       - uses: actions/upload-artifact@v4

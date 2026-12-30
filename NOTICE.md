@@ -1,0 +1,21 @@
+# Notice
+
+KaTie is based on the open-source [sniplite](https://github.com/MrTangLuyao/sniplite) project.
+
+## Upstream copyright
+
+Copyright (c) 2026 LouieTang
+Copyright (c) 2026 sniplite contributors
+
+sniplite is licensed under the MIT License. The full license text is preserved in [LICENSE](LICENSE).
+
+## KaTie modifications
+
+- Rebranded the product, executable, window classes, mutex, configuration file, and user-facing strings to KaTie.
+- Added automatic copying of the unannotated crop when a capture enters annotation mode.
+- Added Windows CI, portable packaging, real-hotkey smoke testing, and KaTie documentation.
+- Archived the earlier Rust/egui prototype under `legacy/rust`.
+
+## Third-party references
+
+KaTie's interaction design was also informed by Snipaste, ksnip, and Snow Shot. No closed-source Snipaste code is included.
