@@ -22,6 +22,9 @@ test "installer selects the stable release asset for its own platform" {
     try expect(update.asset(data, "v2.0", windows, &sha) == 0);
     try expect(update.asset(release ++ dmg ++ "]}", "v2.1", windows, &sha) == 0);
     try expect(update.asset(release ++ setup ++ "," ++ setup ++ "]}", "v2.1", windows, &sha) == 0);
+    const source = "{\"name\":\"v2.1.zip\",\"type\":\"source\"}";
+    try expect(update.asset(release ++ source ++ "," ++ setup ++ "]}", "v2.1", windows, &sha) == 440000);
+    try expect(update.asset(release ++ source ++ "]}", "v2.1", windows, &sha) == 0);
 }
 
 test "1.x preferences and unrecognized data survive a save in every edition" {

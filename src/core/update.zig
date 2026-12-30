@@ -131,7 +131,8 @@ const Size = @import("strict_json.zig").Size;
 // Only use GitHub's digest for the exact tag and platform. Download locations
 // are constructed locally, never taken from release notes or JSON links.
 pub fn asset(json: []const u8, tag: []const u8, name: []const u8, sha: *[32]u8) u32 {
-    const Asset = struct { name: Text, size: Size, digest: ?Text = null };
+    // AtomGit lists generated source archives without size or digest fields.
+    const Asset = struct { name: Text, size: ?Size = null, digest: ?Text = null };
     const Release = struct { tag_name: Text, draft: bool = false, prerelease: bool = false, assets: []const Asset };
     var scratch: [16384]u8 = undefined;
     var buf = std.heap.FixedBufferAllocator.init(&scratch);
@@ -141,10 +142,11 @@ pub fn asset(json: []const u8, tag: []const u8, name: []const u8, sha: *[32]u8) 
     for (release.assets) |a| {
         if (!std.mem.eql(u8, name, a.name.bytes)) continue;
         const digest = (a.digest orelse return 0).bytes;
-        if (size != 0 or a.size.bytes < 32768 or a.size.bytes > 16 * 1024 * 1024) return 0;
+        const bytes = (a.size orelse return 0).bytes;
+        if (size != 0 or bytes < 32768 or bytes > 16 * 1024 * 1024) return 0;
         if (digest.len != 71 or !std.mem.startsWith(u8, digest, "sha256:")) return 0;
         _ = std.fmt.hexToBytes(sha, digest[7..]) catch return 0;
-        size = a.size.bytes;
+        size = bytes;
     }
     return size;
 }
