@@ -1,6 +1,6 @@
 # 咔贴 KaTie
 
-![KaTie light geek banner](docs/assets/katie-banner-light.svg)
+![KaTie light geek logo](docs/assets/katie-logo-light.svg)
 
 > 一咔即贴。原生、轻量、免安装的 Windows 截图、贴图与标注工具。
 
@@ -26,6 +26,7 @@ KaTie 基于 MIT 许可的 [sniplite](https://github.com/MrTangLuyao/sniplite) �
 - **新贴图默认不透明度**：可在首选项 → 贴图中设置，新建贴图直接使用该透明度。
 - **单键标注工具**：R 矩形、E 椭圆、L 直线、P 画笔、M 马赛克、T 文字；W/A/S/D 仍保留方向微调。
 - **Snipaste 式工作流**：F1 截图，F3 在遮罩中直接贴图，Enter/Ctrl+Enter 复制，Esc 取消。
+- **Release 自动更新**：启动后后台检查新版本，优先读取 GitHub Release；GitHub 不可达时自动回退到 AtomGit Release（面向国内网络环境）。下载后校验 SHA-256，便携版可就地替换 `katie.exe` 并自动重启。可在首选项或 `katie.ini` 的 `auto_update` 中关闭自动检查。
 - **原生极简 UI**：复用 sniplite 的自绘工具栏、属性栏、选区手柄和放大镜，不依赖 egui、Electron 或 WebView。
 - **便携优先**：`portable_extreme` 单文件 release 约数百 KiB，无安装器、无运行时下载、无控制台窗口。
 - **按需与低空闲**：原生消息循环、脏矩形合成、缓存图层和事件唤醒，避免持续轮询。
@@ -107,6 +108,15 @@ powershell -ExecutionPolicy Bypass -File scripts\benchmark.ps1 -Runs 10 -Warmup 
 .\zig-out\bin\katie.exe version
 .\zig-out\bin\katie.exe quit
 ```
+
+检查或安装更新：
+
+```powershell
+.\katie.exe update --json
+.\katie.exe update --install --json
+```
+
+调试时可设置环境变量 `KATIE_UPDATE_FORCE_ATOMGIT=1`，跳过 GitHub 直接走 AtomGit 回退路径。
 
 ## 项目结构
 

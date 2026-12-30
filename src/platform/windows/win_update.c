@@ -7,10 +7,14 @@
 #include "win_cli.h"
 #include <bcrypt.h>
 #include "win_http.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #define INSTALLER "sniplite_win_setup_amd64.exe"
+#define PORTABLE_ASSET "katie.exe"
+#define KATIE_GITHUB_REPO L"/hackerjackL/katie"
+#define KATIE_ATOMGIT_REPO L"/lhwLHWjackL/katie"
 #define ARP L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SnipLite"
 
 typedef struct {
@@ -22,6 +26,8 @@ typedef struct {
     wchar_t setup[MAX_PATH];
     LONG complete;
     bool automatic;
+    bool portable;
+    int source;
 } update_job_t;
 
 static update_job_t job;
@@ -63,9 +69,10 @@ static int installed(wchar_t dir[MAX_PATH]) {
     DWORD n = GetModuleFileNameW(NULL, app, MAX_PATH);
     if (!n || n >= MAX_PATH) return -1;
     wchar_t *leaf = wcsrchr(app, L'\\');
-    if (!leaf || lstrcmpiW(leaf + 1, L"sniplite.exe")) return 0;
+    if (!leaf) return 0;
     if (leaf - app >= MAX_PATH - 32) return -1;
     lstrcpynW(dir, app, (int)(leaf - app) + 1);
+    if (lstrcmpiW(leaf + 1, L"katie.exe") && lstrcmpiW(leaf + 1, L"sniplite.exe")) return 0;
     wsprintfW(path, L"%s\\sniplite-uninstall.exe", dir);
     DWORD attr = GetFileAttributesW(path);
     int portable = attr == INVALID_FILE_ATTRIBUTES && GetLastError() == ERROR_FILE_NOT_FOUND ? 0 : -1;
@@ -117,43 +124,98 @@ static bool stage(update_job_t *j) {
     return false;
 }
 
+static bool stage_portable(update_job_t *j, const wchar_t *dir) {
+    if (lstrlenW(dir) + 64 >= MAX_PATH) return false;
+    wsprintfW(j->setup, L"%skatie.%08x%08x.update.exe", dir, GetCurrentProcessId(), GetTickCount());
+    return write_image(j->setup, j->image, j->size);
+}
+
 static DWORD download(HINTERNET session, update_job_t *j) {
-    wchar_t path[160], tag[24];
-    const char *asset = INSTALLER;
-    wchar_t dir[MAX_PATH];
-    if (installed(dir) != 1) return SNIP_UPDATE_INSTALL_ERROR;
+    wchar_t path[256], tag[24], dir[MAX_PATH];
+    int mode = installed(dir);
+    if (mode < 0) return SNIP_UPDATE_INSTALL_ERROR;
+    j->portable = mode == 0;
+    const char *asset = j->portable ? PORTABLE_ASSET : INSTALLER;
     if (!win_wide(j->tag, tag, 24)) return SNIP_UPDATE_INVALID;
-    wsprintfW(path, L"/repos" SNIP_REPO L"/releases/tags/%s", tag);
     DWORD n = 0;
     BYTE expected[32], actual[32];
     BYTE *json = malloc(256 * 1024);
     if (!json) return SNIP_UPDATE_INSTALL_ERROR;
-    bool ok = win_http_get(session, L"api.github.com", path, json, 256 * 1024, &n, NULL, (win_transfer_t){0});
+    bool ok;
+    if (j->source == 2) {
+        wsprintfW(path, L"/api/v5/repos/lhwLHWjackL/katie/releases/tags/%s", tag);
+        ok = win_http_get(session, L"api.atomgit.com", path, json, 256 * 1024, &n, NULL, (win_transfer_t){0});
+    } else {
+        wsprintfW(path, L"/repos/hackerjackL/katie/releases/tags/%s", tag);
+        ok = win_http_get(session, L"api.github.com", path, json, 256 * 1024, &n, NULL, (win_transfer_t){0});
+    }
     if (ok) j->size = snip_update_asset(json, n, j->tag, asset, expected);
     free(json);
     if (!ok) return SNIP_UPDATE_NETWORK;
     if (!j->size) return SNIP_UPDATE_INVALID;
 
-    wsprintfW(path, SNIP_REPO L"/releases/download/%s/%S", tag, asset);
+    const wchar_t *host;
+    if (j->source == 2) {
+        wsprintfW(path, L"/lhwLHWjackL/katie/releases/download/%s/%S", tag, asset);
+        host = L"atomgit.com";
+    } else {
+        wsprintfW(path, L"/hackerjackL/katie/releases/download/%s/%S", tag, asset);
+        host = L"github.com";
+    }
     win_transfer_t progress = {j->owner, SNIP_DOWNLOAD_UPDATE, j->size};
     j->image = malloc(j->size);
-    if (!j->image || !win_http_get(session, L"github.com", path, j->image, j->size, &n, NULL, progress)) return SNIP_UPDATE_NETWORK;
+    if (!j->image || !win_http_get(session, host, path, j->image, j->size, &n, NULL, progress)) return SNIP_UPDATE_NETWORK;
     if (n != j->size || memcmp(j->image, "MZ", 2) ||
         BCryptHash(BCRYPT_SHA256_ALG_HANDLE, NULL, 0, j->image, n, actual, sizeof(actual)) ||
         memcmp(expected, actual, sizeof(actual))) return SNIP_UPDATE_INVALID;
+    if (j->portable) return stage_portable(j, dir) ? 0 : SNIP_UPDATE_INSTALL_ERROR;
     if (!stage(j)) return SNIP_UPDATE_INSTALL_ERROR;
     return 0;
 }
 
+static bool location_ok(const char *location) {
+    char tag[24];
+    uint32_t status = snip_update_check(location, tag);
+    return status == SNIP_UPDATE_AVAILABLE || status == SNIP_UPDATE_LATEST;
+}
+
 static void transfer(update_job_t *j) {
-    HINTERNET session = WinHttpOpen(L"sniplite", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, NULL, NULL, 0);
+    HINTERNET session = WinHttpOpen(L"katie", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, NULL, NULL, 0);
     j->error = SNIP_UPDATE_NETWORK;
-    if (session) {
-        WinHttpSetTimeouts(session, 8000, 8000, 15000, 15000);
-        if (*j->tag) j->error = download(session, j);
-        else if (win_http_get(session, L"github.com", SNIP_REPO L"/releases/latest", NULL, 0, NULL, j->location, (win_transfer_t){0})) j->error = 0;
+    if (!session) return;
+    WinHttpSetTimeouts(session, 8000, 8000, 15000, 15000);
+    if (*j->tag) {
+        j->error = download(session, j);
         WinHttpCloseHandle(session);
+        return;
     }
+
+    j->source = 0;
+    j->location[0] = 0;
+    char force_atomgit[8];
+    DWORD forced = GetEnvironmentVariableA("KATIE_UPDATE_FORCE_ATOMGIT", force_atomgit, sizeof(force_atomgit));
+    bool try_github = !(forced && force_atomgit[0] == '1');
+    bool github = try_github && win_http_get(session, L"github.com", L"/hackerjackL/katie/releases/latest", NULL, 0, NULL, j->location, (win_transfer_t){0});
+    if (github && location_ok(j->location)) {
+        j->source = 1;
+        j->error = 0;
+    } else {
+        BYTE *json = malloc(128 * 1024);
+        DWORD n = 0;
+        if (json && win_http_get(session, L"api.atomgit.com", L"/api/v5/repos/lhwLHWjackL/katie/releases/latest",
+                                 json, 128 * 1024, &n, NULL, (win_transfer_t){0})) {
+            char tag[24];
+            if (snip_update_latest_tag(json, n, tag)) {
+                snprintf(j->location, sizeof(j->location), "https://atomgit.com/lhwLHWjackL/katie/releases/tag/%s", tag);
+                if (location_ok(j->location)) {
+                    j->source = 2;
+                    j->error = 0;
+                }
+            }
+        }
+        free(json);
+    }
+    WinHttpCloseHandle(session);
 }
 
 static DWORD WINAPI worker(void *arg) {
@@ -180,22 +242,43 @@ static bool install_update(bool wait) {
     return launch(job.setup, cmd, dir, wait);
 }
 
+static bool install_portable(void) {
+    wchar_t target[MAX_PATH], old[MAX_PATH], cmd[MAX_PATH * 2 + 128];
+    DWORD n = GetModuleFileNameW(NULL, target, MAX_PATH);
+    if (!n || n >= MAX_PATH) return false;
+    wsprintfW(old, L"%s.old", target);
+    DeleteFileW(old);
+    if (!MoveFileExW(target, old, MOVEFILE_REPLACE_EXISTING)) return false;
+    if (!MoveFileExW(job.setup, target, MOVEFILE_REPLACE_EXISTING)) {
+        MoveFileExW(old, target, MOVEFILE_REPLACE_EXISTING);
+        return false;
+    }
+    wsprintfW(cmd, L"cmd.exe /c ping -n 2 127.0.0.1 >nul & del /f /q \"%s\" >nul 2>&1 & start \"\" \"%s\"", old, target);
+    STARTUPINFOW si = { .cb = sizeof(si) };
+    PROCESS_INFORMATION pi;
+    if (CreateProcessW(NULL, cmd, NULL, NULL, FALSE, CREATE_NO_WINDOW, NULL, NULL, &si, &pi)) {
+        CloseHandle(pi.hThread);
+        CloseHandle(pi.hProcess);
+    }
+    return true;
+}
+
 static void cleanup(void) {
     if (job.guard) {
         CloseHandle(job.guard);
         job.guard = NULL;
         if (job.error || !job.owner) DeleteFileW(job.setup);
     }
+    if (job.portable && job.setup[0] && job.error) DeleteFileW(job.setup);
     free(job.image);
     job.image = NULL;
 }
 
-/* The 1.x console never starts a daemon for update and only installs
- * registered copies. Setup checks busy editors before touching files. */
+/* The console checks or installs without starting a daemon. Installed copies
+ * hand off to setup; portable copies replace katie.exe in place. */
 DWORD win_update_cli(bool install, char tag[24], bool *done) {
     wchar_t dir[MAX_PATH];
     int setup = installed(dir);
-    if (!setup) return 0;
     if (setup < 0) return SNIP_UPDATE_INSTALL_ERROR;
     transfer(&job);
     if (job.error) return job.error;
@@ -203,7 +286,8 @@ DWORD win_update_cli(bool install, char tag[24], bool *done) {
     if (install && state == SNIP_UPDATE_AVAILABLE) {
         memcpy(job.tag, tag, sizeof(job.tag));
         transfer(&job);
-        if (!job.error && job.guard) *done = install_update(true);
+        if (!job.error && (job.portable ? job.setup[0] : job.guard != NULL))
+            *done = job.portable ? install_portable() : install_update(true);
         cleanup();
         if (!*done) return SNIP_UPDATE_INSTALL_ERROR;
     }
@@ -229,7 +313,7 @@ void win_update_finish(win_context_t *win) {
     if (!InterlockedExchange(&job.complete, 0)) return;
     if (!job.error && *job.tag) {
         if (busy(win)) job.error = SNIP_UPDATE_BUSY;
-        else if (!install_update(false)) job.error = SNIP_UPDATE_INSTALL_ERROR;
+        else if (!(job.portable ? install_portable() : install_update(false))) job.error = SNIP_UPDATE_INSTALL_ERROR;
         else PostQuitMessage(0);
     }
     cleanup();

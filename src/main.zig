@@ -1323,6 +1323,10 @@ const update_exports = struct {
         return update.asset(json[0..len], std.mem.span(tag), std.mem.span(name), sha);
     }
 
+    pub export fn snip_update_latest_tag(json: [*]const u8, len: usize, tag: *[24]u8) callconv(.c) bool {
+        return update.latest_tag(json[0..len], tag);
+    }
+
     pub export fn snip_update_begin(install: bool, tag: *[24]u8) callconv(.c) bool {
         const s = &(core_state orelse return false);
         if (!s.prefs.update.begin(install, tag)) return false;

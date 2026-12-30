@@ -196,6 +196,7 @@ uint32_t snip_update_check(const char *url, char tag[24]);
 bool snip_update_auto(void);
 const char *snip_update_available_tag(void);
 uint32_t snip_update_asset(const void *json, size_t len, const char *tag, const char *name, uint8_t sha[32]);
+bool snip_update_latest_tag(const void *json, size_t len, char tag[24]);
 bool snip_update_begin(bool install, char tag[24]);
 uint32_t snip_update_end(uint32_t result, const char *location);
 

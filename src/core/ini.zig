@@ -220,7 +220,7 @@ fn style_bit(key: Key) u8 {
 // Unavailable settings survive round trips through another edition.
 fn available(id: usize) bool {
     const features = @import("features");
-    if (features.update or id >= swatch) return true;
+    if (id >= swatch) return true;
     if (id >= bind) return config.editor_available(id - bind);
     if (id >= hk) return config.global_available(id - hk);
     const key: Key = @fromBackingInt(@intCast(id));

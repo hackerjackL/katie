@@ -2,7 +2,7 @@
 #include "dialog.h"
 #include "snip_version.h"
 
-1 ICON "sniplite.ico"
+1 ICON "katie.ico"
 
 IDD_LEAVE DIALOGEX 0, 0, 244, 76
 STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTERMOUSE | WS_POPUP | WS_CAPTION | WS_SYSMENU

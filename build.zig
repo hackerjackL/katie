@@ -27,7 +27,7 @@ const Features = struct {
             .ocr = edition == .installer or edition == .portable_full,
             .record = edition != .portable_extreme,
             .mcp = edition == .installer or edition == .portable_full,
-            .update = edition == .installer,
+            .update = true,
         };
     }
 };
@@ -217,7 +217,7 @@ fn add_edition(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.bu
         b.getInstallStep().dependOn(&b.addInstallBinFile(binary, "katie").step);
 
         const icon = b.addRunArtifact(host_tool(b, "icon", "scripts/macos/icon.zig"));
-        icon.addFileArg(b.path("res/sniplite.ico"));
+        icon.addFileArg(b.path("res/katie.ico"));
         const bundle = b.addSystemCommand(&.{ "bash", "scripts/macos/package.sh" });
         bundle.addFileArg(binary);
         bundle.addFileArg(icon.addOutputFileArg2("sniplite.icns", .{}));
@@ -338,9 +338,9 @@ fn windows_app(
         .flags = flags,
     });
     if (features.update) app_mod.addCSourceFile(.{ .file = b.path("src/platform/windows/win_update.c"), .flags = flags });
+    if (features.update or features.ocr) app_mod.addCSourceFile(.{ .file = b.path("src/platform/windows/win_http.c"), .flags = flags });
     if (features.ocr) app_mod.addCSourceFiles(.{
         .files = &.{
-            "src/platform/windows/win_http.c",
             "src/platform/windows/win_ocr.c",
             "src/platform/windows/win_offline.c",
             "src/platform/windows/ocr/module.c",
@@ -357,7 +357,7 @@ fn windows_app(
         .include_paths = &.{ b.path("res"), header.dirname() },
     });
     app_mod.linkSystemLibrary("kernel32", .{});
-    if (features.ocr) {
+    if (features.update or features.ocr) {
         app_mod.linkSystemLibrary("winhttp", .{});
         app_mod.linkSystemLibrary("bcrypt", .{});
     }

@@ -20,7 +20,8 @@ pub const Status = enum(u32) {
     install_error,
 };
 
-const tag_prefix = "https://github.com/MrTangLuyao/sniplite/releases/tag/";
+const tag_prefix = "https://github.com/hackerjackL/katie/releases/tag/";
+const atomgit_prefix = "https://atomgit.com/lhwLHWjackL/katie/releases/tag/";
 
 // Reject prereleases, trailing paths and oversized version components.
 fn parse(text: []const u8) ?u64 {
@@ -48,8 +49,13 @@ pub fn check_release(location: []const u8, result: *[24]u8) Status {
 
 fn check_from(comptime current: []const u8, location: []const u8, result: *[24]u8) Status {
     result[0] = 0;
-    if (!std.mem.startsWith(u8, location, tag_prefix ++ "v")) return .invalid;
-    const tag = location[tag_prefix.len..];
+    const tag = blk: {
+        for ([_][]const u8{ tag_prefix, atomgit_prefix }) |prefix| {
+            if (std.mem.startsWith(u8, location, prefix) and location.len > prefix.len and location[prefix.len] == 'v')
+                break :blk location[prefix.len..];
+        }
+        return .invalid;
+    };
     const remote = parse(tag[1..]) orelse return .invalid;
     @memcpy(result[0..tag.len], tag);
     result[tag.len] = 0;
@@ -71,6 +77,8 @@ test "stable upgrades compare numeric versions and preserve the exact download t
     try expect(check_from("2.1", tag_prefix ++ "v2.0", &tag) == .latest);
     try expect(check_from("2.0", tag_prefix ++ "v2.1-rc1", &tag) == .invalid);
     try expect(tag[0] == 0);
+    try expect(check_from("2.0", atomgit_prefix ++ "v2.2", &tag) == .available);
+    try std.testing.expectEqualStrings("v2.2", std.mem.sliceTo(&tag, 0));
 }
 
 pub const State = struct {
@@ -124,7 +132,7 @@ const Size = @import("strict_json.zig").Size;
 // are constructed locally, never taken from release notes or JSON links.
 pub fn asset(json: []const u8, tag: []const u8, name: []const u8, sha: *[32]u8) u32 {
     const Asset = struct { name: Text, size: Size, digest: ?Text = null };
-    const Release = struct { tag_name: Text, draft: bool, prerelease: bool, assets: []const Asset };
+    const Release = struct { tag_name: Text, draft: bool = false, prerelease: bool = false, assets: []const Asset };
     var scratch: [16384]u8 = undefined;
     var buf = std.heap.FixedBufferAllocator.init(&scratch);
     const release = std.json.parseFromSliceLeaky(Release, buf.allocator(), json, .{ .ignore_unknown_fields = true }) catch return 0;
@@ -139,4 +147,28 @@ pub fn asset(json: []const u8, tag: []const u8, name: []const u8, sha: *[32]u8) 
         size = a.size.bytes;
     }
     return size;
+}
+
+// AtomGit's latest-release endpoint returns the tag directly. Validate the
+// numeric version before it reaches the shared update state machine.
+pub fn latest_tag(json: []const u8, tag: *[24]u8) bool {
+    const Release = struct { tag_name: Text, draft: bool = false, prerelease: bool = false };
+    var scratch: [4096]u8 = undefined;
+    var buf = std.heap.FixedBufferAllocator.init(&scratch);
+    const release = std.json.parseFromSliceLeaky(Release, buf.allocator(), json, .{ .ignore_unknown_fields = true }) catch return false;
+    if (release.draft or release.prerelease) return false;
+    const value = release.tag_name.bytes;
+    if (value.len < 2 or value.len >= tag.len or value[0] != 'v') return false;
+    _ = parse(value[1..]) orelse return false;
+    @memcpy(tag[0..value.len], value);
+    tag[value.len] = 0;
+    return true;
+}
+
+test "latest release JSON validates AtomGit tags" {
+    var tag: [24]u8 = undefined;
+    try std.testing.expect(latest_tag("{\"tag_name\":\"v0.3.0\",\"prerelease\":false}", &tag));
+    try std.testing.expectEqualStrings("v0.3.0", std.mem.sliceTo(&tag, 0));
+    try std.testing.expect(!latest_tag("{\"tag_name\":\"v0.3.0-rc1\"}", &tag));
+    try std.testing.expect(!latest_tag("{\"tag_name\":\"v0.3.0\",\"prerelease\":true}", &tag));
 }

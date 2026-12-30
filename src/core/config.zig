@@ -108,7 +108,7 @@ pub const Config = struct {
     system_language: Language = .en,
     show_tray_icon: bool = true,
     autostart: bool = false,
-    auto_update: bool = false,
+    auto_update: bool = true,
     open_capture_on_launch: bool = false,
     mcp_enabled: bool = true,
 
