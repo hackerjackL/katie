@@ -818,7 +818,11 @@ pub fn render_toolbar(pixels: []u32, b: *const ToolbarLayout, active: ToolKind, 
         const disabled = !actions.enabled(id);
         const selected = button_to_tool(id) == active;
         if (!disabled) {
-            _ = button.paint(&s, r, pal.button_bg(.{ .hovered = id == hovered, .pressed = id == pressed, .selected = selected }));
+            if (selected and id != hovered and id != pressed) {
+                draw.fill_rounded_vertical_gradient(&s, r.inflate(-button.inset), button.radius, pal.sel_top, pal.sel_bottom);
+            } else {
+                _ = button.paint(&s, r, pal.button_bg(.{ .hovered = id == hovered, .pressed = id == pressed, .selected = selected }));
+            }
         }
         const ink = if (id == .action_ok) pal.ok_green else pal.button_ink(disabled, selected);
         const size = float(px(18, scale));

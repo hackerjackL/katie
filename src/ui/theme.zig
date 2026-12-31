@@ -4,7 +4,7 @@ const Rect = @import("../platform/platform.zig").Rect;
 // Shared background and outer edge for toolbar surfaces.
 pub fn surface(pixels: []u32, r: Rect, pal: *const UiPalette) draw.Surface {
     const surf = draw.Surface{ .pixels = pixels.ptr, .stride = r.width(), .origin_x = r.left, .origin_y = r.top, .clip = r };
-    draw.fill_rect(&surf, r, pal.bg);
+    draw.fill_vertical_gradient(&surf, r, pal.bg_top, pal.bg_bottom);
     draw.draw_frame(&surf, r, 1, pal.edge, 255);
     return surf;
 }
@@ -26,7 +26,11 @@ pub fn tone_rgb(a: u32, b: u32, alpha: u32) u32 {
 
 pub const PrefPalette = struct {
     paper: u32,
+    paper_top: u32,
+    paper_bottom: u32,
     rail: u32,
+    rail_top: u32,
+    rail_bottom: u32,
     ink: u32,
     muted: u32,
     disabled_ink: u32,
@@ -42,31 +46,69 @@ pub const PrefPalette = struct {
     accent: u32,
     nav_selected: u32,
     nav_selected_ink: u32,
+    nav_top: u32,
+    nav_bottom: u32,
+    ramp: [3]u32,
 
-    const light = init(0xFFFFFF, 0xF4F5F4, 0x202221, 0x242625, 0x2563EB, 0x1D4ED8);
-    const dark = init(0x222323, 0x1B1C1C, 0xEEEFEE, 0x343535, 0x60A5FA, 0x93C5FD);
+    const light = init(.{
+        .paper = 0xFFFFFF,
+        .paper_top = 0xFFFFFF,
+        .paper_bottom = 0xF7FAFF,
+        .rail = 0xF4F5F4,
+        .rail_top = 0xF9FBFE,
+        .rail_bottom = 0xECF2FB,
+        .ink = 0x202221,
+        .tip_bg = 0x242625,
+        .accent = 0x2563EB,
+        .nav_ink = 0x1D4ED8,
+        .nav_top = 0xD8E6FD,
+        .nav_bottom = 0xEAF2FE,
+        .ramp = .{ 0x2563EB, 0x06B6D4, 0x7C3AED },
+    });
+    const dark = init(.{
+        .paper = 0x222323,
+        .paper_top = 0x252626,
+        .paper_bottom = 0x1E1F1F,
+        .rail = 0x1B1C1C,
+        .rail_top = 0x1E1F1F,
+        .rail_bottom = 0x161717,
+        .ink = 0xEEEFEE,
+        .tip_bg = 0x343535,
+        .accent = 0x60A5FA,
+        .nav_ink = 0x93C5FD,
+        .nav_top = 0x1E3A5F,
+        .nav_bottom = 0x19304F,
+        .ramp = .{ 0x60A5FA, 0x22D3EE, 0xA78BFA },
+    });
 
-    fn init(paper: u32, rail: u32, ink: u32, tip_bg: u32, accent: u32, nav_ink: u32) PrefPalette {
-        const field = tone_rgb(paper, ink, 16);
+    fn init(c: anytype) PrefPalette {
+        const field = tone_rgb(c.paper, c.ink, 16);
         const hover = 14;
         return .{
-            .paper = paper,
-            .rail = rail,
-            .ink = ink,
-            .muted = tone_rgb(paper, ink, 171),
-            .disabled_ink = tone_rgb(paper, ink, 92),
-            .selected = tone_rgb(rail, ink, 25),
+            .paper = c.paper,
+            .paper_top = c.paper_top,
+            .paper_bottom = c.paper_bottom,
+            .rail = c.rail,
+            .rail_top = c.rail_top,
+            .rail_bottom = c.rail_bottom,
+            .ink = c.ink,
+            .muted = tone_rgb(c.paper, c.ink, 171),
+            .disabled_ink = tone_rgb(c.paper, c.ink, 92),
+            .selected = tone_rgb(c.rail, c.ink, 25),
             .field = field,
-            .field_hover = tone_rgb(field, ink, hover),
-            .rail_hover = tone_rgb(rail, ink, hover),
-            .paper_hover = tone_rgb(paper, ink, hover),
-            .thumb = tone_rgb(paper, ink, 75),
-            .thumb_drag = tone_rgb(paper, ink, 130),
-            .popup_edge = tone_rgb(paper, ink, 45),
-            .tip_bg = tip_bg,
-            .accent = accent,
-            .nav_selected = tone_rgb(rail, accent, 30),
-            .nav_selected_ink = nav_ink,
+            .field_hover = tone_rgb(field, c.ink, hover),
+            .rail_hover = tone_rgb(c.rail, c.ink, hover),
+            .paper_hover = tone_rgb(c.paper, c.ink, hover),
+            .thumb = tone_rgb(c.paper, c.ink, 75),
+            .thumb_drag = tone_rgb(c.paper, c.ink, 130),
+            .popup_edge = tone_rgb(c.paper, c.ink, 45),
+            .tip_bg = c.tip_bg,
+            .accent = c.accent,
+            .nav_selected = tone_rgb(c.rail, c.accent, 30),
+            .nav_selected_ink = c.nav_ink,
+            .nav_top = c.nav_top,
+            .nav_bottom = c.nav_bottom,
+            .ramp = c.ramp,
         };
     }
 
@@ -84,9 +126,13 @@ pub const selection_rgb: u32 = 0x1A8CFF;
 
 pub const UiPalette = struct {
     bg: u32,
+    bg_top: u32,
+    bg_bottom: u32,
     edge: u32,
     sep: u32,
     sel_bg: u32,
+    sel_top: u32,
+    sel_bottom: u32,
     hover_bg: u32,
     down_bg: u32,
     ink: u32,
@@ -104,32 +150,40 @@ pub const UiPalette = struct {
     record_stop: u32,
 
     const light = UiPalette{
-        .bg = 0xF7F7F7,
-        .edge = 0xBDBDBD,
-        .sep = 0xD0D0D0,
-        .sel_bg = 0xCCE4F7,
-        .hover_bg = 0xE5E5E5,
-        .down_bg = 0xD4D4D4,
-        .ink = 0x333333,
-        .accent_ink = 0x005FB8,
-        .disabled_ink = 0xB4B4B4,
-        .ok_green = 0x107C10,
-        .swatch_edge = 0x9E9E9E,
+        .bg = 0xFFFFFF,
+        .bg_top = 0xFFFFFF,
+        .bg_bottom = 0xF0F5FD,
+        .edge = 0xC5D3E8,
+        .sep = 0xDCE5F2,
+        .sel_bg = 0xD7E7FF,
+        .sel_top = 0xDDEAFF,
+        .sel_bottom = 0xC8DEFF,
+        .hover_bg = 0xEAF2FD,
+        .down_bg = 0xDBE7FA,
+        .ink = 0x1F2937,
+        .accent_ink = 0x1D4ED8,
+        .disabled_ink = 0xB4C0D0,
+        .ok_green = 0x0F9D58,
+        .swatch_edge = 0xA3B0C2,
         .tip_bg = 0xFFFFFF,
-        .tip_edge = 0x8C8C8C,
-        .tip_ink = 0x1F1F1F,
-        .frame_blue = selection_rgb,
+        .tip_edge = 0x8C9BB0,
+        .tip_ink = 0x111827,
+        .frame_blue = 0x2563EB,
         .preview_fallback_rgb = 0xFFFFFF,
-        .record_note = 0x666666,
+        .record_note = 0x64748B,
         .record_warning = 0x9D5400,
         .record_stop = 0xD93025,
     };
 
     const dark = UiPalette{
         .bg = 0x2B2B2B,
+        .bg_top = 0x2E2F2F,
+        .bg_bottom = 0x262727,
         .edge = 0x4F4F4F,
         .sep = 0x4A4A4A,
         .sel_bg = 0x1F4E79,
+        .sel_top = 0x235A8C,
+        .sel_bottom = 0x1A446B,
         .hover_bg = 0x3D3D3D,
         .down_bg = 0x4A4A4A,
         .ink = 0xE4E4E4,

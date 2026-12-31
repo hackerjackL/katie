@@ -1376,9 +1376,9 @@ pub const PrefsUi = struct {
         const rail_w = rail_width(width, scale);
         const surf = draw.Surface{ .pixels = out_bgra, .stride = width, .clip = clip };
 
-        // 1. Fill left rail (#F4F5F4 / #1B1C1C) and right paper (#FFFFFF / #222323).
-        draw.fill_rect(&surf, .{ .left = 0, .top = 0, .right = rail_w, .bottom = height }, pal.rail);
-        draw.fill_rect(&surf, .{ .left = rail_w, .top = 0, .right = width, .bottom = height }, pal.paper);
+        // 1. Fill left rail and right paper with soft vertical gradients.
+        draw.fill_vertical_gradient(&surf, .{ .left = 0, .top = 0, .right = rail_w, .bottom = height }, pal.rail_top, pal.rail_bottom);
+        draw.fill_vertical_gradient(&surf, .{ .left = rail_w, .top = 0, .right = width, .bottom = height }, pal.paper_top, pal.paper_bottom);
 
         // Check active 320ms ink ripple progress.
         var ripple_still_running = false;
@@ -1404,6 +1404,16 @@ pub const PrefsUi = struct {
             .stride = width,
             .clip = clip.intersect(.{ .left = rail_w, .top = 0, .right = width, .bottom = height }),
         };
+        // Brand accent bar under the scrolled page title.
+        const title_top = dip(scale, 18) - self.scroll_y;
+        const accent_bar = Rect{
+            .left = x0,
+            .top = title_top + dip(scale, 37),
+            .right = x0 + dip(scale, 64),
+            .bottom = title_top + dip(scale, 41),
+        };
+        if (!accent_bar.intersect(pane_surf.clip).is_empty())
+            draw.fill_rounded_ramp(&pane_surf, accent_bar, 2.0 * scale, &pal.ramp);
 
         // 2. Render all laid-out widgets (rail + right paper pane).
         const button = Button{ .inset = dip(scale, 1), .radius = 6.0 * scale };
@@ -1419,8 +1429,11 @@ pub const PrefsUi = struct {
 
             switch (w.kind) {
                 .nav => {
-                    const bg = if (w.selected) pal.nav_selected else if (is_hover) pal.rail_hover else null;
-                    const face = button.paint(target, w.rect, bg);
+                    const face = if (w.selected) blk: {
+                        const r = w.rect.inflate(-button.inset);
+                        draw.fill_rounded_vertical_gradient(target, r, button.radius, pal.nav_top, pal.nav_bottom);
+                        break :blk r;
+                    } else button.paint(target, w.rect, if (is_hover) pal.rail_hover else null);
                     const nav_ink = if (w.selected) pal.nav_selected_ink else pal.ink;
                     if (has_ripple) {
                         self.paint_ripple(target, face, pal.ink, ripple_progress, scale);

@@ -161,6 +161,113 @@ pub fn draw_frame(surf: *const Surface, rect: Rect, thickness: i32, color_rgb: u
     fill_rect_alpha(surf, .{ .left = rect.right - t, .top = rect.top + t, .right = rect.right, .bottom = rect.bottom - t }, color_rgb, alpha);
 }
 
+// Blend two 0xRRGGBB colors; t is 0..255.
+inline fn lerp_rgb(a: u32, b: u32, t: u32) u32 {
+    const inv = 256 - t;
+    const r = (((a >> 16) & 0xFF) * inv + ((b >> 16) & 0xFF) * t) >> 8;
+    const g = (((a >> 8) & 0xFF) * inv + ((b >> 8) & 0xFF) * t) >> 8;
+    const bl = ((a & 0xFF) * inv + (b & 0xFF) * t) >> 8;
+    return (r << 16) | (g << 8) | bl;
+}
+
+// Fill an opaque rectangle with a vertical gradient from top_rgb to bottom_rgb.
+pub fn fill_vertical_gradient(surf: *const Surface, rect: Rect, top_rgb: u32, bottom_rgb: u32) void {
+    const r = rect.intersect(surf.clip);
+    if (r.is_empty()) return;
+    const width_u: usize = @intCast(r.right - r.left);
+    const h = rect.height();
+    if (h <= 1) {
+        const bgra = pixel.color_to_bgra(top_rgb, 255);
+        var y: i32 = r.top;
+        while (y < r.bottom) : (y += 1) pixel.fill_solid_span(surf.pixel_ptr(r.left, y), width_u, bgra);
+        return;
+    }
+    var y: i32 = r.top;
+    while (y < r.bottom) : (y += 1) {
+        const t: u32 = @intCast(@min(255, @divTrunc(@max(0, y - rect.top) * 255, h - 1)));
+        pixel.fill_solid_span(surf.pixel_ptr(r.left, y), width_u, pixel.color_to_bgra(lerp_rgb(top_rgb, bottom_rgb, t), 255));
+    }
+}
+
+// Fill a rounded rectangle with an anti-aliased vertical gradient.
+pub fn fill_rounded_vertical_gradient(
+    surf: *const Surface,
+    rect: Rect,
+    radius: f32,
+    top_rgb: u32,
+    bottom_rgb: u32,
+) void {
+    const r = rect.intersect(surf.clip);
+    if (r.is_empty()) return;
+    const w: usize = @intCast(r.right - r.left);
+    if (w > MAX_SCAN_WIDTH) return;
+    const rad = @min(radius, @min(@as(f32, @floatFromInt(rect.width())) * 0.5, @as(f32, @floatFromInt(rect.height())) * 0.5));
+    const left_f: f32 = @floatFromInt(rect.left);
+    const top_f: f32 = @floatFromInt(rect.top);
+    const right_f: f32 = @floatFromInt(rect.right);
+    const bottom_f: f32 = @floatFromInt(rect.bottom);
+    const h = rect.height();
+    var mask_row: [MAX_SCAN_WIDTH]u8 = undefined;
+    var y: i32 = r.top;
+    while (y < r.bottom) : (y += 1) {
+        const t: u32 = if (h <= 1) 0 else @intCast(@min(255, @divTrunc(@max(0, y - rect.top) * 255, h - 1)));
+        const color = lerp_rgb(top_rgb, bottom_rgb, t);
+        const py: f32 = @as(f32, @floatFromInt(y)) + 0.5;
+        const dy = @max(top_f + rad - py, @max(py - (bottom_f - rad), 0.0));
+        if (dy == 0.0) {
+            pixel.fill_solid_span(surf.pixel_ptr(r.left, y), w, pixel.color_to_bgra(color, 255));
+            continue;
+        }
+        var x: i32 = r.left;
+        while (x < r.right) : (x += 1) {
+            const px: f32 = @as(f32, @floatFromInt(x)) + 0.5;
+            const dx = @max(left_f + rad - px, @max(px - (right_f - rad), 0.0));
+            const dist = @sqrt(dx * dx + dy * dy) - rad;
+            mask_row[@intCast(x - r.left)] = @intFromFloat(@min(@max(0.5 - dist, 0.0), 1.0) * 255.0 + 0.5);
+        }
+        pixel.blend_mask_span(surf.pixel_ptr(r.left, y), &mask_row, w, color, 255);
+    }
+}
+
+// Fill a rounded rectangle with a horizontal multi-stop color ramp.
+pub fn fill_rounded_ramp(surf: *const Surface, rect: Rect, radius: f32, stops: []const u32) void {
+    if (stops.len == 0) return;
+    const r = rect.intersect(surf.clip);
+    if (r.is_empty() or rect.width() <= 0) return;
+    const rad = @min(radius, @min(@as(f32, @floatFromInt(rect.width())) * 0.5, @as(f32, @floatFromInt(rect.height())) * 0.5));
+    const left_f: f32 = @floatFromInt(rect.left);
+    const top_f: f32 = @floatFromInt(rect.top);
+    const right_f: f32 = @floatFromInt(rect.right);
+    const bottom_f: f32 = @floatFromInt(rect.bottom);
+    const span_max: f32 = @floatFromInt(@max(0, stops.len - 1));
+    const denom: f32 = @floatFromInt(@max(1, rect.width() - 1));
+    var y: i32 = r.top;
+    while (y < r.bottom) : (y += 1) {
+        const py: f32 = @as(f32, @floatFromInt(y)) + 0.5;
+        const dy = @max(top_f + rad - py, @max(py - (bottom_f - rad), 0.0));
+        var x: i32 = r.left;
+        while (x < r.right) : (x += 1) {
+            const px: f32 = @as(f32, @floatFromInt(x)) + 0.5;
+            const dx = @max(left_f + rad - px, @max(px - (right_f - rad), 0.0));
+            const dist = @sqrt(dx * dx + dy * dy) - rad;
+            const cov: u8 = @intFromFloat(@min(@max(0.5 - dist, 0.0), 1.0) * 255.0 + 0.5);
+            if (cov == 0) continue;
+            const pos = @min(1.0, @max(0.0, @as(f32, @floatFromInt(x - rect.left)) / denom));
+            const scaled = pos * span_max;
+            const idx: usize = @min(@as(usize, @intFromFloat(scaled)), stops.len - 1);
+            const next = @min(idx + 1, stops.len - 1);
+            const frac: u32 = @intFromFloat((scaled - @as(f32, @floatFromInt(idx))) * 255.0 + 0.5);
+            const color = lerp_rgb(stops[idx], stops[next], @min(255, frac));
+            if (cov == 255) {
+                surf.pixel_ptr(x, y)[0] = pixel.color_to_bgra(color, 255);
+            } else {
+                const mask = [1]u8{cov};
+                pixel.blend_mask_span(surf.pixel_ptr(x, y), &mask, 1, color, 255);
+            }
+        }
+    }
+}
+
 // Compute shortest squared distance from point (px, py) to segment (x0, y0)-(x1, y1).
 pub inline fn point_to_segment_dist_sq(px: f32, py: f32, x0: f32, y0: f32, x1: f32, y1: f32) f32 {
     const dx = x1 - x0;

@@ -10,6 +10,8 @@
 - Refreshed README performance charts from a new 10-run benchmark (2560×1600: DXGI 121.3 ms average, GDI 215.2 ms average); the data is stored in `docs/benchmark-results.json`.
 - Settings now live in `%APPDATA%\KaTie\katie.ini` by default (a `katie.ini` beside the executable still enables portable mode), so running KaTie from the desktop no longer leaves a config file there.
 - Preference and tool changes are batched and written once when Preferences closes or KaTie exits instead of on every change or capture.
+- Light-theme gradient polish: soft vertical gradients for the Preferences sidebar/paper and toolbar surfaces, a gradient selected navigation pill, a blue→cyan→violet accent bar under page titles, and a brand-blue toolbar palette with gradient selected tools.
+- Performance: HDR scRGB→BGRA readback conversion now splits rows across the system thread pool (full-screen grab average 30.7 ms → 27.9 ms on a 2560×1600 HDR display), covered by a new cross-slice correctness test.
 - CLI `katie update --source github|atomgit` to pin the update lookup to one platform; `katie status --json` now reports `update.auto` and `update.available`.
 - Tray menu item to check for updates and open the Update page.
 - Light-theme UI polish: accent-colored selected navigation, accent checkboxes and radios, and an AtomGit repository button on the About page.

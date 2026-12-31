@@ -185,6 +185,34 @@ struct HdrTransfer {
     uint8_t codes[1u << 16];
 };
 
+typedef struct {
+    const uint8_t *codes;
+    const uint8_t *src;
+    uint32_t *dst;
+    UINT pitch;
+    int stride, w, first, last;
+} hdr_rows_t;
+
+static void convert_rows(const hdr_rows_t *job)
+{
+    const uint8_t *codes = job->codes;
+    const uint8_t *row = job->src + (size_t)job->first * job->pitch;
+    uint32_t *dst = job->dst + (size_t)job->first * job->stride;
+    for (int y = job->first; y < job->last; y++, row += job->pitch, dst += job->stride) {
+        const uint16_t *rgba = (const uint16_t *)row;
+        for (int x = 0; x < job->w; x++, rgba += 4)
+            dst[x] = 0xff000000u | ((uint32_t)codes[rgba[0]] << 16) | ((uint32_t)codes[rgba[1]] << 8) |
+                     codes[rgba[2]];
+    }
+}
+
+static void CALLBACK convert_rows_work(PTP_CALLBACK_INSTANCE instance, void *context, PTP_WORK work)
+{
+    (void)instance;
+    (void)work;
+    convert_rows(context);
+}
+
 bool shot_scrgb_to_bgra(HdrTransfer **table, uint32_t *dst, int stride, const void *src,
                         UINT pitch, int w, int h, UINT white)
 {
@@ -206,12 +234,31 @@ bool shot_scrgb_to_bgra(HdrTransfer **table, uint32_t *dst, int stride, const vo
         memset(codes + sample, 255, 0x7c01 - sample);
         (*table)->white = white;
     }
-    const uint8_t *row = src;
-    for (int y = 0; y < h; y++, row += pitch, dst += stride) {
-        const uint16_t *rgba = (const uint16_t *)row;
-        for (int x = 0; x < w; x++, rgba += 4)
-            dst[x] = 0xff000000u | ((uint32_t)codes[rgba[0]] << 16) | ((uint32_t)codes[rgba[1]] << 8) |
-                     codes[rgba[2]];
+    /* Full-screen readbacks split rows across the system thread pool; the
+     * calling thread converts the first slice so small tiles stay inline. */
+    SYSTEM_INFO info;
+    GetSystemInfo(&info);
+    int parts = (int)info.dwNumberOfProcessors;
+    if (parts > 8) parts = 8;
+    if (parts < 1) parts = 1;
+    if (h < 64 || (long long)w * h < 262144) parts = 1;
+    hdr_rows_t jobs[8];
+    PTP_WORK works[8] = {0};
+    for (int i = 0; i < parts; ++i) {
+        jobs[i] = (hdr_rows_t){codes, (const uint8_t *)src, dst, pitch, stride, w,
+                               (int)((long long)h * i / parts), (int)((long long)h * (i + 1) / parts)};
+        if (i > 0) works[i] = CreateThreadpoolWork(convert_rows_work, &jobs[i], NULL);
+    }
+    for (int i = 1; i < parts; ++i)
+        if (works[i]) SubmitThreadpoolWork(works[i]);
+    convert_rows(&jobs[0]);
+    for (int i = 1; i < parts; ++i) {
+        if (works[i]) {
+            WaitForThreadpoolWorkCallbacks(works[i], FALSE);
+            CloseThreadpoolWork(works[i]);
+        } else {
+            convert_rows(&jobs[i]);
+        }
     }
     return true;
 }

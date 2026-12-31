@@ -60,9 +60,39 @@ static void recording(void)
     assert(!rec_sps_colour(sps, sizeof sps, &pq));
 }
 
+static void threaded_rows(void)
+{
+    enum { w = 640, rows = 64, total = 420 };
+    /* Every row is identical, so the parallel full-frame conversion must
+     * reproduce the inline small-image result row for row across all slices. */
+    uint16_t *src = mem_alloc((size_t)w * 8 * total);
+    uint32_t *small = mem_alloc((size_t)w * 4 * rows), *big = mem_alloc((size_t)w * 4 * total);
+    assert(src && small && big);
+    for (int y = 0; y < rows; ++y)
+        for (int x = 0; x < w; ++x) {
+            uint16_t *p = src + ((size_t)y * w + x) * 4;
+            p[0] = (uint16_t)(0x1000 + (x * 37 + y * 11) % 0x5000);
+            p[1] = (uint16_t)(0x1800 + (x * 17 + y * 29) % 0x4800);
+            p[2] = (uint16_t)(0x2000 + (x * 53 + y * 7) % 0x3000);
+            p[3] = 0x3c00;
+        }
+    for (int y = rows; y < total; ++y)
+        memcpy(src + (size_t)y * w * 4, src + (size_t)(y % rows) * w * 4, (size_t)w * 8);
+    HdrTransfer *lut = NULL;
+    assert(shot_scrgb_to_bgra(&lut, small, w, src, w * 8, w, rows, 2500));
+    assert(shot_scrgb_to_bgra(&lut, big, w, src, w * 8, w, total, 2500));
+    for (int y = 0; y < total; ++y)
+        assert(!memcmp(big + (size_t)y * w, small + (size_t)(y % rows) * w, w * 4));
+    mem_free(big);
+    mem_free(small);
+    mem_free(src);
+    mem_free(lut);
+}
+
 int main(void)
 {
     recording();
+    threaded_rows();
     HdrTransfer *lut = NULL;
     /* A 160-nit white with FP16 rounding noise, a gray and negative zero.
      * The alpha channel and the row padding deliberately contain highlights. */

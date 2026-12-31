@@ -10,6 +10,8 @@
 - 使用最新 10 次跑分刷新 README 性能图表（2560×1600 下 DXGI 平均 121.3 ms、GDI 平均 215.2 ms），数据保存在 `docs/benchmark-results.json`。
 - 配置默认改存到 `%APPDATA%\KaTie\katie.ini`（在 exe 旁保留 `katie.ini` 仍可启用便携模式），从桌面运行不再生成桌面 `katie.ini`。
 - 偏好与工具状态改为批量暂存，在关闭首选项或退出 KaTie 时一次写入，不再每次改设置或每次截图都写盘。
+- 浅色渐变 UI 优化：首选项侧栏/内容区与截图工具条表面加入柔和竖向渐变，导航选中态改为渐变胶囊，页面标题下增加蓝→青→紫渐变强调条，工具条改用品牌蓝配色并为选中工具加入渐变高亮。
+- 性能：HDR scRGB→BGRA 读回转换改为按行切分到系统线程池并行执行（2560×1600 HDR 屏全屏抓取平均 30.7 ms → 27.9 ms），并新增跨分片正确性测试。
 - 命令行新增 `katie update --source github|atomgit`，可将更新查询固定到单一平台；`katie status --json` 新增 `update.auto` 与 `update.available`。
 - 托盘菜单新增“检查更新”，点击后打开更新页并立即检查。
 - 浅色主题 UI 优化：导航选中态强调色、强调色复选框与单选框、关于页新增 AtomGit 仓库按钮。
